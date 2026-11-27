@@ -709,7 +709,7 @@ speed of light.
 Summary
 
 \begin{tabularx}{1.0\textwidth}{|p{3.4cm}|p{3.7cm}|p{2.8cm}|p{3.6cm}|}
-\cline{1-4} \\
+\cline{1-4}
 Framework & One-way speed of light: & Can be measured? & Requires synchronization convention?
 \\ \cline{1-4}
 Special Relativity & Postulated $= c$ & No & Yes (Einstein convention)
@@ -1033,7 +1033,7 @@ This is where LET and SR diverge philosophically but not
 experimentally:
 
 \begin{tabularx}{1.0\textwidth}{|p{4.5cm}|p{4.5cm}|p{4.5cm}|}
-\cline{1-3} \\
+\cline{1-3}
 Feature & Special Relativity & Lorentz Ether Theory
 \\ \cline{1-3}
 Speed of light (one-way) & Defined isotropic by convention & Isotropic {\em only} in ether frame
@@ -1336,7 +1336,7 @@ through the ether.
 Conclusion: How Is Einstein's Synchronization Built In?
 
 \begin{tabularx}{1.0\textwidth}{|p{3.4cm}|p{10cm}|}
-\cline{1-2} \\
+\cline{1-2}
 Element & How it shows Einstein synchronization
 \\ \cline{1-2}
 Lorentz time transformation & $t' = \gamma(t - \frac{vx}{c^2})$ contains position-dependent shift that enforces Einstein simultaneity
@@ -1468,8 +1468,8 @@ Thus, the one-way speed of light is only isotropic if $\epsilon =
 
 5. Summary
 
-\begin{tabularx}{1.0\textwidth}{|p{3.4cm}|p{5cm}|p{5cm}|}
-\cline{1-3} \\
+\begin{tabularx}{1.0\textwidth}{|p{4.5cm}|p{3.5cm}|p{6cm}|}
+\cline{1-3}
 Synchronization Convention & Time Transformation & One-way speed of light
 \\ \cline{1-3}
 Einstein ($\epsilon = 1/2$) & $t' = \gamma (t - \frac{vx}{c^2})$ & Isotropic (same both ways)
@@ -1496,5 +1496,267 @@ foliate spacetime.
 Would you like a spacetime diagram showing how simultaneity planes
 tilt with different $\epsilon$ values?
 
+
+\subsection{Can we measure the one-way speed of physical objects in the absence of an agreed-upon time synchronization convention?}
+
+\paragraph{My question:}
+
+If it makes sense to say that we do not know the one-way speed of
+light, in the absence of an agreed-upon time-synchronization
+convention, is it also true to say that we do not know the one-way
+speed of even low-speed physical objects, in the absence of an
+agreed-upon time-synchronization convention?
+
+\paragraph{ChaptGPT's reponse:}
+
+Yes. The one-way speed of any physical object -- not just light --
+depends on the synchronization convention used to assign times to
+events at different locations.  This is true even for objects moving
+much more slowly than light.
+
+There is, however, an important practical distinction: for ordinary
+synchronization conventions, the differences in assigned speeds are
+extremely small for slow-moving objects.  But with sufficiently
+unusual synchronization conventions, even the assigned speed of a
+slowly moving object can differ substantially.
+
+1. Deriving the effect on an arbitrary moving object
+
+Begin with an inertial coordinate system $(t,x)$ using Einstein
+synchronization.
+
+Suppose an object moves along the $x$-axis at constant velocity
+\begin{equation}
+v = \frac{dx}{dt}
+\end{equation}
+
+Now introduce a different synchronization convention:
+\begin{equation}
+t' = t + \frac{\kappa x}{c}
+\end{equation}
+
+where $-1<\kappa<1$, and leave $x$ unchanged.
+
+Differentiating,
+\begin{equation}
+dt' = dt + \frac{\kappa}{c} dx
+\end{equation}
+
+Therefore,
+\begin{equation}
+\frac{dt'}{dt} = 1 + \frac{\kappa v}{c}
+\end{equation}
+
+The object's velocity in the new coordinates is
+\begin{equation}
+v' = \frac{dx}{dt'} = \frac{dx/dt}{dt'/dt}
+\end{equation}
+
+Hence,
+\begin{equation}
+v' = \frac{v}{1 + \kappa v / c}
+\end{equation}
+
+This transformation applies to any object, regardless of its speed.
+
+For light traveling in the $+x$ direction, $v=c$, giving
+\begin{equation}
+c'_{+} = \frac{c}{1 + \kappa}
+\end{equation}
+
+For light traveling in the $-x$ direction, $v=-c$, giving
+\begin{equation}
+c'_{-} = \frac{c}{1 - \kappa}
+\end{equation}
+for the magnitude of its velocity.
+
+These are precisely the anisotropic one-way light speeds associated
+with Reichenbach synchronization, where
+\begin{equation}
+\epsilon = \frac{1+\kappa}{2}
+\end{equation}
+
+2. What happens to a slowly moving object?
+
+Suppose a spacecraft travels at $1{,}000\ \text{m/s}$ in
+Einstein-synchronized coordinates.
+
+Even if we choose a very extreme synchronization convention,
+$\kappa=0.99$, its assigned velocity becomes
+\begin{equation}
+v' = \frac{1000}{1 + 0.99(1000/c)} \approx 999.9967 \text{m/s}
+\end{equation}
+
+The difference is only about $0.0033\ \text{m/s}$.
+
+The reason is that $\frac{\kappa v}{c}$ is tiny whenever $v \ll c$.
+
+In fact, for any admissible constant $\kappa$, the relative difference
+between the assigned speed and the Einstein-synchronized speed is of
+order $v/c$.
+
+Here are some examples, using $\kappa=0.99$:
+
+\begin{tabularx}{1.0\textwidth}{|p{2.5cm}|p{3.5cm}|p{3cm}|}
+\cline{1-3}
+Einstein speed & New coordinate speed & Relative difference
+\\ \cline{1-3}
+1 m/s & 0.999999997 m/s & 0.00000033\%
+\\ \cline{1-3}
+1,000 m/s & 999.9967 m/s & 0.00033\%
+\\ \cline{1-3}
+30,000 m/s & 29,997.03 m/s & 0.0099\%
+\\ \cline{1-3}
+$0.5c$ & $0.3344c$ & 33.1\%
+\\ \cline{1-3}
+$c$ & $0.5025c$ & 49.75\%
+\\ \cline{1-3}
+\end{tabularx}
+
+So although the conceptual issue is identical for slow-moving objects
+and light, the numerical consequences differ enormously.
+
+3. Can we measure the one-way speed of an object using just one clock?
+
+There is an interesting distinction between a one-way trip and a round
+trip.
+
+Imagine an object travels from $A$ to $B$, separated by a known
+distance $L$.
+
+If we measure its departure time using a clock at $A$ and its arrival
+time using a clock at $B$, the calculated speed is
+$v_{AB} = L / (t_B - t_A)$.
+
+This requires a synchronization convention between the two clocks.
+
+But suppose instead that we send the object from $A$ to $B$, turn it
+around, and bring it back to $A$.  We can measure the total elapsed
+time using only the clock at $A$.
+
+That measurement is synchronization-independent.
+
+However, it determines the average speed over the complete journey,
+not the speed of the outward leg alone.
+
+4. What if the object carries its own clock?
+
+This is where massive objects differ significantly from light.
+
+A spacecraft can carry a clock and measure its own elapsed proper time
+$\Delta\tau$ between departure and arrival.
+
+For inertial motion in special relativity,
+\begin{equation}
+\Delta \tau = \Delta t \sqrt{ 1 - \frac{v^2}{c^2} }
+\end{equation}
+
+where $\Delta t$ is the Einstein-coordinate travel time.
+
+Could we determine the spacecraft's speed without synchronizing clocks
+at $A$ and $B$?
+
+Yes, if we know additional physical information.
+
+For example, suppose the spacecraft travels inertially between two
+markers that are at rest relative to one another, separated by a known
+proper distance $L$.
+
+Its onboard clock measures the elapsed proper time $\Delta\tau$.
+
+Then
+\begin{equation}
+\Delta \tau = \frac{L}{v} \sqrt{ 1 - \frac{v^2}{c^2} }
+\end{equation}
+
+Solving for $v$,
+\begin{equation}
+v = \frac{L}{\sqrt{ \Delta \tau^2 + (L/c)^2 }}
+\end{equation}
+
+Here $v$ is the speed relative to the inertial rest frame of the
+markers, expressed using that frame's standard Einstein
+synchronization.
+
+No distant clock synchronization is required to obtain this numerical
+value.
+
+This does not contradict synchronization conventionality: the measured
+proper time and distance are invariant quantities, and the derived $v$
+is specifically the Einstein-synchronized velocity associated with the
+markers' rest frame.
+
+In other words, additional assumptions and invariant measurements can
+select a useful velocity parameter without making every possible
+coordinate velocity identical.
+
+5. An even more fundamental distinction
+
+There are two related but different questions:
+
+Question A: Can we measure a physical object's motion relative to a
+local observer?
+
+Yes.  We can measure its instantaneous velocity locally using a single
+observer's clock and measuring apparatus, or using Doppler shifts and
+other local observations.  No distant synchronization convention is
+needed.
+
+Question B: Can we assign a unique coordinate speed to an object
+traveling between distant points without specifying how distant clocks
+are synchronized?
+
+No.  Different synchronization conventions assign different elapsed
+coordinate times to the same journey, and therefore different one-way
+coordinate speeds.
+
+The same distinction applies to light.
+
+For example, a local inertial observer measures the speed of light in
+vacuum to be $c$, independently of any convention for synchronizing
+distant clocks.
+
+But the speed assigned to light traveling from Earth to a distant star
+depends on the time coordinate used.
+
+6. A consequence for the Earth-centered convention we discussed
+
+Recall the Earth-centered synchronization $t' = t + ar/c$.
+
+For a radially moving object,
+\begin{equation}
+v'_r = \frac{v_r}{1 + av_r/c}
+\end{equation}
+
+For inward motion, $v_r<0$.
+
+In the limiting convention $a=1$, an inward-moving object with
+Einstein-coordinate speed $v$ (as a positive magnitude) has assigned
+inward speed
+\begin{equation}
+v'_{inward} = \frac{v}{1 - v/c}
+\end{equation}
+
+Thus an inward-moving spacecraft at $0.5c$ is assigned a speed of $c$,
+while one at $0.9c$ is assigned a speed of $9c$.
+
+But a spacecraft moving inward at $1{,}000\ \text{m/s}$ is still
+assigned approximately $1{,}000.0033\ \text{m/s}$.
+
+The same synchronization convention affects all moving objects, not
+just light.
+
+The central conclusion: The conventionality of distant clock
+synchronization is not fundamentally a peculiarity of light.  It
+affects the coordinate description of every moving object.  Light is
+special because its speed is large enough that the differences between
+synchronization conventions can be dramatic, whereas for ordinary
+slow-moving objects those differences are usually negligible.
+
+There is also a deeper question here: whether the one-way speed of a
+slowly moving object can be used to establish a synchronization
+convention independently of light.  That is closely related to the
+concept of slow clock transport and to whether it provides an
+independent justification for Einstein synchronization.
 
 \end{document}
