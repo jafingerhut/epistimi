@@ -847,20 +847,20 @@ which is interesting.
 \label{sec:scen1b-CtoBLETfriendly}
 
 The derivation is nearly identical to that in
-Section~\ref{sec:scen1b-BtoCLETfriendly}.
+Appendix~\ref{app:scen1b-Bsending}.
 Here we only mention a few equations along the way that have
 noticeable differences.
 
 The formula $l_A(n,t_A)$ for the position of the $n$-th pulse emitted
 by $C$ at $A$'s time $t_A$ is given below.
-Here we use the same choice of $d=1$ if $C$'s $x$ coordinate is
-greater than $B$, otherwise $d=-1$.
+Again we assume that $C$'s $x$ coordinate remains greater than $B$
+throughout the time of interest, to simplify things slightly.
 \begin{equation}
-l_A(n, t_A) = (v_C + dc) \gamma_C nT - dc t_A + Z'
+l_A(n, t_A) = (v_C + c) \gamma_C nT - c t_A + Z'
 \end{equation}
 $A$'s time when $B$ receives the $n$-th pulse $r_A(n)$ is:
 \begin{equation}
-r_A(n) = \frac{d + \beta_C}{d + \beta_B} \gamma_C nT + Y'
+r_A(n) = \frac{1 + \beta_C}{1 + \beta_B} \gamma_C nT + Y'
 \end{equation}
 and $B$'s time when it receives the $n$-th pulse from $C$ is:
 \begin{align*}
@@ -869,21 +869,18 @@ r_B(n) & = \frac{1}{\gamma_B} r_A(n) + (\text{constants independent of $n$})
 and finally:
 \begin{align*}
 r_B(n+1) - r_B(n)
-       & = ( D_C / D_B ) T & & \text{for case of $d=1$} \\
-r_B(n+1) - r_B(n)
-       & = ( D_B / D_C ) T & & \text{for case of $d=-1$}
+       & = ( D_C / D_B ) T
 \end{align*}
 Thus $B$, after measuring the interval between received pulses, if it
-knows $T$ somehow and can calculate the correct one of $(D_C / D_B)$
-and $(D_B / D_C)$, can also calculate the same kind of relative
-velocity between $B$ and $C$ as described at the end of the previous
-section.
+knows $T$ somehow and thus calculates $(D_C / D_B)$, can also
+calculate the same kind of relative velocity between $B$ and $C$ as
+described at the end of the previous section.
 
 
 \subsection{Special Relativity Scenario 1c: Three entities, two of them moving at constant velocity towards or away from each other, but otherwise arbitrary 3-d directions}
 \label{sec:scen1c}
 
-This is a generalized version of Special Relativity Scenario 1b in
+This is a generalized version of Scenario 1b in
 Section~\ref{sec:scen1b}.
 $A$ is at rest at the origin, as before.
 $B$ is moving at constant velocity $\vect{v}_B$ relative to $A$, but
@@ -915,7 +912,7 @@ $C$'s clock runs $1/\gamma_C$ times the speed of $A$'s clock.
 The calculations are a bit more involved than those in the previous
 section, but basically they are straightforward applications of
 Lemma~\ref{lem:IntersectingSpreadingPulse}.  The details are in
-Appendix~\ref{app:scen1c}.
+Appendix~\ref{app:scen1c-Bsending}.
 
 When $B$ sends pulses with period $T_B$ measured on $B$'s clock, $C$
 receives pulses with period $T_C$ measured on $C$'s clock, where:
