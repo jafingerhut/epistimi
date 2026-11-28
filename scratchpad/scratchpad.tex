@@ -1608,7 +1608,7 @@ clock by a factor of $1/\gamma_S$.
 Figure~\ref{fig:compare-d_E-to-d_A-D-1000} is the same as
 Figure~\ref{fig:compare-d_E-to-d_A-D-3}, except it is for $D=1000$, so
 all of the observers are much further away from the rods.
-\begin{figure}[h!]
+\begin{figure}[!ht]
 	\centering
 	\includegraphics[width=0.8\textwidth]{scen2b-where-E-starts-to-receive-pulse-3-at-A-location-D-1000.0-beta_R-0.000.pdf}
 	\caption{Comparing $d_E$ to $d_A$ when $E$ and $A$ receive pulse 3 at the same time and place, $D=1000$}
@@ -1977,6 +1977,123 @@ $\eta_2=0$.
 \subsection{Relativistic velocity addition and subtraction in 3 dimensions}
 \label{app:3drelvelocityaddsub}
 
+Note: These equations can be derived from the Lorentz transformation
+equations.  See
+Appendices~\ref{app:3d-derive-relativistic-velocity-addition-eqns}
+and~\ref{app:3d-derive-relativistic-velocity-subtraction-eqns}.
+
+Given:
+\begin{itemize}
+\item velocity $\vect{v}$ of inertial frame $S'$ as measured in frame $S$, and
+\item velocity $\vect{u}'$ of an object as measured in frame $S'$
+\end{itemize}
+we wish to find the velocity $\vect{u}$ of the object as measured in
+frame $S$.
+This can be determined by performing the relativistic velocity
+addition of $\vect{v}$ and $\vect{u}'$:
+\begin{align}
+\vect{u} = \vect{v} \oplus \vect{u}'
+  & = \frac{ \vect{u}' + \left[ (\gamma_v-1) \frac{\vect{v} \cdot \vect{u}'}{v^2} + \gamma_v \right] \vect{v} }
+           { \gamma_v (1 + \frac{\vect{v} \cdot \vect{u}'}{c^2}) } & & \text{\cite{WikipediaVelocityAdditionFormula}} \label{eqn:relVelocityAdd1} \\
+  & = \frac{ \vect{v} + \vect{u}' + \frac{\gamma_v}{\gamma_v+1} (\vect{u}' \times \vect{v}) \times \vect{v} / c^2 }
+           { 1 + \frac{\vect{v} \cdot \vect{u}'}{c^2} } \label{eqn:relVelocityAdd2} \\
+  & = \vect{u}_{\parallel} + \vect{u}_{\perp} \label{eqn:relVelocityAddComponents}
+\end{align}
+where:
+\begin{align}
+\vect{u}_{\parallel}
+  & = \frac{ \vect{v} + \vect{u}'_{\parallel} }{1 + \frac{ \vect{v} \cdot \vect{u}'}{c^2} } \label{eqn:relVelocityAddParallelComponent} \\
+\vect{u}_{\perp}
+  & = \frac{ \vect{u}'_{\perp} }{\gamma_v (1 + \frac{ \vect{v} \cdot \vect{u}'}{c^2} )} \label{eqn:relVelocityAddPerpendicularComponent}
+\end{align}
+Notes:
+\begin{itemize}
+\item Formulas for $\vect{u}'_{\parallel}$ and $\vect{u}'_{\perp}$ can
+  be found in the
+  Appendix~\ref{app:decomposeVectorIntoParallelPlusPerpendicular}
+\item $\gamma_v$ has the subscript $v$ to make it explicit that
+  $\gamma_v = 1/\sqrt{1-v^2/c^2}$.  $\gamma_v$ is independent of the
+  vector $u'$.
+\item The operation $\oplus$ is {\em not} commutative, i.e.
+  $\vect{u} \oplus \vect{v} = \vect{v} \oplus \vect{u}$ is false,
+  except in a few special cases (e.g. $\vect{u}$ is parallel to
+  $\vect{v}$, or one of them is 0).  Be careful when using $\oplus$ to
+  get the order as it needs to be for the problem at hand.  It is
+  especially confusing that some authors use not only other symbols
+  besides $\oplus$ for this operation, but some also reverse the order
+  of operands!  See Appendix~\ref{TODO} for details.
+\end{itemize}
+
+It is only a few steps of algebra
+to substitute Equations~\eqref{eqn:relVelocityAddParallelComponent}
+and~\eqref{eqn:relVelocityAddPerpendicularComponent}
+into~\eqref{eqn:relVelocityAddComponents} and show it is equal
+to~\eqref{eqn:relVelocityAdd1}, so we will not do so here.
+Similarly, it is not many steps to show that
+Equations~\eqref{eqn:relVelocityAdd1} and~\eqref{eqn:relVelocityAdd2}
+are equal, using~\eqref{eqn:uPerpendicular}.
+
+Given:
+\begin{itemize}
+\item velocity $\vect{v}$ of inertial frame $S'$ as measured in frame $S$, and
+\item velocity $\vect{u}$ of an object as measured in frame $S$
+\end{itemize}
+we wish to find the velocity $\vect{u}'$ of the object as measured in
+frame $S'$.
+This can be determined by performing the relativistic velocity
+subtraction of $\vect{v}$ from $\vect{u}$:
+\begin{align}
+\vect{u}' = \vect{u} \ominus \vect{v}
+  & = \frac{ \vect{u} - \vect{v} + \frac{\gamma_v}{\gamma_v+1} (\vect{u} \times \vect{v}) \times \vect{v} / c^2 }
+           { 1 - \frac{\vect{u} \cdot \vect{v}}{c^2} } & & \text{\cite{Koczan2021}} \\
+  & = \vect{u}'_{\parallel} + \vect{u}'_{\perp} \label{eqn:relVelocitySubComponents}
+\end{align}
+where:
+\begin{align}
+\vect{u}'_{\parallel}
+  & = \frac{ \vect{u}_{\parallel} - \vect{v}}{1 - \frac{ \vect{u} \cdot \vect{v}}{c^2} } \label{eqn:relVelocitySubParallelComponent} \\
+\vect{u}'_{\perp}
+  & = \frac{ \vect{u}_{\perp} }{\gamma_v (1 - \frac{ \vect{u} \cdot \vect{v}}{c^2} )} \label{eqn:relVelocitySubPerpendicularComponent}
+\end{align}
+Equations~\eqref{eqn:relVelocitySubParallelComponent}
+and~\eqref{eqn:relVelocitySubPerpendicularComponent}
+are derived from the Lorentz transformation equations
+in Appendix~\ref{app:3d-derive-relativistic-velocity-subtraction-eqns}.
+
+The table below summarizes some identities true for 1-dimensional and
+3-dimensional relativistic velocity addition and subtraction.
+
+\begin{center}
+\begin{tabularx}{1.0\textwidth}{|p{4cm}|p{2cm}|p{7cm}|}
+\cline{1-3}
+Identity & True in 1-d? & True in 3-d?
+\\ \cline{1-3}
+$\vect{a} \oplus 0 = 0 \oplus \vect{a} = \vect{a}$ & yes & yes
+\\ \cline{1-3}
+$0 \ominus \vect{b} = -\vect{b}$ & yes & yes
+\\ \cline{1-3}
+$(\vect{a} \oplus \vect{b}) \ominus \vect{a} = \vect{b}$ & yes & yes (Lemma~\ref{lem:3d-relplusminus1-holds})
+\\ \cline{1-3}
+$\vect{a} \oplus (\vect{b} \ominus \vect{a}) = \vect{b}$ & yes & yes (nearly identical to Lemma~\ref{lem:3d-relplusminus1-holds})
+\\ \cline{1-3}
+$|\vect{a} \oplus \vect{b}| = c$ if $|\vect{a}|=c$ or $|\vect{b}|=c$ & yes & yes (Lemma~\ref{lem:magVplusC})
+\\ \cline{1-3}
+$\vect{a} \ominus \vect{b} = (-\vect{b}) \oplus \vect{a}$ & yes & yes
+\\ \cline{1-3}
+$\vect{a} \oplus \vect{b} = \vect{b} \oplus \vect{a}$ & yes & no, but $|\vect{a} \oplus \vect{b}| = |\vect{b} \oplus \vect{a}|$ is true (Lemma~\ref{lem:magnitudeRelVecPlusMinus})
+\\ \cline{1-3}
+$\vect{a} \ominus \vect{b} = -(\vect{b} \ominus \vect{a})$ & yes & no, but $|\vect{a} \ominus \vect{b}|=|\vect{b} \ominus \vect{a}|$ is true (Lemma~\ref{lem:magnitudeRelVecPlusMinus})
+\\ \cline{1-3}
+$(\vect{a} \oplus \vect{b}) \oplus \vect{d} = \vect{a} \oplus (\vect{b} \oplus \vect{d})$ & yes & no
+\\ \cline{1-3}
+\end{tabularx}
+\end{center}
+
+Note that if we restrict our attention to 3-d vectors that are all
+parallel to some unit vector $\hatvec{d}$, then all such 3-d vectors
+are 1-dimensional along the line parallel to $\hatvec{d}$, and all 1-d
+identities above apply to that subset of 3-d velocity vectors.
+
 
 \subsubsection{Decomposing vector $\vect{u}$ into components parallel and perpendicular to vector $\vect{v}$}
 \label{app:decomposeVectorIntoParallelPlusPerpendicular}
@@ -2023,67 +2140,8 @@ Divide both sides of that equation by $v^2$ and rearrange a bit to get:
 \end{align}
 
 
-\subsubsection{Relativistic velocity addition and subtraction in 3 dimensions}
-\label{app:3drelvelocityadd}
-
-Note: These equations can be derived from the Lorentz transformation
-equations.  See
-Appendices~\ref{app:3d-derive-relativistic-velocity-addition-eqns}
-and~\ref{app:3d-derive-relativistic-velocity-subtraction-eqns}.
-
-Let:
-\begin{align*}
-  \vect{v} & & \text{velocity of frame $S'$ relative to frame $S$} \\
-  \vect{u}' & & \text{velocity of object in frame $S'$} \\
-  \vect{u} & & \text{velocity of object in frame $S$}
-\end{align*}
-\begin{align}
-\vect{u} = \vect{v} \oplus \vect{u}'
-  & = \frac{ \vect{u}' + \left[ (\gamma-1) \frac{\vect{v} \cdot \vect{u}'}{v^2} + \gamma \right] \vect{v} }
-           { \gamma (1 + \frac{\vect{v} \cdot \vect{u}'}{c^2}) } & & \text{\cite{WikipediaVelocityAdditionFormula}} \label{eqn:relVelocityAdd1} \\
-  & = \frac{ \vect{v} + \vect{u}' + \frac{\gamma}{\gamma+1} (\vect{u}' \times \vect{v}) \times \vect{v} / c^2 }
-           { 1 + \frac{\vect{v} \cdot \vect{u}'}{c^2} } \label{eqn:relVelocityAdd2} \\
-  & = \vect{u}_{\parallel} + \vect{u}_{\perp} \label{eqn:relVelocityAddComponents}
-\end{align}
-where:
-\begin{align}
-\vect{u}_{\parallel}
-  & = \frac{ \vect{v} + \vect{u}'_{\parallel} }{1 + \frac{ \vect{v} \cdot \vect{u}'}{c^2} } \label{eqn:relVelocityAddParallelComponent} \\
-\vect{u}_{\perp}
-  & = \frac{ \vect{u}'_{\perp} }{\gamma (1 + \frac{ \vect{v} \cdot \vect{u}'}{c^2} )} \label{eqn:relVelocityAddPerpendicularComponent}
-\end{align}
-and formulas for $\vect{u}'_{\parallel}$ and $\vect{u}'_{\perp}$ can
-be found in the previous section.  It is only a few steps of algebra
-to substitute Equations~\eqref{eqn:relVelocityAddParallelComponent}
-and~\eqref{eqn:relVelocityAddPerpendicularComponent}
-into~\eqref{eqn:relVelocityAddComponents} and show it is equal
-to~\eqref{eqn:relVelocityAdd1}, so we will not do so here.
-Similarly, it is not many steps to show that
-Equations~\eqref{eqn:relVelocityAdd1} and~\eqref{eqn:relVelocityAdd2}
-are equal, using~\eqref{eqn:uPerpendicular}.
-Equations~\eqref{eqn:relVelocityAddParallelComponent}
-and~\eqref{eqn:relVelocityAddPerpendicularComponent}
-are derived from the Lorentz transformation equations
-in Appendix~\ref{app:3d-derive-relativistic-velocity-addition-eqns}.
-
-Relativistic velocity subtraction:
-\begin{align}
-\vect{u}' = \vect{u} \ominus \vect{v}
-  & = \frac{ \vect{u} - \vect{v} + \frac{\gamma}{\gamma+1} (\vect{u} \times \vect{v}) \times \vect{v} / c^2 }
-           { 1 - \frac{\vect{u} \cdot \vect{v}}{c^2} } & & \text{\cite{Koczan2021}} \\
-  & = \vect{u}'_{\parallel} + \vect{u}'_{\perp} \label{eqn:relVelocitySubComponents}
-\end{align}
-where:
-\begin{align}
-\vect{u}'_{\parallel}
-  & = \frac{ \vect{u}_{\parallel} - \vect{v}}{1 - \frac{ \vect{u} \cdot \vect{v}}{c^2} } \label{eqn:relVelocitySubParallelComponent} \\
-\vect{u}'_{\perp}
-  & = \frac{ \vect{u}_{\perp} }{\gamma (1 - \frac{ \vect{u} \cdot \vect{v}}{c^2} )} \label{eqn:relVelocitySubPerpendicularComponent}
-\end{align}
-Equations~\eqref{eqn:relVelocitySubParallelComponent}
-and~\eqref{eqn:relVelocitySubPerpendicularComponent}
-are derived from the Lorentz transformation equations
-in Appendix~\ref{app:3d-derive-relativistic-velocity-subtraction-eqns}.
+\subsubsection{Proofs and counterexamples of 3-d relativistic velocity identities}
+\label{app:3drelvelocity-identities}
 
 I was able to get Mathematica to confirm that
 for all vectors $\vect{u}$, $\vect{v}$:
@@ -2141,41 +2199,6 @@ $(\vect{u} \oplus \vect{v}) \ominus \vect{u} = \vect{v}$.
 \end{proof}
 
 
-\subsubsection{Identities about 3-d relativistic velocity addition and subtraction}
-\label{app:3drelvelocityadd-identities}
-
-\begin{center}
-\begin{tabularx}{1.0\textwidth}{|p{4cm}|p{2cm}|p{7cm}|}
-\cline{1-3}
-Identity & True in 1-d? & True in 3-d?
-\\ \cline{1-3}
-$a \oplus 0 = 0 \oplus a = a$ & yes & yes
-\\ \cline{1-3}
-$0 \ominus b = -b$ & yes & yes
-\\ \cline{1-3}
-$(a \oplus b) \ominus a = b$ & yes & yes (Lemma~\ref{lem:3d-relplusminus1-holds})
-\\ \cline{1-3}
-$a \oplus (b \ominus a) = b$ & yes & yes (nearly identical to Lemma~\ref{lem:3d-relplusminus1-holds})
-\\ \cline{1-3}
-$|a \oplus b| = c$ if $|a|=c$ or $|b|=c$ & yes & yes (Lemma~\ref{lem:magVplusC})
-\\ \cline{1-3}
-$a \oplus b = b \oplus a$ & yes & no, but $|a \oplus b| = |b \oplus a|$ is true (Lemma~\ref{lem:magnitudeRelVecPlusMinus})
-\\ \cline{1-3}
-$a \ominus b = - (b \ominus a)$ & yes & no, but $|a \ominus b|=|b \ominus a|$ is true (Lemma~\ref{lem:magnitudeRelVecPlusMinus})
-\\ \cline{1-3}
-$(a \oplus b) \oplus d = a \oplus (b \oplus d)$ & yes & no
-\\ \cline{1-3}
-$a \oplus (-b) = a \ominus b$ & yes & no
-\\ \cline{1-3}
-$a \ominus (-b) = a \oplus b$ & yes & no
-\\ \cline{1-3}
-\end{tabularx}
-\end{center}
-
-Note that if we restrict our attention to 3-d vectors that are all
-along a line of some unit vector $\hatvec{d}$, then all such 3-d
-vectors are 1-dimensional along that line, and all 1-d identities
-above apply to that subset of 3-d velocity vectors.
 
 \paragraph{3-d counterexample where $a \oplus b \neq b \oplus a$}
 \begin{align*}
