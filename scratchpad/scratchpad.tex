@@ -2064,11 +2064,15 @@ The table below summarizes some identities true for 1-dimensional and
 3-dimensional relativistic velocity addition and subtraction.
 
 \begin{center}
-\begin{tabularx}{1.0\textwidth}{|p{4cm}|p{2cm}|p{7cm}|}
+\begin{tabularx}{1.0\textwidth}{|p{5cm}|p{2cm}|p{7cm}|}
 \cline{1-3}
 Identity & True in 1-d? & True in 3-d?
 \\ \cline{1-3}
 $\vect{a} \oplus 0 = 0 \oplus \vect{a} = \vect{a}$ & yes & yes
+\\ \cline{1-3}
+$\vect{a} \ominus \vect{b} = (-\vect{b}) \oplus \vect{a}$ & yes & yes
+\\ \cline{1-3}
+$\vect{a} \oplus (-\vect{a}) = (-\vect{a}) \oplus \vect{a} = 0$ & yes & yes
 \\ \cline{1-3}
 $0 \ominus \vect{b} = -\vect{b}$ & yes & yes
 \\ \cline{1-3}
@@ -2077,8 +2081,6 @@ $(\vect{a} \oplus \vect{b}) \ominus \vect{a} = \vect{b}$ & yes & yes (Lemma~\ref
 $\vect{a} \oplus (\vect{b} \ominus \vect{a}) = \vect{b}$ & yes & yes (nearly identical to Lemma~\ref{lem:3d-relplusminus1-holds})
 \\ \cline{1-3}
 $|\vect{a} \oplus \vect{b}| = c$ if $|\vect{a}|=c$ or $|\vect{b}|=c$ & yes & yes (Lemma~\ref{lem:magVplusC})
-\\ \cline{1-3}
-$\vect{a} \ominus \vect{b} = (-\vect{b}) \oplus \vect{a}$ & yes & yes
 \\ \cline{1-3}
 $\vect{a} \oplus \vect{b} = \vect{b} \oplus \vect{a}$ & yes & no, but $|\vect{a} \oplus \vect{b}| = |\vect{b} \oplus \vect{a}|$ is true (Lemma~\ref{lem:magnitudeRelVecPlusMinus})
 \\ \cline{1-3}
@@ -2199,7 +2201,6 @@ $(\vect{u} \oplus \vect{v}) \ominus \vect{u} = \vect{v}$.
 \end{proof}
 
 
-
 \paragraph{3-d counterexample where $a \oplus b \neq b \oplus a$}
 \begin{align*}
   a & = (0.5c, 0, 0) \\
@@ -2219,18 +2220,6 @@ mentioned earlier.
   a \oplus (b \oplus b) & = (0.5c, 0.693c, 0)
 \end{align*}
 
-\paragraph{3-d counterexample where $a \oplus (-b) \neq a \ominus b$}
-\begin{align*}
-  a & = (0.4c, 0.1c, 0) \\
-  b & = (0.2c, 0.3c, 0) \\
-  a \oplus (-b) & = (0.219c, -0.201c, 0) \\
-  a \ominus b & = (0.207c, -0.213c, 0)
-\end{align*}
-The same counterexample demonstrates that
-$a \ominus (-b) \neq a \oplus b$.
-This example also demonstrates that
-$|a \oplus (-b)| = |a \ominus b|$ is not true for arbitrary
-3-dimensional velocity vectors.
 
 \paragraph{3-d counterexample where $a \ominus b \neq - (b \ominus a)$}
 \begin{align*}
