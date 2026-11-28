@@ -766,8 +766,9 @@ $B$ uses his local clock to time the sending of light pulses to $C$,
 sending pulses once every time interval $T$, according to $B$'s clock.
 At what period does $C$ receive the pulses?
 
-To make the calculations as easily applicable to Lorentz Ether Theory
-as possible, all calculations will be done in $A$'s inertial frame.
+To make the calculations applicable to Lorentz Ether Theory as well,
+all calculations will be done in $A$'s inertial frame, which in LET is
+the frame at rest relative to the ether.
 
 Define $q_A(n)$ and $q_B(n)$ the same way as they were in
 Section~\ref{sec:scen1a-BtoA}.  As explained there, when $A$ makes the
@@ -781,92 +782,22 @@ t_C & = t_A/\gamma_C - \Delta_C/\gamma_C & & \text{equivalent to previous equati
 x_B(t_A) & = I_B + v_B t_A & & \text{relationship of $B$'s position and time, in $A$'s frame} \label{eqn:scen1b-posB} \\
 x_C(t_A) & = I_C + v_C t_A & & \text{relationship of $C$'s position and time, in $A$'s frame} \label{eqn:scen1b-posC}
 \end{align}
-Also by special relativity assumptions, $A$ considers the pulse to
-travel from $B$ to $C$ at constant speed $c$.
-The $n$-th pulse is emitted at time $q_A(n)$ in $A$'s frame, so the
-pulse's position as a function of $A$'s time $t_A$ is given by
-$l_A(n, t_A)$ below.
-Note that $d$ is 1 if $C$'s $x$ coordinate is greater than $B$'s, and
-thus the pulse of interest is moving in the increasing $x$
-direction.  Otherwise $d$ is -1.
-\begin{align*}
-l_A(n, t_A)
-  & = \text{(position of $B$ when emitted)} \\
-  &   + \text{(distance traveled after emission)} \\
-  & = x_B(q_A(n)) + d (t_A - q_A(n)) c & & \text{for any time $t_A \geq q_A(n)$} \\
-  & = I_B + v_B q_A(n) + d (t_A - q_A(n)) c & & \text{substitute Eqn.~\eqref{eqn:scen1b-posB}} \\
-  & = (v_B - dc) q_A(n) + dc t_A + I_B & & \text{algebra} \\
-  & = (v_B - dc) \gamma_B nT + dc t_A + ((v_B-dc)\Delta_B + I_B) & & \text{substitute Eqn.~\eqref{eqn:scen1b-timeArelB}} \\
-  & = (v_B - dc) \gamma_B nT + dc t_A + Z & & \text{$Z$ is constants, independent of $n$ and $t_A$}
-\end{align*}
-To find $A$'s time $r_A(n)$ when $C$ receives the pulse,
-solve for the time that makes the pulse position the same as $C$'s position:
-\begin{align*}
-x_C(r_A(n)) & = l_A(n, r_A(n)) \\
-I_C + v_C r_A(n) & = (v_B - dc) \gamma_B nT + dc r_A(n) + Z & & \text{substitute Eqn.~\eqref{eqn:scen1b-posC}} \\
-(v_C - dc) r_A(n) & = (v_B - dc) \gamma_B nT + (Z - I_C) & & \text{algebra} \\
-r_A(n) & = \frac{v_B - dc}{v_C - dc} \gamma_B nT + \frac{Z - I_C}{v_C - dc} & & \text{divide by $v_C-dc$} \\
-r_A(n) & = \frac{d - \beta_B}{d -  \beta_C} \gamma_B nT + \frac{Z - I_C}{v_C - dc} & & \text{defn. of $\beta_B, \beta_C$} \\
-r_A(n) & = \frac{d - \beta_B}{d - \beta_C} \gamma_B nT + Y & & \text{$Y$ is a constant, independent of $n$}
-\end{align*}
-According to $A$ and its special relativity assumptions,
-$C$'s clock runs slower, at a rate $1/\gamma_C$ times that of $A$'s clock.
-So $C$'s time $r_C(n)$ to receive the $n$-th pulse sent by $B$ is:
-\begin{align*}
-r_C(n) & = \frac{1}{\gamma_C} r_A(n) - \Delta_C/\gamma_C & & \text{Eqn.~\eqref{eqn:scen1b-timeArelC}} \\
-       & = \frac{\gamma_B}{\gamma_C} \left( \frac{d-\beta_B}{d-\beta_C} \right) nT + \frac{Y-\Delta_C}{\gamma_C}
-\end{align*}
-The time that $C$ measures on his clock between two consecutive received
-pulses is:
-\begin{align*}
-r_C(n+1) - r_C(n)
-  & = \frac{\gamma_B}{\gamma_C} \left( \frac{d-\beta_B}{d-\beta_C} \right) T \\
-  & = \sqrt{ \frac{1-\beta_C^2}{1-\beta_B^2} } \left( \frac{d-\beta_B}{d-\beta_C} \right) T & & \text{Defn.~\eqref{defn:LorentzFactor}}
-\end{align*}
-From here there are two slightly different cases, depending on the
-value of $d$.  First let us finish the problem for the case of $d=1$,
-when $C$ is at a greater $x$ coordinate than $B$:
-\begin{align*}
-r_C(n+1) - r_C(n)
-  & = \sqrt{ \frac{1+\beta_C}{1-\beta_C} } \sqrt { \frac{1-\beta_B}{1+\beta_B} } T & & \text{algebra} \\
-  & = ( D_C / D_B ) T & & \text{defn. of $D_B, D_C$}
-\end{align*}
-Now for the case $d=-1$, when $C$ is at a lesser $x$ coordinate than
-$B$:
-\begin{align*}
-r_C(n+1) - r_C(n)
-  & = \sqrt{ \frac{1-\beta_C^2}{1-\beta_B^2} } \left( \frac{-1-\beta_B}{-1-\beta_C} \right) T \\
-  & = \sqrt{ \frac{1-\beta_C^2}{1-\beta_B^2} } \left( \frac{1+\beta_B}{1+\beta_C} \right) T & & \text{algebra} \\
-  & = \sqrt{ \frac{1-\beta_C}{1+\beta_C} } \sqrt { \frac{1+\beta_B}{1-\beta_B} } T & & \text{algebra} \\
-  & = ( D_B / D_C ) T & & \text{defn. of $D_B, D_C$}
-\end{align*}
 
-So when $B$ sends pulses with period $T$ according to $B$'s clock, and
-$C$ is at a greater $x$ coordinate than $B$, $C$ receives from $B$
-pulses with period $(D_C / D_B) T$ on $C$'s clock.  If $C$ is at a
-lesser $x$ coordinate than $B$, $C$ receives pulses with period
-$(D_B / D_C) T$ on $C$'s clock.
+Also by special relativity, or LET where $A$ is at rest relative to
+the ether, $A$ knows the pulse travels from $B$ to $C$ at constant
+speed $c$.
+
+See Appendix~\ref{app:scen1b-Bsending} for details of the calculation
+if you are interested.
+The result is that when $B$ sends pulses with period $T$ according to
+$B$'s clock, and $C$ is at a greater $x$ coordinate than $B$, $C$
+receives from $B$ pulses with period $(D_C / D_B) T$ on $C$'s clock.
 
 Since $D > 0$ and it increases with $\beta$ (see
 Appendix~\ref{app:DopplerFactor}), and thus also with $v$,
-$(D_C / D_B)$ is greater than 1 if $v_C > v_B$, otherwise less than 1,
-and $(D_B / D_C)$ is greater than 1 if $v_C < v_B$.
-
-\begin{tabularx}{1.0\textwidth}{|p{4cm}|p{4cm}|p{4cm}|}
-\cline{1-3}
-       & $v_c < v_B$ & $v_c > v_B$
-\\ \cline{1-3}
-$C$ is at greater $x$ coordinate than $B$ & $C$ and $B$ getting closer.  $(D_C / D_B) < 1$ & $C$ and $B$ getting further.  $(D_C / D_B) > 1$
-\\ \cline{1-3}
-$C$ is at lesser $x$ coordinate than $B$ & $C$ and $B$ getting further.  $(D_B / D_C) > 1$ & $C$ and $B$ getting closer.  $(D_B / D_C) < 1$
-\\ \cline{1-3}
-\end{tabularx}
-
-All of these cases are a bit annoying.  It is good to note that as
-long as you use the one of $D_C / D_B$ and $D_B / D_C$ that is greater
-than 1 if $B$ and $C$ are moving away relative to each other, and the
-one that is less than 1 if $B$ and $C$ are getting closer over time,
-you will get the right answer.
+$(D_C / D_B)$ is greater than 1 if $v_C > v_B$, i.e. $B$ and $C$ are
+getting farther apart, or less less than 1 if $v_C < v_B$, i.e. $B$
+and $C$ are getting closer together.
 
 Aside: If you are curious, the answer provided by ChatGPT for solving
 this problem can be found in Appendix~\ref{sec:scen1b-BtoCdoublecheck}.
@@ -3234,11 +3165,65 @@ It will automatically give you the correct Doppler shift direction
 (blushift or redshift).
 
 
-\section{Details of Scenario 1c calculations}
+\section{Details of Scenario 1 calculations}
 \label{app:scen1c}
 
 
-\subsection{$B$ sends periodic pulses to $C$}
+\subsection{Scenario 1b: $B$ sends periodic pulses to $C$}
+\label{app:scen1b-Bsending}
+
+This section contains the detailed derivation of Scenario 1b, when $B$
+sends periodic pulses to $C$.  See
+Section~\ref{sec:scen1b-BtoCLETfriendly} for the scenario and
+definitions of terms like $q_A(n)$.
+
+The $n$-th pulse is emitted at time $q_A(n)$ in $A$'s frame, so the
+pulse's position as a function of $A$'s time $t_A$ is given by
+$l_A(n, t_A)$ below.
+We only consider cases where $C$'s $x$ coordinate remains greater than
+$B$'s throughout the time of interest, and thus the pulse we care
+about is moving in the increasing $x$ direction.
+\begin{align*}
+l_A(n, t_A)
+  & = \text{(position of $B$ when emitted)} \\
+  &   + \text{(distance traveled after emission)} \\
+  & = x_B(q_A(n)) + (t_A - q_A(n)) c & & \text{for any time $t_A \geq q_A(n)$} \\
+  & = I_B + v_B q_A(n) + (t_A - q_A(n)) c & & \text{substitute Eqn.~\eqref{eqn:scen1b-posB}} \\
+  & = (v_B - c) q_A(n) + c t_A + I_B & & \text{algebra} \\
+  & = (v_B - c) \gamma_B nT + c t_A + ((v_B-c)\Delta_B + I_B) & & \text{substitute Eqn.~\eqref{eqn:scen1b-timeArelB}} \\
+  & = (v_B - c) \gamma_B nT + c t_A + Z & & \text{$Z$ is constants, independent of $n$ and $t_A$}
+\end{align*}
+To find $A$'s time $r_A(n)$ when $C$ receives the pulse,
+solve for the time that makes the pulse position the same as $C$'s position:
+\begin{align*}
+x_C(r_A(n)) & = l_A(n, r_A(n)) \\
+I_C + v_C r_A(n) & = (v_B - c) \gamma_B nT + c r_A(n) + Z & & \text{substitute Eqn.~\eqref{eqn:scen1b-posC}} \\
+(v_C - c) r_A(n) & = (v_B - c) \gamma_B nT + (Z - I_C) & & \text{algebra} \\
+r_A(n) & = \frac{v_B - c}{v_C - c} \gamma_B nT + \frac{Z - I_C}{v_C - c} & & \text{divide by $v_C-c$} \\
+r_A(n) & = \frac{1 - \beta_B}{1 - \beta_C} \gamma_B nT + \frac{Z - I_C}{v_C - c} & & \text{defn. of $\beta_B, \beta_C$} \\
+r_A(n) & = \frac{1 - \beta_B}{1 - \beta_C} \gamma_B nT + Y & & \text{$Y$ is a constant, independent of $n$}
+\end{align*}
+According to $A$, $C$'s clock runs slower at a rate $1/gamma_c$ times
+that of $A$'s clock, either (a) by special relativity assumptions, or
+(b) $A$ knowing that $C$'s clock is in motion relative to the ether
+and thus physically runs slower.
+So $C$'s time $r_C(n)$ to receive the $n$-th pulse sent by $B$ is:
+\begin{align*}
+r_C(n) & = \frac{1}{\gamma_C} r_A(n) - \Delta_C/\gamma_C & & \text{Eqn.~\eqref{eqn:scen1b-timeArelC}} \\
+       & = \frac{\gamma_B}{\gamma_C} \left( \frac{1-\beta_B}{1-\beta_C} \right) nT + \frac{Y-\Delta_C}{\gamma_C}
+\end{align*}
+The time that $C$ measures on his clock between two consecutive received
+pulses is:
+\begin{align*}
+r_C(n+1) - r_C(n)
+  & = \frac{\gamma_B}{\gamma_C} \left( \frac{1-\beta_B}{1-\beta_C} \right) T \\
+  & = \sqrt{ \frac{1-\beta_C^2}{1-\beta_B^2} } \left( \frac{1-\beta_B}{1-\beta_C} \right) T & & \text{Defn.~\eqref{defn:LorentzFactor}} \\
+  & = \sqrt{ \frac{1+\beta_C}{1-\beta_C} } \sqrt { \frac{1-\beta_B}{1+\beta_B} } T & & \text{algebra} \\
+  & = ( D_C / D_B ) T & & \text{defn. of $D_B, D_C$}
+\end{align*}
+
+
+\subsection{Scenario 1c: $B$ sends periodic pulses to $C$}
 \label{app:scen1c-Bsending}
 
 $B$ sends its $n$-th pulse at the following times, on $B$'s and $A$'s
@@ -3311,7 +3296,7 @@ clock, thus:
 \end{align}
 
 
-\subsection{Relationship with relativistic velocity subtraction}
+\subsection{Scenario 1c: Relationship with relativistic velocity subtraction}
 \label{app:scen1c-Bsending-relvel}
 
 Starting from Equation~\eqref{eqn:scen1c-TC}, let us derive another
@@ -3399,7 +3384,7 @@ values for $\vect{v}_B$, $\vect{v}_C$, which is strong
 evidence that there are no mistakes in the proof.
 
 
-\subsection{$C$ sends periodic pulses to $B$}
+\subsection{Scenario 1c: $C$ sends periodic pulses to $B$}
 \label{app:scen1c-Csending}
 
 The calculations are nearly the same as in
