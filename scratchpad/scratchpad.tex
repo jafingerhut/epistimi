@@ -2077,6 +2077,8 @@ $\vect{a} \oplus (-\vect{a}) = (-\vect{a}) \oplus \vect{a} = 0$ & yes & yes
 \\ \cline{1-3}
 $0 \ominus \vect{b} = -\vect{b}$ & yes & yes
 \\ \cline{1-3}
+$(-\vect{a}) \oplus (-\vect{b}) = -(\vect{a} \oplus \vect{b})$ & yes & yes  TODO: Reference to proof
+\\ \cline{1-3}
 $(\vect{a} \oplus \vect{b}) \ominus \vect{a} = \vect{b}$ & yes & yes (Lemma~\ref{lem:3d-relplusminus1-holds})
 \\ \cline{1-3}
 $\vect{a} \oplus (\vect{b} \ominus \vect{a}) = \vect{b}$ & yes & yes (nearly identical to Lemma~\ref{lem:3d-relplusminus1-holds})
@@ -2088,6 +2090,8 @@ $\vect{a} \oplus \vect{b} = \vect{b} \oplus \vect{a}$ & yes & no, but $|\vect{a}
 $\vect{a} \ominus \vect{b} = -(\vect{b} \ominus \vect{a})$ & yes & no, but $|\vect{a} \ominus \vect{b}|=|\vect{b} \ominus \vect{a}|$ is true (Lemma~\ref{lem:magnitudeRelVecPlusMinus})
 \\ \cline{1-3}
 $(\vect{a} \oplus \vect{b}) \oplus \vect{d} = \vect{a} \oplus (\vect{b} \oplus \vect{d})$ & yes & no
+\\ \cline{1-3}
+$k(\vect{a} \oplus \vect{b}) = (k\vect{a}) \oplus (k\vect{b})$ & no & no  TODO: Add counterexample
 \\ \cline{1-3}
 \end{tabularx}
 \end{center}
@@ -2170,10 +2174,59 @@ $v^2$ and rearrange a bit to get:
 \subsubsection{Differences in notation used by other authors}
 \label{app:3drelvelocity-different-notations}
 
-TODO
+Quote from the Wikipedia page titled ``Velocity-addition
+formula''~\cite{WikipediaVelocityAdditionFormula} retrieved on
+December 1, 2026 in the section titled ``Notational conventions'':
 
-See examples at
-\url{https://en.wikipedia.org/wiki/Velocity-addition_formula#Notational_conventions}
+\begin{quote}
+Notations and conventions for the velocity addition vary from author
+to author.  Different symbols may be used for the operation, or for
+the velocities involved, and the operands may be switched for the same
+expression, or the symbols may be switched for the same velocity.  A
+completely separate symbol may also be used for the transformed
+velocity, rather than the prime used here.  Since the velocity
+addition is non-commutative, one cannot switch the operands without
+changing the result.
+\end{quote}
+
+The symbol $\oplus$ and order of operands used everywhere in this
+document for velocity addition match those used
+Mocanu~\cite{Mocanu1992} (with the exception of some of the examples
+in this section).  The Wikipedia article calls the order of operands
+``left-to-right ordering''.
+
+The equation from Mocanu on the Wikipedia page is this:
+\begin{equation}
+\vect{u} \oplus \vect{v} = \frac{1}{1+\frac{\vect{u}\cdot\vect{v}}{c^2}} \left[ \vect{v} + \vect{u} + \frac{1}{c^2} \frac{\gamma_u}{\gamma_u+1} \vect{u} \times (\vect{u} \times \vect{v}) \right] \label{eqn:RelVelAddMocanu1992}
+\end{equation}
+To make it easier to compare this equation against
+Equation~\eqref{eqn:relVelocityAdd2}, simultaneously substitute
+$\vect{u}$ with $\vect{v}$, and $\vect{v}$ with $\vect{u'}$:
+\begin{equation*}
+\vect{v} \oplus \vect{u}' = \frac{1}{1+\frac{\vect{v}\cdot\vect{u}'}{c^2}} \left[ \vect{u}' + \vect{v} + \frac{1}{c^2} \frac{\gamma_v}{\gamma_v+1} \vect{v} \times (\vect{v} \times \vect{u}') \right]
+\end{equation*}
+Then replace $\vect{v} \times (\vect{v} \times \vect{u}')$
+with $(\vect{u}' \times \vect{v}) \times \vect{v}$,
+which equal each other as can be seen in the proof of
+Lemma~\ref{lem:VectorIdentityUsefulForPerpendicularComponent}:
+\begin{equation*}
+\vect{v} \oplus \vect{u}' = \frac{1}{1+\frac{\vect{v}\cdot\vect{u}'}{c^2}} \left[ \vect{u}' + \vect{v} + \frac{1}{c^2} \frac{\gamma_v}{\gamma_v+1} (\vect{u}' \times \vect{v}) \times \vect{v}) \right]
+\end{equation*}
+It should now be obvious that this is the same as
+Equation~\eqref{eqn:relVelocityAdd2}.
+
+The form of equation used by Ungar~\cite{Ungar1988} is the same as
+Equation~\eqref{eqn:RelVelAddMocanu1992} except it uses the notation
+$\ast$ instead of $\oplus$.
+
+The form of equation used by Sexl and Urbantke~\cite{SexlUrbantke2012}
+is:
+\begin{equation}
+\vect{w} \circ \vect{v} = \frac{1}{1+\frac{\vect{v}\cdot\vect{w}}{c^2}} \left[ \frac{\vect{w}}{\gamma_v} + \vect{v} + \frac{1}{c^2} \frac{\gamma_v}{\gamma_v+1} (\vect{w} \cdot \vect{v}) \vect{v} \right] \label{eqn:RelVelAddSexlUrbantke2001}
+\end{equation}
+The right hand side takes only replacing $\vect{w}$ with $\vect{u}'$
+and little bit of algebra to show that it is equal to
+Equation~\eqref{eqn:relVelocityAdd1}.
 
 
 \subsubsection{Proofs and counterexamples of 3-d relativistic velocity identities}
