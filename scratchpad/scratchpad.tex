@@ -2124,12 +2124,36 @@ where $\theta$ is the angle between $\vect{u}$ and $\vect{v}$.
   & = \frac{\vect{u} \cdot \vect{v}}{v^2} \vect{v} & & \text{algebra} \label{eqn:uParallel}
 \end{align}
 
-This vector equation turns out to be useful in finding an equation for
-$\vect{u}_{\perp}$ in other forms:
+These well-known vector equation turns out to be useful in finding an
+equation for $\vect{u}_{\perp}$ in other forms:
+\begin{align}
+\vect{a} \times (\vect{b} \times \vect{c}) & = \vect{b} (\vect{a} \cdot \vect{c}) - \vect{c} (\vect{a} \cdot \vect{b}) \label{eqn:baccabIdentity} \\
+\vect{a} \times \vect{b} & = - (\vect{b} \times \vect{a}) \label{eqn:AnticommutativityOfVectorCrossProduct} \\
+k (\vect{a} \times \vect{b}) & = \vect{a} \times (k \vect{b}) & \text{for any real $k$} \label{eqn:DistributeScalarMultiplicationOverVectorCrossProduct}
+\end{align}
+
+From those we can derive:
+\begin{lemma}
+\label{lem:VectorIdentityUsefulForPerpendicularComponent}
+For all vectors $\vect{u}, \vect{v}$:
 \begin{equation}
 (\vect{u} \times \vect{v}) \times \vect{v} = (\vect{u} \cdot \vect{v}) \vect{v} - v^2 \vect{u} \label{eqn:2CrossProductsIdentity}
 \end{equation}
-Divide both sides of that equation by $v^2$ and rearrange a bit to get:
+\end{lemma}
+
+\begin{proof}
+\begin{align*}
+(\vect{u} \times \vect{v}) \times \vect{v}
+  & = - (\vect{v} \times (\vect{u} \times \vect{v})) & & \text{Eqn.~\eqref{eqn:AnticommutativityOfVectorCrossProduct}} \\
+  & = - (\vect{v} \times (- (\vect{v} \times \vect{u}))) & & \text{Eqn.~\eqref{eqn:AnticommutativityOfVectorCrossProduct}} \\
+  & = \vect{v} \times (\vect{v} \times \vect{u}) & & \text{Eqn.~\eqref{eqn:DistributeScalarMultiplicationOverVectorCrossProduct}} \\
+  & = \vect{v} (\vect{v} \cdot \vect{u}) - \vect{u} (\vect{v} \cdot \vect{v}) & & \text{Eqn.~\eqref{eqn:baccabIdentity}} \\
+  & = (\vect{u} \cdot \vect{v}) \vect{v} - v^2 \vect{u} & & \text{commutativity of $\cdot$, $\vect{v} \cdot \vect{v} = v^2$} 
+\end{align*}
+\end{proof}
+
+Divide both sides of Equation~\eqref{eqn:2CrossProductsIdentity} by
+$v^2$ and rearrange a bit to get:
 \begin{equation}
 \frac{(\vect{u} \cdot \vect{v})}{v^2} \vect{v} = \frac{1}{v^2} (\vect{u} \times \vect{v}) \times \vect{v} + \vect{u} \label{eqn:2CrossProductsIdentityRearranged}
 \end{equation}
@@ -2238,6 +2262,113 @@ mentioned earlier.
   a \ominus b & = (0.207c, -0.213c, 0) \\
   -(b \ominus a) & = (0.219c, -0.201c, 0)
 \end{align*}
+
+
+\begin{lemma}
+\label{lem:magnitudeRelVecPlus1}
+Given vectors $\vect{v}$ and $\vect{u}$
+with angle $\theta$ between them,
+the following equations are true:
+\begin{align}
+|\vect{v} \oplus \vect{u}|
+  & = \frac{1}{K} \sqrt{(v + u \cos \theta)^2 + \frac{u^2 \sin^2 \theta}{\gamma_v^2}} \label{eqn:lemmavplusupart1} \\
+|\vect{v} \oplus \vect{u}|
+  & = \frac{1}{K} \sqrt{|\vect{v} + \vect{u}|^2 - \frac{v^2 u^2 \sin^2 \theta}{c^2}} \label{eqn:lemmavplusupart3}
+\end{align}
+where:
+\begin{equation}
+\gamma_v = \frac{1}{\sqrt{1-v^2/c^2}}  \qquad
+K = 1 + \frac{\vect{v} \cdot \vect{u}}{c^2}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\begin{align*}
+|\vect{v} \oplus \vect{u}|^2
+  & = (\vect{v} \oplus \vect{u}) \cdot (\vect{v} \oplus \vect{u}) \\
+  & = (\frac{ \vect{v} + \vect{u}_{\parallel} }{K} + \frac{\vect{u}_{\perp}}{\gamma_v K}) \cdot (\frac{ \vect{v} + \vect{u}_{\parallel} }{K} + \frac{\vect{u}_{\perp}}{\gamma_v K}) & & \text{defn. of $\vect{v} \oplus \vect{u}$} \\
+  & = \frac{1}{K^2} \left[ (\vect{v} + \vect{u}_{\parallel}) \cdot (\vect{v} + \vect{u}_{\parallel}) + \frac{1}{\gamma_v^2} (\vect{u}_{\perp} \cdot \vect{u}_{\perp}) \right] & & \text{other partial products are 0} \\
+  & = \frac{1}{K^2} \left[ |\vect{v} + \vect{u}_{\parallel}|^2 + \frac{u_{\perp}^2}{\gamma_v^2} \right] & & \text{algebra} \\
+  & = \frac{1}{K^2} \left[ (v + u \cos \theta)^2 + \frac{u^2 \sin^2 \theta}{\gamma_v^2} \right] & & \text{$|\vect{u}_{\parallel}| = u \cos \theta$, $|\vect{u}_{\perp}| = u \sin \theta$}
+\end{align*}
+Taking the square root of both sides proves
+Equation~\eqref{eqn:lemmavplusupart1}.
+Continuing with our derivation we get:
+\begin{align*}
+  & = \frac{1}{K^2} \left[ v^2 + 2vu \cos \theta + u^2 \cos^2 \theta + u^2 \sin^2 \theta - \beta_v^2 u^2 \sin^2 \theta \right] & & \text{algebra, $1/\gamma_v^2 = (1-\beta_v^2)$} \\
+  & = \frac{1}{K^2} \left[ v^2 + 2vu \cos \theta + u^2 - \beta_v^2 u^2 \sin^2 \theta \right] & & \text{$\sin^2 \theta + \cos^2 \theta = 1$} \\
+  & = \frac{1}{K^2} \left[ |\vect{v} + \vect{u}|^2 - \beta_v^2 u^2 \sin^2 \theta \right] & & \text{algebra} \\
+  & = \frac{1}{K^2} \left[ |\vect{v} + \vect{u}|^2 - \frac{v^2 u^2 \sin^2 \theta}{c^2} \right] & & \text{$\beta_v = v/c$}
+\end{align*}
+Taking the square root of both sides proves
+Equation~\eqref{eqn:lemmavplusupart3}.
+\end{proof}
+
+\begin{lemma}
+\label{lem:magnitudeRelVecMinus1}
+Given vectors $\vect{v}$ and $\vect{u}$
+with angle $\theta$ between them,
+the following equations are true:
+\begin{align}
+|\vect{v} \ominus \vect{u}|
+  & = \frac{1}{K} \sqrt{(v \cos \theta - u)^2 + \frac{v^2 \sin^2 \theta}{\gamma_u^2}} \label{eqn:lemmavminusupart1} \\
+|\vect{v} \ominus \vect{u}|
+  & = \frac{1}{K} \sqrt{|\vect{v} - \vect{u}|^2 - \frac{v^2 u^2 \sin^2 \theta}{c^2}} \label{eqn:lemmavminusupart3}
+\end{align}
+where:
+\begin{equation}
+\gamma_u = \frac{1}{\sqrt{1-u^2/c^2}}  \qquad
+K = 1 - \frac{\vect{v} \cdot \vect{u}}{c^2} \nonumber
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We omit the details of the proof.  It is nearly identical
+to the proof of Lemma~\ref{lem:magnitudeRelVecPlus1}.
+\end{proof}
+
+\begin{lemma}
+\label{lem:magnitudeRelVecPlusMinus}
+Given vectors $\vect{u}$ and $\vect{v}$:
+\begin{align*}
+|\vect{u} \oplus \vect{v}| & = |\vect{v} \oplus \vect{u}| \\
+|\vect{u} \ominus \vect{v}| & = |\vect{v} \ominus \vect{u}|
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+Examining Equation~\eqref{eqn:lemmavplusupart3} from
+Lemma~\ref{lem:magnitudeRelVecPlus1}, we see that it is symmetric in
+$\vect{u}$ and $\vect{v}$, giving the same result when they are
+swapped.
+The same goes for Equation~\eqref{eqn:lemmavminusupart3} from
+Lemma~\ref{lem:magnitudeRelVecMinus1}.
+\end{proof}
+
+
+\begin{lemma}
+\label{lem:magVplusC}
+Given vectors $\vect{v}$ and $\vect{u}$,
+if either $|\vect{v}|=c$ or $|\vect{u}|=c$,
+then $|\vect{v} \oplus \vect{u}|=c$.
+\end{lemma}
+
+\begin{proof}
+Start by proving the case when $|\vect{u}|=c$.
+By Equation~\eqref{eqn:lemmavplusupart1}
+of Lemma~\ref{lem:magnitudeRelVecPlus1}
+\begin{align*}
+|\vect{v} \oplus \vect{u}|
+  & = \frac{1}{K} \sqrt{(v + u \cos \theta)^2 + \frac{u^2 \sin^2 \theta}{\gamma_v^2}} \\
+  & = \frac{1}{1+\frac{\vect{v} \cdot \vect{u}}{c^2}} \sqrt{(v + u \cos \theta)^2 + (1-\beta_v^2) u^2 \sin^2 \theta} & & \text{substitute values of $K$ and $1/\gamma_v^2$} \\
+  & = \frac{1}{1+\frac{u \cos \theta}{c}} \sqrt{(c + u \cos \theta)^2} & & \text{$1-\beta_v^2 = 0$ when $v=c$} \\
+  & = \frac{c}{c + u \cos \theta} (c + u \cos \theta) & & \text{algebra} \\
+  & = c
+\end{align*}
+By Lemma~\ref{lem:magnitudeRelVecPlusMinus}, we must also get the same
+magnitude if we swap the order of arguments to $\oplus$, so
+$|\vect{v}+\vect{u}|=c$ if $|\vect{u}|=c$.
+\end{proof}
 
 
 \subsection{Math facts about the Doppler factor and Lorentz factor}
@@ -2780,87 +2911,6 @@ By Lemma~\ref{lem:magVplusC}, the magnitude of $\vect{v} \oplus
 \subsection{Relationship between relativistic velocity addition and aberration}
 
 \begin{lemma}
-\label{lem:magnitudeRelVecPlus1}
-Given vectors $\vect{v}$ and $\vect{u}$
-with angle $\theta$ between them,
-the following equations are true:
-\begin{align}
-|\vect{v} \oplus \vect{u}|
-  & = \frac{1}{K} \sqrt{(v + u \cos \theta)^2 + \frac{u^2 \sin^2 \theta}{\gamma_v^2}} \label{eqn:lemmavplusupart1} \\
-|\vect{v} \oplus \vect{u}|
-  & = \frac{1}{K} \sqrt{|\vect{v} + \vect{u}|^2 - \frac{v^2 u^2 \sin^2 \theta}{c^2}} \label{eqn:lemmavplusupart3}
-\end{align}
-where:
-\begin{equation}
-\gamma_v = \frac{1}{\sqrt{1-v^2/c^2}}  \qquad
-K = 1 + \frac{\vect{v} \cdot \vect{u}}{c^2}
-\end{equation}
-\end{lemma}
-
-\begin{proof}
-\begin{align*}
-|\vect{v} \oplus \vect{u}|^2
-  & = (\vect{v} \oplus \vect{u}) \cdot (\vect{v} \oplus \vect{u}) \\
-  & = (\frac{ \vect{v} + \vect{u}_{\parallel} }{K} + \frac{\vect{u}_{\perp}}{\gamma_v K}) \cdot (\frac{ \vect{v} + \vect{u}_{\parallel} }{K} + \frac{\vect{u}_{\perp}}{\gamma_v K}) & & \text{defn. of $\vect{v} \oplus \vect{u}$} \\
-  & = \frac{1}{K^2} \left[ (\vect{v} + \vect{u}_{\parallel}) \cdot (\vect{v} + \vect{u}_{\parallel}) + \frac{1}{\gamma_v^2} (\vect{u}_{\perp} \cdot \vect{u}_{\perp}) \right] & & \text{other partial products are 0} \\
-  & = \frac{1}{K^2} \left[ |\vect{v} + \vect{u}_{\parallel}|^2 + \frac{u_{\perp}^2}{\gamma_v^2} \right] & & \text{algebra} \\
-  & = \frac{1}{K^2} \left[ (v + u \cos \theta)^2 + \frac{u^2 \sin^2 \theta}{\gamma_v^2} \right] & & \text{$|\vect{u}_{\parallel}| = u \cos \theta$, $|\vect{u}_{\perp}| = u \sin \theta$}
-\end{align*}
-Taking the square root of both sides proves
-Equation~\eqref{eqn:lemmavplusupart1}.
-Continuing with our derivation we get:
-\begin{align*}
-  & = \frac{1}{K^2} \left[ v^2 + 2vu \cos \theta + u^2 \cos^2 \theta + u^2 \sin^2 \theta - \beta_v^2 u^2 \sin^2 \theta \right] & & \text{algebra, $1/\gamma_v^2 = (1-\beta_v^2)$} \\
-  & = \frac{1}{K^2} \left[ v^2 + 2vu \cos \theta + u^2 - \beta_v^2 u^2 \sin^2 \theta \right] & & \text{$\sin^2 \theta + \cos^2 \theta = 1$} \\
-  & = \frac{1}{K^2} \left[ |\vect{v} + \vect{u}|^2 - \beta_v^2 u^2 \sin^2 \theta \right] & & \text{algebra} \\
-  & = \frac{1}{K^2} \left[ |\vect{v} + \vect{u}|^2 - \frac{v^2 u^2 \sin^2 \theta}{c^2} \right] & & \text{$\beta_v = v/c$}
-\end{align*}
-Taking the square root of both sides proves
-Equation~\eqref{eqn:lemmavplusupart3}.
-\end{proof}
-
-\begin{lemma}
-\label{lem:magnitudeRelVecMinus1}
-Given vectors $\vect{v}$ and $\vect{u}$
-with angle $\theta$ between them,
-the following equations are true:
-\begin{align}
-|\vect{v} \ominus \vect{u}|
-  & = \frac{1}{K} \sqrt{(v \cos \theta - u)^2 + \frac{v^2 \sin^2 \theta}{\gamma_u^2}} \label{eqn:lemmavminusupart1} \\
-|\vect{v} \ominus \vect{u}|
-  & = \frac{1}{K} \sqrt{|\vect{v} - \vect{u}|^2 - \frac{v^2 u^2 \sin^2 \theta}{c^2}} \label{eqn:lemmavminusupart3}
-\end{align}
-where:
-\begin{equation}
-\gamma_u = \frac{1}{\sqrt{1-u^2/c^2}}  \qquad
-K = 1 - \frac{\vect{v} \cdot \vect{u}}{c^2} \nonumber
-\end{equation}
-\end{lemma}
-
-\begin{proof}
-We omit the details of the proof.  It is nearly identical
-to the proof of Lemma~\ref{lem:magnitudeRelVecPlus1}.
-\end{proof}
-
-\begin{lemma}
-\label{lem:magnitudeRelVecPlusMinus}
-Given vectors $\vect{u}$ and $\vect{v}$:
-\begin{align*}
-|\vect{u} \oplus \vect{v}| & = |\vect{v} \oplus \vect{u}| \\
-|\vect{u} \ominus \vect{v}| & = |\vect{v} \ominus \vect{u}|
-\end{align*}
-\end{lemma}
-
-\begin{proof}
-Examining Equation~\eqref{eqn:lemmavplusupart3} from
-Lemma~\ref{lem:magnitudeRelVecPlus1}, we see that it is symmetric in
-$\vect{u}$ and $\vect{v}$, giving the same result when they are
-swapped.
-The same goes for Equation~\eqref{eqn:lemmavminusupart3} from
-Lemma~\ref{lem:magnitudeRelVecMinus1}.
-\end{proof}
-
-\begin{lemma}
 \label{lem:angleBetweenVplusUandV}
 Given non-0 vectors $\vect{v}$ and $\vect{u}$
 with angle $\theta$ between them,
@@ -2910,31 +2960,6 @@ and $\tan \phi = b/a$:
   & = \frac{ \frac{u \sin \theta}{\gamma} }{ v + u \cos \theta } \nonumber \\
   & = \frac{ \sin \theta }{ \gamma (v/u + \cos \theta) }
 \end{align}
-\end{proof}
-
-
-\begin{lemma}
-\label{lem:magVplusC}
-Given vectors $\vect{v}$ and $\vect{u}$,
-if either $|\vect{v}|=c$ or $|\vect{u}|=c$,
-then $|\vect{v} \oplus \vect{u}|=c$.
-\end{lemma}
-
-\begin{proof}
-Start by proving the case when $|\vect{u}|=c$.
-By Equation~\eqref{eqn:lemmavplusupart1}
-of Lemma~\ref{lem:magnitudeRelVecPlus1}
-\begin{align*}
-|\vect{v} \oplus \vect{u}|
-  & = \frac{1}{K} \sqrt{(v + u \cos \theta)^2 + \frac{u^2 \sin^2 \theta}{\gamma_v^2}} \\
-  & = \frac{1}{1+\frac{\vect{v} \cdot \vect{u}}{c^2}} \sqrt{(v + u \cos \theta)^2 + (1-\beta_v^2) u^2 \sin^2 \theta} & & \text{substitute values of $K$ and $1/\gamma_v^2$} \\
-  & = \frac{1}{1+\frac{u \cos \theta}{c}} \sqrt{(c + u \cos \theta)^2} & & \text{$1-\beta_v^2 = 0$ when $v=c$} \\
-  & = \frac{c}{c + u \cos \theta} (c + u \cos \theta) & & \text{algebra} \\
-  & = c
-\end{align*}
-By Lemma~\ref{lem:magnitudeRelVecPlusMinus}, we must also get the same
-magnitude if we swap the order of arguments to $\oplus$, so
-$|\vect{v}+\vect{u}|=c$ if $|\vect{u}|=c$.
 \end{proof}
 
 
