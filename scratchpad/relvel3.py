@@ -340,6 +340,28 @@ def check_a_plus_minus_b_magnitude_equals_a_minus_b(test_case):
     return ret
 
 
+def check_a_minus_b_equals_minusb_plus_a(test_case):
+    u = test_case['vA']
+    v = test_case['vB']
+
+    sum1_vec = subtract(u, v)
+    sum2_vec = add(-v, u)
+    err = abs_diff(sum1_vec, sum2_vec)
+    results = ["u ominus v=%s" % (sum1_vec/c),
+               "-v oplus u=%s" % (sum2_vec/c)]
+    if err > 0.0001:
+        ret = {'pass': False,
+               'msg': ("u=%s v=%s |u oplus (-v)| != |u ominus v|, err=%s"
+                       "" % (u/c, v/c, err)),
+               'results': results}
+    else:
+        ret = {'pass': True,
+               'msg': ("u=%s v=%s |u oplus (-v)| == |u ominus v|, err=%s"
+                       "" % (u/c, v/c, err)),
+               'results': results}
+    return ret
+
+
 def run_test_cases(test_cases, desc_str, check_fn):
     print("")
     good = 0
@@ -401,6 +423,9 @@ def main():
                    check_u_oplus_v_equals_v_oplus_u)
     run_test_cases(test_cases, "|u oplus (-v)| = |u ominus v|",
                    check_a_plus_minus_b_magnitude_equals_a_minus_b)
+    run_test_cases(test_cases, "|u ominus v| = |-v oplus u|",
+                   check_a_minus_b_equals_minusb_plus_a)
+
 
 
 if __name__ == "__main__":
