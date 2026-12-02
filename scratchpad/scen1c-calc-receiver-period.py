@@ -70,23 +70,23 @@ def reception_time2(v_B, v_C, T_B):
     return delta
 
 # Velocities in m/s (e.g., B and C move in opposite directions along x-axis)
-#v_B = np.array([0.4 * 299792458, 0.0, 0.0])   # B at 0.4c
-#v_C = np.array([-0.1 * 299792458, 0.0, 0.0])  # C at -0.1c
+#v_B = c * np.array([ 0.4, 0.0, 0.0])  # B at 0.4c
+#v_C = c * np.array([-0.1, 0.0, 0.0])  # C at -0.1c
 
 c = rv3.c
 test_cases = [
-    {'v_B': np.array([0.4 * c, 0.2 * c, 0.0]),   # B at 0.4c
-     'v_C': np.array([-0.1 * c, -0.3 * c, 0.0])  # C at -0.1c
+    {'v_B': c * np.array([ 0.4,  0.2, 0.0]), # B at 0.4c
+     'v_C': c * np.array([-0.1, -0.3, 0.0])  # C at -0.1c
      },
-    {'v_B': np.array([0.9 * c, 0.1 * c, 0.1 * c]),
-     'v_C': np.array([-0.4 * c, 0.7 * c, 0.2 * c])
+    {'v_B': c * np.array([ 0.9, 0.1, 0.1]),
+     'v_C': c * np.array([-0.4, 0.7, 0.2])
      },
     ]
 
 for n in range(10):
-    v_B = np.array([random.random() * c, random.random() * c, random.random() * c])
+    v_B = c * np.array([random.random(), random.random(), random.random()])
     v_B = rv3.random_rescale_if_faster_than_c(v_B)
-    v_C = np.array([random.random() * c, random.random() * c, random.random() * c])
+    v_C = c * np.array([random.random(), random.random(), random.random()])
     v_C = rv3.random_rescale_if_faster_than_c(v_C)
     test_case = {'v_B': v_B, 'v_C': v_C}
     test_cases.append(test_case)
