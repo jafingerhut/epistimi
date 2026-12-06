@@ -1,0 +1,30 @@
+name: Build and Publish LaTeX to HTML
+
+on:
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile LaTeX to HTML
+        uses: docker://ghcr.io/michal-h21/make4ht-action:latest
+        env:
+          # Compiles main.tex as UTF-8 into the 'out' folder, using MathJax for crisp equations
+          command: 'cd scratchpad ; make4ht -u -d out scratchpad.tex "mathjax"'
+
+#      - name: Rename output to index.html (Optional)
+#        run: mv out/main.html out/index.html
+
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./scratchpad/out
