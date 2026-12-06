@@ -14,11 +14,17 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Convert PDF figures to SVG
+        run: |
+          sudo apt-get update && sudo apt-get install -y pdf2svg
+          cd scratchpad
+          for f in fig/*.pdf; do pdf2svg "$f" "${f%.pdf}.svg"; done
+
       - name: Compile LaTeX to HTML
         uses: docker://ghcr.io/michal-h21/make4ht-action:latest
         env:
           # Compiles main.tex as UTF-8 into the 'out' folder, using MathJax for crisp equations
-          command: 'cd scratchpad && make4ht --config config.cfg -u -d out scratchpad.tex "mathjax"'
+          command: 'cd scratchpad && make4ht -u -d out scratchpad.tex "mathjax"'
 
 #      - name: Rename output to index.html (Optional)
 #        run: mv out/main.html out/index.html
