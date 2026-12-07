@@ -25,7 +25,7 @@ jobs:
         env:
           # pdflatex once to create aux file as input for bibtex, then again to use bibtex output and create table of contents in PDF output.
           # make4ht compiles main.tex as UTF-8 into the current directory, using MathJax for crisp equations
-          command: 'cd scratchpad && pdflatex scratchpad && bibtex scratchpad && pdflatex scratchpad && make4ht -u scratchpad.tex "mathjax,svg,toc"'
+          command: 'cd scratchpad && pdflatex scratchpad && bibtex scratchpad && pdflatex scratchpad && make4ht -u -c config.cfg scratchpad.tex "mathjax,svg,toc"'
 
       - name: mostlysynchronized - Compile LaTeX to HTML
         uses: docker://ghcr.io/michal-h21/make4ht-action:latest
