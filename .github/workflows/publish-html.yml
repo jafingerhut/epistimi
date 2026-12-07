@@ -24,7 +24,7 @@ jobs:
         uses: docker://ghcr.io/michal-h21/make4ht-action:latest
         env:
           # Compiles main.tex as UTF-8 into the 'out' folder, using MathJax for crisp equations
-          command: 'cd scratchpad && make4ht -u scratchpad.tex "mathjax,svg"'
+          command: 'cd scratchpad && bibtex scratchpad && make4ht -u scratchpad.tex "mathjax,svg"'
 
 #      - name: Rename output to index.html (Optional)
 #        run: mv out/main.html out/index.html
