@@ -1,95 +1,95 @@
-\contentsline {section}{\numberline {1}Introduction}{1}{section.1}%
-\contentsline {section}{\numberline {2}Electromagnetic force between two point charges at rest relative to each other}{1}{section.2}%
-\contentsline {subsection}{\numberline {2.1}Scenario 1: Both charges at rest}{2}{subsection.2.1}%
-\contentsline {subsection}{\numberline {2.2}Scenario 2: Both charges with equal and constant velocity upwards}{2}{subsection.2.2}%
-\contentsline {subsubsection}{\numberline {2.2.1}Scenario 2 calculated by electromagnetic field equations from Griffiths}{2}{subsubsection.2.2.1}%
-\contentsline {subsubsection}{\numberline {2.2.2}Scenario 2 calculated by Heaviside-Feynman formula}{3}{subsubsection.2.2.2}%
-\contentsline {section}{\numberline {3}Simple time scenarios in Special Relativity and Lorentz Ether Theory}{5}{section.3}%
-\contentsline {subsection}{\numberline {3.1}Special Relativity Scenario 1a: Two entities moving relative to each other at constant velocity}{5}{subsection.3.1}%
-\contentsline {subsubsection}{\numberline {3.1.1}$B$ sends periodic pulses to $A$}{6}{subsubsection.3.1.1}%
-\contentsline {subsubsection}{\numberline {3.1.2}$A$ sends periodic pulses to $B$}{6}{subsubsection.3.1.2}%
-\contentsline {subsubsection}{\numberline {3.1.3}Relationship to Lorentz Ether Theory}{7}{subsubsection.3.1.3}%
-\contentsline {subsection}{\numberline {3.2}Special Relativity Scenario 1b: Three entities, two of them moving at constant velocity along $x$ axis}{8}{subsection.3.2}%
-\contentsline {subsubsection}{\numberline {3.2.1}$B$ sends periodic pulses to $C$}{9}{subsubsection.3.2.1}%
-\contentsline {subsubsection}{\numberline {3.2.2}$C$ sends periodic pulses to $B$}{10}{subsubsection.3.2.2}%
-\contentsline {subsection}{\numberline {3.3}Special Relativity Scenario 1c: Three entities, two of them moving at constant velocity towards or away from each other, but otherwise arbitrary 3-d directions}{10}{subsection.3.3}%
-\contentsline {subsection}{\numberline {3.4}Summary of results in this section}{11}{subsection.3.4}%
-\contentsline {section}{\numberline {4}Simple length contraction scenarios in special relativity and Lorentz Ether Theory}{12}{section.4}%
-\contentsline {subsection}{\numberline {4.1}Special Relativity Scenario 2a: Two rods moving towards each other at constant velocity}{12}{subsection.4.1}%
-\contentsline {subsubsection}{\numberline {4.1.1}Where do observers at rest in $A$'s frame receive event 2 or 3 pulse first?}{14}{subsubsection.4.1.1}%
+\contentsline {section}{\numberline {1}Introduction}{2}{section.1}%
+\contentsline {section}{\numberline {2}Electromagnetic force between two point charges at rest relative to each other}{2}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Scenario 1: Both charges at rest}{3}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Scenario 2: Both charges with equal and constant velocity upwards}{3}{subsection.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.1}Scenario 2 calculated by electromagnetic field equations from Griffiths}{3}{subsubsection.2.2.1}%
+\contentsline {subsubsection}{\numberline {2.2.2}Scenario 2 calculated by Heaviside-Feynman formula}{4}{subsubsection.2.2.2}%
+\contentsline {section}{\numberline {3}Simple time scenarios in Special Relativity and Lorentz Ether Theory}{6}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Special Relativity Scenario 1a: Two entities moving relative to each other at constant velocity}{7}{subsection.3.1}%
+\contentsline {subsubsection}{\numberline {3.1.1}$B$ sends periodic pulses to $A$}{7}{subsubsection.3.1.1}%
+\contentsline {subsubsection}{\numberline {3.1.2}$A$ sends periodic pulses to $B$}{7}{subsubsection.3.1.2}%
+\contentsline {subsubsection}{\numberline {3.1.3}Relationship to Lorentz Ether Theory}{8}{subsubsection.3.1.3}%
+\contentsline {subsection}{\numberline {3.2}Special Relativity Scenario 1b: Three entities, two of them moving at constant velocity along $x$ axis}{9}{subsection.3.2}%
+\contentsline {subsubsection}{\numberline {3.2.1}$B$ sends periodic pulses to $C$}{10}{subsubsection.3.2.1}%
+\contentsline {subsubsection}{\numberline {3.2.2}$C$ sends periodic pulses to $B$}{11}{subsubsection.3.2.2}%
+\contentsline {subsection}{\numberline {3.3}Special Relativity Scenario 1c: Three entities, two of them moving at constant velocity towards or away from each other, but otherwise arbitrary 3-d directions}{11}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Summary of results in this section}{12}{subsection.3.4}%
+\contentsline {section}{\numberline {4}Simple length contraction scenarios in special relativity and Lorentz Ether Theory}{13}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Special Relativity Scenario 2a: Two rods moving towards each other at constant velocity}{13}{subsection.4.1}%
+\contentsline {subsubsection}{\numberline {4.1.1}Where do observers at rest in $A$'s frame receive event 2 or 3 pulse first?}{15}{subsubsection.4.1.1}%
 \contentsline {subsubsection}{\numberline {4.1.2}Difference in time of pulses arriving to $B$, calculated in $A$'s frame}{16}{subsubsection.4.1.2}%
-\contentsline {paragraph}{Time when $B$ receives pulse from event 2}{16}{section*.2}%
-\contentsline {paragraph}{Time when $B$ receives pulse from event 3}{16}{section*.3}%
-\contentsline {paragraph}{Relative time when $B$ receives pulses from events 2 and 3}{17}{section*.4}%
-\contentsline {subsection}{\numberline {4.2}Special Relativity Scenario 2b: Two rods moving towards each other at constant velocity along $x$ axis, and both relative to observer}{17}{subsection.4.2}%
-\contentsline {section}{\numberline {5}Special Relativity Scenario 3b: Angled rods length-contracted diagonally}{21}{section.5}%
-\contentsline {section}{\numberline {A}Miscellaneous math facts}{23}{appendix.A}%
-\contentsline {subsection}{\numberline {A.1}Math facts about relativistic velocity addition and subtraction in one dimension}{23}{subsection.A.1}%
-\contentsline {subsection}{\numberline {A.2}Using hyperbolic functions for relativistic velocity arithmetic in one dimension}{25}{subsection.A.2}%
-\contentsline {subsection}{\numberline {A.3}Relativistic velocity addition and subtraction in 3 dimensions}{26}{subsection.A.3}%
-\contentsline {subsubsection}{\numberline {A.3.1}Decomposing vector $\vec {u}$ into components parallel and perpendicular to vector $\vec {v}$}{28}{subsubsection.A.3.1}%
-\contentsline {subsubsection}{\numberline {A.3.2}Differences in notation used by other authors}{29}{subsubsection.A.3.2}%
-\contentsline {subsubsection}{\numberline {A.3.3}Proofs and counterexamples of 3-d relativistic velocity identities}{29}{subsubsection.A.3.3}%
-\contentsline {paragraph}{3-d counterexample where $a \oplus b \neq b \oplus a$}{30}{section*.5}%
-\contentsline {paragraph}{3-d counterexample where $(a \oplus b) \oplus d \neq a \oplus (b \oplus d)$}{30}{section*.6}%
-\contentsline {paragraph}{3-d counterexample where $a \ominus b \neq - (b \ominus a)$}{31}{section*.7}%
-\contentsline {subsection}{\numberline {A.4}Math facts about the Doppler factor and Lorentz factor}{32}{subsection.A.4}%
-\contentsline {subsection}{\numberline {A.5}When a moving observer intersects with a spherically spreading pulse}{36}{subsection.A.5}%
-\contentsline {subsubsection}{\numberline {A.5.1}Proof for simplified case}{36}{subsubsection.A.5.1}%
-\contentsline {section}{\numberline {B}Length contraction}{37}{appendix.B}%
-\contentsline {section}{\numberline {C}Aberration}{38}{appendix.C}%
-\contentsline {subsection}{\numberline {C.1}Relationship between relativistic velocity addition and aberration}{39}{subsection.C.1}%
-\contentsline {section}{\numberline {D}Double-check results from ChatGPT}{40}{appendix.D}%
-\contentsline {subsection}{\numberline {D.1}Scenario 1b, $B$ sends periodic pulses to $C$, double-check by ChatGPT}{40}{subsection.D.1}%
-\contentsline {subsection}{\numberline {D.2}Using the Doppler factor in special relatitivity in longitudinal scenarios}{41}{subsection.D.2}%
-\contentsline {subsubsection}{\numberline {D.2.1}Using the Doppler factor, according to the Feynman Lectures}{41}{subsubsection.D.2.1}%
-\contentsline {subsubsection}{\numberline {D.2.2}Using the Doppler factor, according to Wikipedia}{42}{subsubsection.D.2.2}%
-\contentsline {subsubsection}{\numberline {D.2.3}Using the Doppler factor, according to ChatGPT}{42}{subsubsection.D.2.3}%
-\contentsline {paragraph}{Doppler factor formula}{43}{section*.8}%
-\contentsline {paragraph}{Rule for $\beta $}{43}{section*.9}%
-\contentsline {paragraph}{Rule for interpreting the sign:}{43}{section*.10}%
-\contentsline {paragraph}{How to determine $\beta $ systematically:}{43}{section*.11}%
-\contentsline {section}{\numberline {E}Details of Scenario 1 calculations}{44}{appendix.E}%
-\contentsline {subsection}{\numberline {E.1}Scenario 1b: $B$ sends periodic pulses to $C$}{44}{subsection.E.1}%
-\contentsline {subsection}{\numberline {E.2}Scenario 1c: $B$ sends periodic pulses to $C$}{44}{subsection.E.2}%
-\contentsline {subsection}{\numberline {E.3}Scenario 1c: Relationship with relativistic velocity subtraction}{45}{subsection.E.3}%
-\contentsline {subsection}{\numberline {E.4}Scenario 1c: $C$ sends periodic pulses to $B$}{47}{subsection.E.4}%
-\contentsline {section}{\numberline {F}Details of Scenario 2b calculations}{48}{appendix.F}%
-\contentsline {paragraph}{Find time in rest frame that event 2 pulse reaches $A$}{49}{section*.12}%
-\contentsline {paragraph}{Find time in rest frame that event 3 pulse reaches $A$}{50}{section*.13}%
-\contentsline {paragraph}{Find difference in times that event 2 and event 3 pulses reach $A$, on $A$'s clock}{50}{section*.14}%
-\contentsline {paragraph}{Find time in rest frame that event 2 pulse reaches $B$}{51}{section*.15}%
-\contentsline {paragraph}{Find time in rest frame that event 3 pulse reaches $B$}{51}{section*.16}%
-\contentsline {paragraph}{Find difference in times that event 2 and event 3 pulses reach $B$, on $A$'s clock}{52}{section*.17}%
-\contentsline {paragraph}{Details of observer $E$}{52}{section*.18}%
-\contentsline {paragraph}{Event 2, Observer $E$:}{52}{section*.19}%
-\contentsline {paragraph}{Event 3, Observer $E$:}{52}{section*.20}%
-\contentsline {paragraph}{Find difference in times that event 2 and event 3 pulses reach $E$, on $A$'s clock}{52}{section*.21}%
-\contentsline {section}{\numberline {G}Details of Scenario 3b calculations}{54}{appendix.G}%
-\contentsline {paragraph}{Event 1:}{54}{section*.22}%
-\contentsline {paragraph}{Event 2:}{55}{section*.23}%
-\contentsline {paragraph}{Observer $A$:}{55}{section*.24}%
-\contentsline {paragraph}{Observer $B$:}{55}{section*.25}%
-\contentsline {paragraph}{Observer $D$:}{55}{section*.26}%
-\contentsline {paragraph}{Event 1, Observer $A$:}{55}{section*.27}%
-\contentsline {paragraph}{Event 2, Observer $A$:}{56}{section*.28}%
-\contentsline {paragraph}{Observer $A$ difference in time receiving pulses:}{56}{section*.29}%
-\contentsline {paragraph}{Event 1, Observer $B$:}{56}{section*.30}%
-\contentsline {paragraph}{Event 2, Observer $B$:}{56}{section*.31}%
-\contentsline {paragraph}{Observer $B$ difference in time receiving pulses:}{57}{section*.32}%
-\contentsline {paragraph}{Event 1, Observer $D$:}{57}{section*.33}%
-\contentsline {paragraph}{Event 2, Observer $D$:}{57}{section*.34}%
-\contentsline {paragraph}{Observer $D$ difference in time receiving pulses:}{58}{section*.35}%
-\contentsline {section}{\numberline {H}Deriving Lorentz transformations from Einstein's postulates}{58}{appendix.H}%
-\contentsline {paragraph}{Reciprocity:}{60}{section*.36}%
-\contentsline {paragraph}{Isotropy (no preferred direction):}{60}{section*.37}%
-\contentsline {paragraph}{Continuity when $v=0$:}{60}{section*.38}%
-\contentsline {subsection}{\numberline {H.1}Assumptions in the derivation, and compared to Lorentz Ether Theory}{62}{subsection.H.1}%
-\contentsline {subsection}{\numberline {H.2}3-D Lorentz transformations from Einstein's postulates}{63}{subsection.H.2}%
-\contentsline {subsection}{\numberline {H.3}Derive relativistic velocity addition formulas from Lorentz transformations}{63}{subsection.H.3}%
-\contentsline {subsection}{\numberline {H.4}Derive relativistic velocity subtraction formulas from Lorentz transformations}{64}{subsection.H.4}%
-\contentsline {section}{\numberline {I}ChatGPT conversation about Reichenbach $\epsilon $ convention and relationship to one-way speed of light}{65}{appendix.I}%
-\contentsline {paragraph}{I asked ChatGPT this question:}{65}{section*.39}%
-\contentsline {paragraph}{ChaptGPT's reponse:}{65}{section*.40}%
-\contentsline {paragraph}{I followed up with this question:}{67}{section*.41}%
-\contentsline {paragraph}{ChaptGPT's reponse:}{67}{section*.42}%
+\contentsline {paragraph}{Time when $B$ receives pulse from event 2}{17}{section*.2}%
+\contentsline {paragraph}{Time when $B$ receives pulse from event 3}{18}{section*.3}%
+\contentsline {paragraph}{Relative time when $B$ receives pulses from events 2 and 3}{18}{section*.4}%
+\contentsline {subsection}{\numberline {4.2}Special Relativity Scenario 2b: Two rods moving towards each other at constant velocity along $x$ axis, and both relative to observer}{18}{subsection.4.2}%
+\contentsline {section}{\numberline {5}Special Relativity Scenario 3b: Angled rods length-contracted diagonally}{23}{section.5}%
+\contentsline {section}{\numberline {A}Miscellaneous math facts}{25}{appendix.A}%
+\contentsline {subsection}{\numberline {A.1}Math facts about relativistic velocity addition and subtraction in one dimension}{25}{subsection.A.1}%
+\contentsline {subsection}{\numberline {A.2}Using hyperbolic functions for relativistic velocity arithmetic in one dimension}{27}{subsection.A.2}%
+\contentsline {subsection}{\numberline {A.3}Relativistic velocity addition and subtraction in 3 dimensions}{29}{subsection.A.3}%
+\contentsline {subsubsection}{\numberline {A.3.1}Decomposing vector $\vec {u}$ into components parallel and perpendicular to vector $\vec {v}$}{30}{subsubsection.A.3.1}%
+\contentsline {subsubsection}{\numberline {A.3.2}Differences in notation used by other authors}{31}{subsubsection.A.3.2}%
+\contentsline {subsubsection}{\numberline {A.3.3}Proofs and counterexamples of 3-d relativistic velocity identities}{32}{subsubsection.A.3.3}%
+\contentsline {paragraph}{3-d counterexample where $a \oplus b \neq b \oplus a$}{33}{section*.6}%
+\contentsline {paragraph}{3-d counterexample where $(a \oplus b) \oplus d \neq a \oplus (b \oplus d)$}{33}{section*.7}%
+\contentsline {paragraph}{3-d counterexample where $a \ominus b \neq - (b \ominus a)$}{33}{section*.8}%
+\contentsline {subsection}{\numberline {A.4}Math facts about the Doppler factor and Lorentz factor}{35}{subsection.A.4}%
+\contentsline {subsection}{\numberline {A.5}When a moving observer intersects with a spherically spreading pulse}{38}{subsection.A.5}%
+\contentsline {subsubsection}{\numberline {A.5.1}Proof for simplified case}{39}{subsubsection.A.5.1}%
+\contentsline {section}{\numberline {B}Length contraction}{40}{appendix.B}%
+\contentsline {section}{\numberline {C}Aberration}{41}{appendix.C}%
+\contentsline {subsection}{\numberline {C.1}Relationship between relativistic velocity addition and aberration}{42}{subsection.C.1}%
+\contentsline {section}{\numberline {D}Double-check results from ChatGPT}{43}{appendix.D}%
+\contentsline {subsection}{\numberline {D.1}Scenario 1b, $B$ sends periodic pulses to $C$, double-check by ChatGPT}{43}{subsection.D.1}%
+\contentsline {subsection}{\numberline {D.2}Using the Doppler factor in special relatitivity in longitudinal scenarios}{44}{subsection.D.2}%
+\contentsline {subsubsection}{\numberline {D.2.1}Using the Doppler factor, according to the Feynman Lectures}{44}{subsubsection.D.2.1}%
+\contentsline {subsubsection}{\numberline {D.2.2}Using the Doppler factor, according to Wikipedia}{45}{subsubsection.D.2.2}%
+\contentsline {subsubsection}{\numberline {D.2.3}Using the Doppler factor, according to ChatGPT}{45}{subsubsection.D.2.3}%
+\contentsline {paragraph}{Doppler factor formula}{46}{section*.9}%
+\contentsline {paragraph}{Rule for $\beta $}{46}{section*.10}%
+\contentsline {paragraph}{Rule for interpreting the sign:}{46}{section*.11}%
+\contentsline {paragraph}{How to determine $\beta $ systematically:}{46}{section*.12}%
+\contentsline {section}{\numberline {E}Details of Scenario 1 calculations}{47}{appendix.E}%
+\contentsline {subsection}{\numberline {E.1}Scenario 1b: $B$ sends periodic pulses to $C$}{47}{subsection.E.1}%
+\contentsline {subsection}{\numberline {E.2}Scenario 1c: $B$ sends periodic pulses to $C$}{47}{subsection.E.2}%
+\contentsline {subsection}{\numberline {E.3}Scenario 1c: Relationship with relativistic velocity subtraction}{48}{subsection.E.3}%
+\contentsline {subsection}{\numberline {E.4}Scenario 1c: $C$ sends periodic pulses to $B$}{50}{subsection.E.4}%
+\contentsline {section}{\numberline {F}Details of Scenario 2b calculations}{51}{appendix.F}%
+\contentsline {paragraph}{Find time in rest frame that event 2 pulse reaches $A$}{52}{section*.13}%
+\contentsline {paragraph}{Find time in rest frame that event 3 pulse reaches $A$}{53}{section*.14}%
+\contentsline {paragraph}{Find difference in times that event 2 and event 3 pulses reach $A$, on $A$'s clock}{53}{section*.15}%
+\contentsline {paragraph}{Find time in rest frame that event 2 pulse reaches $B$}{54}{section*.16}%
+\contentsline {paragraph}{Find time in rest frame that event 3 pulse reaches $B$}{54}{section*.17}%
+\contentsline {paragraph}{Find difference in times that event 2 and event 3 pulses reach $B$, on $A$'s clock}{55}{section*.18}%
+\contentsline {paragraph}{Details of observer $E$}{55}{section*.19}%
+\contentsline {paragraph}{Event 2, Observer $E$:}{55}{section*.20}%
+\contentsline {paragraph}{Event 3, Observer $E$:}{55}{section*.21}%
+\contentsline {paragraph}{Find difference in times that event 2 and event 3 pulses reach $E$, on $A$'s clock}{55}{section*.22}%
+\contentsline {section}{\numberline {G}Details of Scenario 3b calculations}{57}{appendix.G}%
+\contentsline {paragraph}{Event 1:}{57}{section*.23}%
+\contentsline {paragraph}{Event 2:}{58}{section*.24}%
+\contentsline {paragraph}{Observer $A$:}{58}{section*.25}%
+\contentsline {paragraph}{Observer $B$:}{58}{section*.26}%
+\contentsline {paragraph}{Observer $D$:}{58}{section*.27}%
+\contentsline {paragraph}{Event 1, Observer $A$:}{58}{section*.28}%
+\contentsline {paragraph}{Event 2, Observer $A$:}{59}{section*.29}%
+\contentsline {paragraph}{Observer $A$ difference in time receiving pulses:}{59}{section*.30}%
+\contentsline {paragraph}{Event 1, Observer $B$:}{59}{section*.31}%
+\contentsline {paragraph}{Event 2, Observer $B$:}{59}{section*.32}%
+\contentsline {paragraph}{Observer $B$ difference in time receiving pulses:}{60}{section*.33}%
+\contentsline {paragraph}{Event 1, Observer $D$:}{60}{section*.34}%
+\contentsline {paragraph}{Event 2, Observer $D$:}{60}{section*.35}%
+\contentsline {paragraph}{Observer $D$ difference in time receiving pulses:}{61}{section*.36}%
+\contentsline {section}{\numberline {H}Deriving Lorentz transformations from Einstein's postulates}{61}{appendix.H}%
+\contentsline {paragraph}{Reciprocity:}{63}{section*.37}%
+\contentsline {paragraph}{Isotropy (no preferred direction):}{63}{section*.38}%
+\contentsline {paragraph}{Continuity when $v=0$:}{63}{section*.39}%
+\contentsline {subsection}{\numberline {H.1}Assumptions in the derivation, and compared to Lorentz Ether Theory}{65}{subsection.H.1}%
+\contentsline {subsection}{\numberline {H.2}3-D Lorentz transformations from Einstein's postulates}{66}{subsection.H.2}%
+\contentsline {subsection}{\numberline {H.3}Derive relativistic velocity addition formulas from Lorentz transformations}{66}{subsection.H.3}%
+\contentsline {subsection}{\numberline {H.4}Derive relativistic velocity subtraction formulas from Lorentz transformations}{67}{subsection.H.4}%
+\contentsline {section}{\numberline {I}ChatGPT conversation about Reichenbach $\epsilon $ convention and relationship to one-way speed of light}{68}{appendix.I}%
+\contentsline {paragraph}{I asked ChatGPT this question:}{68}{section*.40}%
+\contentsline {paragraph}{ChaptGPT's reponse:}{68}{section*.41}%
+\contentsline {paragraph}{I followed up with this question:}{70}{section*.42}%
+\contentsline {paragraph}{ChaptGPT's reponse:}{70}{section*.43}%
