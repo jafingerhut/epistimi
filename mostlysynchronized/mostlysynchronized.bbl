@@ -1,0 +1,48 @@
+\begin{thebibliography}{6}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Eddington(1923)]{Eddington1923}
+Arthur~Stanley Eddington.
+\newblock \emph{The Mathematical Theory of Relativity}.
+\newblock Cambridge: Cambridge University Press, 2nd edition, 1923.
+\newblock URL \url{https://www.gutenberg.org/ebooks/59248}.
+
+\bibitem[Geng et~al.(2018)Geng, Liu, Yin, Naik, Prabhakar, Rosenblum, and
+  Vahdat]{GLYN2018}
+Yilong Geng, Shiyu Liu, Zi~Yin, Ashish Naik, Balaji Prabhakar, Mendel
+  Rosenblum, and Amin Vahdat.
+\newblock Exploiting a natural network effect for scalable, fine-grained clock
+  synchronization.
+\newblock In \emph{15th USENIX Symposium on Networked Systems Design and
+  Implementation (NSDI 18)}, pages 81--94, Renton, WA, April 2018. USENIX
+  Association.
+\newblock URL \url{https://www.usenix.org/conference/nsdi18/presentation/geng}.
+
+\bibitem[Janis(2018)]{fall2018-transport-of-clocks}
+Allen Janis.
+\newblock {Transport of Clocks, supplement to Conventionality of Simultaneity}.
+\newblock In Edward~N. Zalta, editor, \emph{The {Stanford} Encyclopedia of
+  Philosophy}. Metaphysics Research Lab, Stanford University, {F}all 2018
+  edition, 2018.
+
+\bibitem[J{\'a}nossy(1971)]{Janossy1971}
+Lajos J{\'a}nossy.
+\newblock \emph{Theory of relativity based on physical reality}.
+\newblock Akademiai Kiad{\'o}, 1971.
+\newblock {ASIN:} B0006CBQ7I.
+
+\bibitem[Veritasium()]{OneWaySpeedOfLight}
+Veritasium.
+\newblock {Why No One Has Measured The Speed Of Light}, 2021.
+\newblock URL \url{https://www.youtube.com/watch?v=pTn6Ewhb27k}.
+
+\bibitem[Wikipedia()]{NetworkTimeProtocol}
+Wikipedia.
+\newblock {Network Time Protocol}, 2025.
+\newblock URL \url{https://en.wikipedia.org/wiki/Network_Time_Protocol}.
+
+\end{thebibliography}

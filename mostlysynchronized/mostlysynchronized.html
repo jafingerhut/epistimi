@@ -1,0 +1,1178 @@
+<!DOCTYPE html> 
+<html lang='en-US' xml:lang='en-US'> 
+<head><title> Mostly Synchronized
+How to synchronize clocks almost, but not quite (... entirely unlike tea) </title> 
+<meta charset='utf-8' /> 
+<meta content='TeX4ht (https://tug.org/tex4ht/)' name='generator' /> 
+<meta content='width=device-width,initial-scale=1' name='viewport' /> 
+<link href='mostlysynchronized.css' rel='stylesheet' type='text/css' /> 
+<meta content='mostlysynchronized.tex' name='src' /> 
+<script>window.MathJax = { tex: { tags: "ams", }, }; </script> 
+<script async='async' id='MathJax-script' src='https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js' type='text/javascript'></script>  
+</head><body>
+   <div class='backgroundmaterial'>Draft</div>      <div class='maketitle'>
+                                                                                      
+                                                                                      
+                                                                                      
+                                                                                      
+
+<h1 class='titleHead'> Mostly Synchronized<br />
+How to synchronize clocks almost, but not quite (... entirely unlike tea) <span class='thank-mark'><a href='#tk-1'>∗</a></span></h1>
+ <div class='author'><span class='cmr-12'>J. Andrew Fingerhut (</span><span class='cmtt-12'>andy.fingerhut@gmail.com</span><span class='cmr-12'>)</span></div><br />
+<div class='date'> <span class='cmr-12'>August 6, 2025 </span></div>
+   <div class='thanks'><br /><a id='tk-1'></a><span class='thank-mark'><span class='tcrm-1000'>∗</span></span>With a hat tip to Billy Crystal in “The Princess Bride” and “The Hitchhiker’s Guide to the Galaxy” by
+Douglas Adams</div></div>
+   
+   <h3 class='likesectionHead' id='contents'>  <a id='x1-1000'></a>Contents</h3>
+   <div class='tableofcontents'>
+   <span class='sectionToc'>1 <a href='#introduction' id='QQ2-1-2'>Introduction</a></span>
+<br />   <span class='sectionToc'>2 <a href='#methods-that-seem-like-they-might-be-able-to-allow-lightprecise-clock-sychronization' id='QQ2-1-3'>Methods that seem like they might be able to allow light-precise clock sychronization</a></span>
+<br />   <span class='subsectionToc'>2.1 <a href='#synchronize-stationary-clocks-with-known-distance-between-them-by-constantspeed-traveler' id='QQ2-1-4'>Synchronize stationary clocks with known distance between them by
+constant-speed traveler</a></span>
+<br />   <span class='subsubsectionToc'>2.1.1 <a href='#first-chatgpt-prompt-and-response' id='QQ2-1-5'>First ChatGPT prompt and response</a></span>
+<br />   <span class='subsectionToc'>2.2 <a href='#synchronize-two-clocks-at-a-and-b-by-observing-them-from-c-on-the-perpendicular-bisector-of-ab-far-away' id='QQ2-1-8'>Synchronize two clocks at <span class='mathjax-inline'>\(A\)</span> and <span class='mathjax-inline'>\(B\)</span> by observing them from <span class='mathjax-inline'>\(C\)</span> on the
+perpendicular bisector of <span class='mathjax-inline'>\(AB\)</span>, far away</a></span>
+<br />   <span class='subsectionToc'>2.3 <a href='#slow-clocktransport-synchronization-aka-eddington-synchronization' id='QQ2-1-9'>Slow clock-transport synchronization, aka Eddington synchronization</a></span>
+<br />   <span class='subsectionToc'>2.4 <a href='#roemers-observations-of-jupiters-moons' id='QQ2-1-10'>Roemer’s observations of Jupiter’s moons</a></span>
+<br />   <span class='sectionToc'>A <a href='#qa-with-chatgpt-i-found-interesting' id='QQ2-1-14'>Q&amp;A with ChatGPT I found interesting</a></span>
+<br />   <span class='subsectionToc'>A.1 <a href='#does-einsteins-clock-synchronization-postulate-make-it-impossible-to-measure-one-way-speed-of-light' id='QQ2-1-15'>Does Einstein’s clock synchronization postulate make it impossible to
+measure one way speed of light?</a></span>
+<br />   <span class='subsectionToc'>A.2 <a href='#if-we-reject-einsteins-clock-synchronization-postulate-does-it-become-possible-to-measure-one-way-speed-of-light' id='QQ2-1-18'>If we reject Einstein’s clock synchronization postulate, does it become
+possible to measure one way speed of light?</a></span>
+<br />   <span class='subsectionToc'>A.3 <a href='#experimental-setups-that-attempt-to-measure-the-one-way-speed-of-light-and-why-they-fail-even-from-let-perspective' id='QQ2-1-21'>Experimental setups that attempt to measure the one way speed of
+light, and why they fail, even from LET perspective</a></span>
+<br />   <span class='subsectionToc'>A.4 <a href='#what-would-anisotropic-speeds-of-light-in-lorentz-ether-theory-look-like' id='QQ2-1-24'>What would anisotropic speeds of light in Lorentz Ether Theory look like?</a></span>
+<br />   <span class='subsectionToc'>A.5 <a href='#correcting-something-in-chatgpts-previous-answer' id='QQ2-1-27'>Correcting something in ChatGPT’s previous answer</a></span>
+<br />   <span class='subsectionToc'>A.6 <a href='#is-einsteins-clock-synchronization-postulate-baked-into-the-lorentz-transform' id='QQ2-1-30'>Is Einstein’s clock synchronization postulate baked into the Lorentz transform?</a></span>
+<br />   <span class='subsectionToc'>A.7 <a href='#can-we-measure-the-oneway-speed-of-physical-objects-in-the-absence-of-an-agreedupon-time-synchronization-convention' id='QQ2-1-35'>Can we measure the one-way speed of physical objects in the absence
+of an agreed-upon time synchronization convention?</a></span>
+   </div>
+   
+   <h3 class='sectionHead' id='introduction'><span class='titlemark'>1   </span>   <a id='x1-20001'></a>Introduction</h3>
+<!-- l. 124 --><p class='noindent'>There have been many attempts made to devise methods by which two clocks, separated by some noticeable
+distance, can be synchronized so closely to one another, that you can use them to make a measurement of the
+speed of light in one direction. A recent video describing some of these attempts was published by Veritasium in
+2021 [<a href='#XOneWaySpeedOfLight'>5</a>].
+</p><!-- l. 131 --><p class='indent'>   There are many methods to synchronize clocks that are <span class='cmti-10'>not </span>precise enough to measure the one way speed of
+light, e.g. methods used in computer networks like the Network Time Protocol (NTP) [<a href='#XNetworkTimeProtocol'>6</a>] and <span class='cmcsc-10'>H<span class='small-caps'>uygens</span></span> [<a href='#XGLYN2018'>2</a>].
+These involve measuring the time on a local clock, sending it in messages to other computer systems, and
+sometimes performing extensive calculations on the contents of sequences of these messages, in order to get
+closer to a level of synchronization precision that is possible for causal messages passed via signals traveling at
+                                                                                      
+                                                                                      
+the speed of light, or usually slower.
+</p><!-- l. 143 --><p class='indent'>   Those methods will not be discussed further in this document.
+   
+</p>
+   <h3 class='sectionHead' id='methods-that-seem-like-they-might-be-able-to-allow-lightprecise-clock-sychronization'><span class='titlemark'>2   </span>   <a id='x1-30002'></a>Methods that seem like they might be able to allow light-precise clock sychronization</h3>
+   
+   <h4 class='subsectionHead' id='synchronize-stationary-clocks-with-known-distance-between-them-by-constantspeed-traveler'><span class='titlemark'>2.1   </span>   <a id='x1-40002.1'></a>Synchronize stationary clocks with known distance between them by constant-speed
+traveler</h4>
+<!-- l. 150 --><p class='noindent'>I heard about this from James Ellias, who may have heard about it from someone else (Aviram Rosochotsky?).
+It would be good to learn who created it, if it is known, and whether there are any published references to
+it.
+   
+</p>
+   <h5 class='subsubsectionHead' id='first-chatgpt-prompt-and-response'><span class='titlemark'>2.1.1   </span>   <a id='x1-50002.1.1'></a>First ChatGPT prompt and response</h5>
+   
+<!-- l. 158 --><p class='noindent'><span class='paragraphHead' id='i-asked-chatgpt-to-comment-on-it-using-this-prompt'> <a id='x1-6000'></a><span class='cmbx-10'>I asked ChatGPT to comment on it using this prompt:</span></span>
+   Consider the following attempt to synchronize clocks precisely enough to measure the one way speed
+of light, and comment on what about it prevents it from achieving that level of synchronization
+precision. Two observers A and B with clocks are connected by a rod of known length <span class='mathjax-inline'>\(L\)</span>. A traveler
+C with a precise clock moves with precisely known constant speed <span class='mathjax-inline'>\(v\)</span> parallel to the length of the
+rod, very close to the line of the rod. As C passes near A, they synchronize their clocks with each
+other by exchanging light signals. Later as C passes near B, they synchronize their clocks. Both
+A and B know C’s speed precisely, and so can calculate the Lorentz factor for C’s speed <span class='mathjax-inline'>\(v\)</span>, and
+thus B can calculate the precise amount to update its clock so that it becomes the same as A’s
+clock.
+   
+</p>
+<!-- l. 173 --><p class='noindent'><span class='paragraphHead' id='chaptgpts-reponse'> <a id='x1-7000'></a><span class='cmbx-10'>ChaptGPT’s reponse:</span></span>
+   You’re describing a clever attempt to use a moving traveler (C) to synchronize two spatially separated clocks
+(A and B) without directly assuming the one-way speed of light — a core challenge in the foundations of
+relativity. The method you outline cannot succeed at measuring the one-way speed of light independently, and
+the reason lies in an unavoidable circularity tied to the relativity of simultaneity and Einstein
+synchronization.
+</p><!-- l. 183 --><p class='indent'>   Let’s break this down step by step:
+</p><!-- l. 185 --><p class='indent'>   Setup Summary:
+</p>
+     <ul class='itemize1'>
+     <li class='itemize'>A and B are at rest in some inertial frame and separated by a known distance <span class='mathjax-inline'>\(L\)</span>.
+     </li>
+     <li class='itemize'>C moves at known speed <span class='mathjax-inline'>\(v\)</span> from A toward B, very close to the line connecting them.
+     </li>
+     <li class='itemize'>C passes A, synchronizes clocks with A (e.g., they agree that <span class='mathjax-inline'>\(t_C = t_A = 0\)</span>).
+                                                                                      
+                                                                                      
+     </li>
+     <li class='itemize'>C continues at constant speed, passes B, and B synchronizes with C’s clock.
+     </li>
+     <li class='itemize'>
+     <!-- l. 196 --><p class='noindent'>B then computes how to adjust its clock so it is synchronized with A’s — using: </p>
+         <ul class='itemize2'>
+         <li class='itemize'>C’s speed <span class='mathjax-inline'>\(v\)</span>
+         </li>
+         <li class='itemize'>The Lorentz time dilation factor <span class='mathjax-inline'>\(\gamma \)</span></li></ul>
+     </li></ul>
+<!-- l. 204 --><p class='indent'>   The Goal
+</p><!-- l. 206 --><p class='indent'>   To use this process to establish whether clocks A and B are synchronized in such a way that one can
+measure the one-way speed of light (i.e., the time it takes light to go from A to B or B to A without assuming
+it’s the same in both directions).
+</p><!-- l. 211 --><p class='indent'>   Why This Doesn’t Work: Circular Dependence on Clock Synchronization
+</p><!-- l. 213 --><p class='indent'>   Here’s the core problem:
+</p><!-- l. 215 --><p class='indent'>   To determine how much B should adjust its clock using C’s reading and time dilation, you must already
+assume a convention for simultaneity – which depends on the one-way speed of light.
+</p><!-- l. 219 --><p class='indent'>   More precisely:
+</p><!-- l. 221 --><p class='indent'>
+     </p><ol class='enumerate1'>
+<li class='enumerate' id='x1-7002x1'>When C synchronizes with A, that moment is defined in A’s rest frame as the clocks being equal
+     – fine.
+     </li>
+<li class='enumerate' id='x1-7004x2'>
+     <!-- l. 226 --><p class='noindent'>When C reaches B, its clock shows some time <span class='mathjax-inline'>\(t_C\)</span>, and B wants to infer what time A’s clock shows
+     now in A’s rest frame. But here’s the catch:
+</p>
+         <ul class='itemize1'>
+         <li class='itemize'>To determine what time it is at A simultaneously with C’s arrival at B, you need a definition
+         of simultaneity.
+         </li>
+         <li class='itemize'>But simultaneity in special relativity is frame-dependent, and to determine simultaneity across
+         space, you need to assume something about how signals propagate – in particular, the one-way
+         speed of light.</li></ul>
+     </li>
+<li class='enumerate' id='x1-7006x3'>When B applies a correction based on time dilation (i.e., assumes that C’s clock ran slow by a factor <span class='mathjax-inline'>\(\gamma \)</span>),
+     that correction is valid only under the assumption that A and B are already Einstein-synchronized – i.e.,
+     that the one-way speed of light is the same in both directions.</li></ol>
+                                                                                      
+                                                                                      
+<!-- l. 246 --><p class='indent'>   The Circular Logic
+</p>
+     <ul class='itemize1'>
+     <li class='itemize'>You use time dilation to calculate the time at A from the clock reading at C when C reaches B.
+     </li>
+     <li class='itemize'>But time dilation itself – and the transformation between C’s time and A/B’s time – depends on
+     the synchronization of clocks A and B using Einstein’s method.
+     </li>
+     <li class='itemize'>And Einstein synchronization assumes the one-way speed of light is <span class='mathjax-inline'>\(c\)</span>.</li></ul>
+<!-- l. 258 --><p class='indent'>   Hence, you’re assuming the very thing you’re trying to measure.
+</p><!-- l. 260 --><p class='indent'>   The Philosophical Core
+</p><!-- l. 262 --><p class='indent'>   This goes back to a foundational insight of special relativity (and philosophy of physics):
+</p><!-- l. 265 --><p class='indent'>   The one-way speed of light cannot be measured without already synchronized clocks – and clock
+synchronization requires a convention (e.g., Einstein synchronization), which assumes the one-way speed of light
+is equal in all directions.
+</p><!-- l. 270 --><p class='indent'>   So any procedure that seems to measure the one-way speed of light actually smuggles in that assumption in
+its setup, typically through how simultaneity or clock adjustments are defined.
+</p><!-- l. 275 --><p class='indent'>   What You Can Measure: The Two-Way Speed of Light
+</p><!-- l. 277 --><p class='indent'>   All actual physical measurements of light’s speed measure round-trip (two-way) times, which are invariant
+and do not depend on synchronization conventions. That’s what experiments like Michelson-Morley and
+modern laser-ranging experiments measure – and all confirm that the round-trip speed is exactly
+<span class='mathjax-inline'>\(c\)</span>.
+</p><!-- l. 283 --><p class='indent'>   Related Thought Experiments
+</p>
+     <ul class='itemize1'>
+     <li class='itemize'>Einstein’s train and platform: Demonstrates relativity of simultaneity.
+     </li>
+     <li class='itemize'>Reichenbach’s  <span class='mathjax-inline'>\(\epsilon \)</span>-convention:  Formalizes  the  idea  that  you  can  set  the  one-way  speed  of  light
+     arbitrarily (as long as round-trip speed is <span class='mathjax-inline'>\(c\)</span>).</li></ul>
+<!-- l. 293 --><p class='indent'>   Conclusion
+</p><!-- l. 295 --><p class='indent'>   The method you described assumes the one-way speed of light in how B corrects its clock using C’s time.
+That assumption is buried in the application of Lorentz transformations and time dilation, which themselves
+depend on Einstein synchronization.
+</p><!-- l. 300 --><p class='indent'>   Therefore, the setup cannot be used to independently measure the one-way speed of light or synchronize
+clocks to the required precision without circularity.
+</p><!-- l. 304 --><p class='indent'>   Let me know if you’d like this expressed with spacetime diagrams or coordinate transformations to make it
+clearer.
+</p><!-- l. 307 --><p class='indent'>   There are some follow up questions and answers in Appendix <a href='#qa-with-chatgpt-i-found-interesting'>A<!-- tex4ht:ref: app:chatgpt-on-clock-sync-and-one-way-speed-of-light  --></a> that I found interesting, but are relevant for
+other methods besides this one, hence putting them in an appendix.
+   
+                                                                                      
+                                                                                      
+</p>
+   <h4 class='subsectionHead' id='synchronize-two-clocks-at-a-and-b-by-observing-them-from-c-on-the-perpendicular-bisector-of-ab-far-away'><span class='titlemark'>2.2   </span>   <a id='x1-80002.2'></a>Synchronize two clocks at <span class='mathjax-inline'>\(A\)</span> and <span class='mathjax-inline'>\(B\)</span> by observing them from <span class='mathjax-inline'>\(C\)</span> on the perpendicular bisector of <span class='mathjax-inline'>\(AB\)</span>, far
+away</h4>
+<!-- l. 315 --><p class='noindent'>Jánossy [<a href='#XJanossy1971'>4</a>] mentions this method in Chapter I, Section B.1. in the last paragraph of numbered item
+18.
+   
+</p>
+   <h4 class='subsectionHead' id='slow-clocktransport-synchronization-aka-eddington-synchronization'><span class='titlemark'>2.3   </span>   <a id='x1-90002.3'></a>Slow clock-transport synchronization, aka Eddington synchronization</h4>
+     <ul class='itemize1'>
+     <li class='itemize'><a class='url' href='https://plato.stanford.edu/archives/fall2018/entries/spacetime-convensimul/transport-clocks.html'><span class='cmtt-10'>https://plato.stanford.edu/archives/fall2018/entries/spacetime-convensimul/transport-clocks.html</span></a> [<a href='#Xfall2018-transport-of-clocks'>3</a>]
+     </li>
+     <li class='itemize'>Eddington’s book [<a href='#XEddington1923'>1</a>] - Searching in the PDF copy I found for “slow” finds several mentions of slow
+     chronometer movement in pages 14 through 26, and later again on page 94.
+</li></ul>
+   
+   <h4 class='subsectionHead' id='roemers-observations-of-jupiters-moons'><span class='titlemark'>2.4   </span>   <a id='x1-100002.4'></a>Roemer’s observations of Jupiter’s moons</h4>
+   
+<!-- l. 335 --><p class='noindent'><span class='paragraphHead' id='a-question-i-asked-chatgpt-on-this-topic'> <a id='x1-11000'></a><span class='cmbx-10'>A question I asked ChatGPT on this topic:</span></span>
+   I have read that Rømer’s discovery of the changes in eclipse times of Jupiter’s moons correlated with the
+position of the Earth is not a one-way measurement of the speed of light, but somehow includes a round-trip
+measurement of the speed of light. Is that so?
+   
+</p>
+<!-- l. 342 --><p class='noindent'><span class='paragraphHead' id='chaptgpts-reponse1'> <a id='x1-12000'></a><span class='cmbx-10'>ChaptGPT’s reponse:</span></span>
+   Rømer’s 1676 observations of the eclipses of Jupiter’s moon Io did not involve light physically making
+a round trip between Jupiter and Earth. The light traveled one way, from Jupiter’s vicinity to
+Earth.
+</p><!-- l. 348 --><p class='indent'>   Nevertheless, there is a valid argument that Rømer’s method does not constitute an independent
+measurement of the one-way speed of light in the sense relevant to Reichenbach’s synchronization
+conventions.
+</p><!-- l. 353 --><p class='indent'>   The distinction is between:
+</p><!-- l. 355 --><p class='indent'>
+     </p><ol class='enumerate1'>
+<li class='enumerate' id='x1-12002x1'>Light physically traveling along a round-trip path.
+     </li>
+<li class='enumerate' id='x1-12004x2'>An   experiment   whose   observable   results   are   invariant   under   changes   of   distant-clock
+     synchronization.</li></ol>
+                                                                                      
+                                                                                      
+<!-- l. 361 --><p class='indent'>   Rømer’s experiment belongs to the second category, even though the observed light travels only one
+way.
+</p><!-- l. 364 --><p class='indent'>   The reason is that Rømer did not have a clock at Jupiter synchronized with a clock on Earth. Instead, he
+inferred the timing of Io’s eclipses from its periodic orbital motion.
+</p><!-- l. 368 --><p class='indent'>   That difference is central to understanding what his observations establish.
+</p><!-- l. 371 --><p class='indent'>   1. What Rømer actually measured
+</p><!-- l. 373 --><p class='indent'>   Rømer observed that successive eclipses of Io appeared farther apart in time when Earth was moving away
+from Jupiter, and closer together when Earth was approaching Jupiter.
+</p><!-- l. 377 --><p class='indent'>   Let two successive eclipses occur at Jupiter at times <span class='mathjax-inline'>\(t_1\)</span> and <span class='mathjax-inline'>\(t_2\)</span>, separated by Io’s orbital period
+<span class='mathjax-inline'>\(P\)</span>.
+</p><!-- l. 380 --><p class='indent'>   Under ordinary Einstein synchronization, the reception times at Earth are approximately
+</p>
+   <div class='mathjax-env mathjax-equation'>\begin{equation} T_1 = t_1 + \frac {R_1}{c}, \quad T_2 = t_2 + \frac {R_2}{c} \end{equation}</div>
+<p><a id='x1-12005r1'></a>
+<!-- l. 388 --></p><p class='indent'>   where <span class='mathjax-inline'>\(R_1\)</span> and <span class='mathjax-inline'>\(R_2\)</span> are the respective distances between Jupiter and Earth. Subtracting,
+</p>
+   <div class='mathjax-env mathjax-equation'>\begin{equation} T_2 - T_1 = P + \frac {R_2 - R_1}{c} \end{equation}</div>
+<p><a id='x1-12006r2'></a>
+<!-- l. 395 --></p><p class='indent'>   Thus, as Earth moves farther away, the observed interval increases.
+</p><!-- l. 397 --><p class='indent'>   This is the conventional explanation of Rømer’s discovery, and it successfully accounts for the
+observations.
+</p>
+     <ul class='itemize1'>
+     <li class='itemize'><a class='url' href='https://eaae-astronomy.org/workshops/roemer-and-the-velocity-of-light?utm_source=chatgpt.com'><span class='cmtt-10'>https://eaae-astronomy.org/workshops/roemer-and-the-velocity-of-light?utm_source=chatgpt.com</span></a>
+     </li>
+     <li class='itemize'><a class='url' href='https://www.optica-opn.org/home/articles/volume_20/issue_7/features/ole_r%C3%B8mer_and_the_speed_of_light/?utm_source=chatgpt.com'><span class='cmtt-10'>https://www.optica-opn.org/home/articles/volume_20/issue_7/features/ole_r%C3%B8mer_and_the_speed_of_light/?utm_source=chatgpt.com</span></a></li></ul>
+<!-- l. 405 --><p class='indent'>   2. Why this does not determine a unique one-way speed
+</p><!-- l. 407 --><p class='indent'>   Consider a simplified model with Jupiter stationary at position <span class='mathjax-inline'>\(\vec {x}_J\)</span>, and Earth moving between positions <span class='mathjax-inline'>\(\vec {x}_1\)</span> and
+<span class='mathjax-inline'>\(\vec {x}_2\)</span>.
+</p><!-- l. 411 --><p class='indent'>   Start with Einstein-synchronized coordinates and change the synchronization to
+</p>
+   <div class='mathjax-env mathjax-equation'>\begin{equation} t' = t + \frac {\vec {\boldsymbol {\kappa }} \cdot \vec {x}}{c} \end{equation}</div>
+<p><a id='x1-12007r3'></a>
+<!-- l. 418 --></p><p class='indent'>   The light-travel time from Jupiter to Earth at position <span class='mathjax-inline'>\(\vec {x}_i\)</span> becomes
+</p>
+   <div class='mathjax-env mathjax-equation'>\begin{equation} \Delta t'_i = \frac {R_i}{c} + \frac {\vec {\boldsymbol {\kappa }} \cdot (\vec {x}_i - \vec {x}_J)}{c} \end{equation}</div>
+<p><a id='x1-12008r4'></a>
+<!-- l. 425 --></p><p class='indent'>   Therefore, the difference in assigned light-travel times is
+</p>
+   <div class='mathjax-env mathjax-equation'>\begin{equation} \Delta t'_2 - \Delta t'_1 = \frac {R_2 - R_1}{c} + \frac {\vec {\boldsymbol {\kappa }} \cdot (\vec {x}_2 - \vec {x}_1)}{c} \end{equation}</div>
+<p><a id='x1-12009r5'></a>
+<!-- l. 431 --></p><p class='indent'>   At first glance, the second term appears to produce an observable change in Rømer’s eclipse
+timings.
+</p><!-- l. 434 --><p class='indent'>   But there is a compensating effect.
+</p><!-- l. 436 --><p class='indent'>   The coordinate-time interval between the two reception events at Earth also changes:
+</p>
+   <div class='mathjax-env mathjax-equation'>\begin{equation} T'_2 - T'_1 = T_2 - T_1 + \frac {\vec {\boldsymbol {\kappa }} \cdot (\vec {x_2} - \vec {x_1})}{c} \end{equation}</div>
+<p><a id='x1-12010r6'></a>
+<!-- l. 443 --></p><p class='indent'>   Consequently, the additional terms cancel when we compare the observed interval with the assigned
+light-travel-time difference.
+</p><!-- l. 446 --><p class='indent'>   The eclipse observations are unchanged.
+                                                                                      
+                                                                                      
+</p><!-- l. 448 --><p class='indent'>   This is an example of a general principle: a change in synchronization alters both the assigned propagation
+times and the coordinate-time descriptions of the relevant events. It cannot alter the actual clock readings and
+astronomical observations.
+</p><!-- l. 453 --><p class='indent'>   3. In what sense is it a round-trip measurement?
+</p><!-- l. 455 --><p class='indent'>   There is a particularly relevant published analysis:
+</p><!-- l. 457 --><p class='indent'>   L. Karlov (1970), “Does Rømer’s Method Yield a Unidirectional Speed of Light?” Australian Journal of
+Physics, volume 23, pages 243–253.
+</p><!-- l. 460 --><p class='indent'>   Read Karlov’s complete paper <a class='url' href='https://articles.adsabs.harvard.edu/pdf/1970AuJPh..23..243K'><span class='cmtt-10'>https://articles.adsabs.harvard.edu/pdf/1970AuJPh..23..243K</span></a>
+</p><!-- l. 463 --><p class='indent'>   Karlov examines Rømer’s method using non-Einstein synchronization and concludes that the quantity it
+determines is a closed-path average light speed, rather than an independently determined one-way
+speed.
+</p><!-- l. 467 --><p class='indent'>   That is likely the argument you encountered.
+</p><!-- l. 469 --><p class='indent'>   However, it is important not to interpret this as claiming that photons actually travel from Earth to Jupiter
+and back. They do not.
+</p><!-- l. 472 --><p class='indent'>   Rather, Karlov shows that the synchronization-independent information extracted from the astronomical
+observations can be related to a closed-path propagation quantity.
+</p><!-- l. 476 --><p class='indent'>   There is also a distinction between Karlov’s interpretation and approaches based on slow clock transport; the
+precise classification of the measurement has been discussed in the literature.
+</p><!-- l. 480 --><p class='indent'>   UC Research Repository <a class='url' href='https://ir.canterbury.ac.nz/server/api/core/bitstreams/861f1b7f-07ec-4c3f-aa88-1659683d7d75/content'><span class='cmtt-10'>https://ir.canterbury.ac.nz/server/api/core/bitstreams/861f1b7f-07ec-4c3f-aa88-1659683d7d75/content</span></a>
+</p><!-- l. 483 --><p class='indent'>   4. What Rømer’s observations establish
+</p><!-- l. 485 --><p class='indent'>   They provide compelling evidence that light propagation has a finite speed, and they permit its numerical
+determination within a specified coordinate and orbital model.
+</p><!-- l. 489 --><p class='indent'>   They do not independently distinguish Einstein synchronization from another consistent synchronization
+convention.
+</p><!-- l. 492 --><p class='indent'>   For example, using the Earth-centered convention discussed earlier, inward-moving light could be assigned
+zero travel time from Jupiter to Earth. The observed variations in Io’s eclipse timings would still occur, because
+the time coordinates assigned to the emission and reception events, and the descriptions of orbital motion,
+would change accordingly.
+</p><!-- l. 499 --><p class='indent'>   So the answer is yes, with a qualification: Rømer’s method does not measure the convention-independent
+one-way speed of light. But calling it a round-trip measurement is a mathematical interpretation of the
+information it supplies, not a description of the photons’ actual paths.
+</p><!-- l. 505 --><p class='indent'>   Karlov’s 1970 paper is especially worth reading because it addresses exactly the question you asked, rather
+than merely invoking synchronization conventionality in general.
+   
+</p>
+   <h3 class='likesectionHead' id='references'>  <a id='x1-13000'></a>References</h3>
+<!-- l. 1 --><p class='noindent'>
+   </p><section class='thebibliography' role='doc-bibliography'><dl><dt>
+[1] </dt><dd><a id='XEddington1923'></a>Arthur Stanley  Eddington.    <span class='cmti-10'>The  Mathematical  Theory  of  Relativity</span>.    Cambridge:  Cambridge
+   University Press, 2nd edition, 1923. URL <a class='url' href='https://www.gutenberg.org/ebooks/59248'><span class='cmtt-10'>https://www.gutenberg.org/ebooks/59248</span></a>.
+   </dd><dt>
+[2] </dt><dd><a id='XGLYN2018'></a>Yilong                 Geng,                 Shiyu                 Liu,                 Zi Yin,                 Ashish
+   Naik, Balaji Prabhakar, Mendel Rosenblum, and Amin Vahdat. Exploiting a natural network effect
+   for scalable, fine-grained clock synchronization. In <span class='cmti-10'>15th USENIX Symposium on Networked Systems
+   Design and Implementation (NSDI 18)</span>, pages 81–94, Renton, WA, April 2018. USENIX Association.
+   URL <a class='url' href='https://www.usenix.org/conference/nsdi18/presentation/geng'><span class='cmtt-10'>https://www.usenix.org/conference/nsdi18/presentation/geng</span></a>.
+   </dd><dt>
+[3] </dt><dd><a id='Xfall2018-transport-of-clocks'></a>Allen Janis. Transport of Clocks, supplement to Conventionality of Simultaneity. In Edward N. Zalta,
+   editor, <span class='cmti-10'>The Stanford Encyclopedia of Philosophy</span>. Metaphysics Research Lab, Stanford University,
+   Fall 2018 edition, 2018.
+   </dd><dt>
+[4] </dt><dd><a id='XJanossy1971'></a>Lajos  Jánossy.   <span class='cmti-10'>Theory  of  relativity  based  on  physical  reality</span>.   Akademiai  Kiadó,  1971.   ASIN:
+   B0006CBQ7I.
+                                                                                      
+                                                                                      
+   </dd><dt>
+[5] </dt><dd><a id='XOneWaySpeedOfLight'></a>Veritasium.        Why   No   One   Has   Measured   The   Speed   Of   Light,   2021.        URL
+   <a class='url' href='https://www.youtube.com/watch?v=pTn6Ewhb27k'><span class='cmtt-10'>https://www.youtube.com/watch?v=pTn6Ewhb27k</span></a>.
+   </dd><dt>
+[6] </dt><dd><a id='XNetworkTimeProtocol'></a>Wikipedia.                        Network         Time         Protocol,         2025.                        URL
+   <a class='url' href='https://en.wikipedia.org/wiki/Network_Time_Protocol'><span class='cmtt-10'>https://en.wikipedia.org/wiki/Network_Time_Protocol</span></a>.
+   </dd></dl></section>
+   
+   <h3 class='sectionHead' id='qa-with-chatgpt-i-found-interesting'><span class='titlemark'>A   </span>   <a id='x1-14000A'></a>Q&amp;A with ChatGPT I found interesting</h3>
+   
+   <h4 class='subsectionHead' id='does-einsteins-clock-synchronization-postulate-make-it-impossible-to-measure-one-way-speed-of-light'><span class='titlemark'>A.1   </span>   <a id='x1-15000A.1'></a>Does Einstein’s clock synchronization postulate make it impossible to measure one way speed of
+light?</h4>
+   
+<!-- l. 521 --><p class='noindent'><span class='paragraphHead' id='i-followed-up-with-this-prompt'> <a id='x1-16000'></a><span class='cmbx-10'>I followed up with this prompt:</span></span>
+   Does Einstein’s clock synchronization convention postulate effectively make it impossible to measure the one
+way speed of light by the very fact of accepting that postulate?
+   
+</p>
+<!-- l. 527 --><p class='noindent'><span class='paragraphHead' id='chaptgpts-reponse2'> <a id='x1-17000'></a><span class='cmbx-10'>ChaptGPT’s reponse:</span></span>
+   Yes, exactly – and you’ve put your finger on a deep and often misunderstood point.
+</p><!-- l. 532 --><p class='indent'>   Short Answer
+</p><!-- l. 534 --><p class='indent'>   Yes:
+</p><!-- l. 536 --><p class='indent'>   Einstein’s clock synchronization convention defines the one-way speed of light to be equal to the
+two-way (round-trip) speed of light. As a result, once you accept that convention, the one-way
+speed of light is not something you can measure independently – it’s a matter of definition, not
+discovery.
+</p><!-- l. 542 --><p class='indent'>   Why This Is So
+</p><!-- l. 544 --><p class='indent'>   Let’s step back.
+</p><!-- l. 546 --><p class='indent'>   In his 1905 paper, Einstein proposed a convention for synchronizing clocks at different locations in an
+inertial frame:
+</p><!-- l. 549 --><p class='indent'>   To synchronize two clocks A and B, send a light signal from A to B and back to A. If the signal takes time <span class='mathjax-inline'>\(t_1\)</span>
+to go from A to B and <span class='mathjax-inline'>\(t_2\)</span> to return, then assume the time for each leg is equal:
+</p>
+   <div class='mathjax-env mathjax-equation'>\begin{equation} t_{\text {AB}} = t_{\text {BA}} = \frac {1}{2}(t_1 + t_2) \end{equation}</div>
+<p><a id='x1-17001r7'></a>
+<!-- l. 557 --></p><p class='indent'>   This is a postulate, not a derived fact. It assumes: </p>
+     <ul class='itemize1'>
+     <li class='itemize'>The one-way speed of light is the same in both directions (A to B and B to A).
+     </li>
+     <li class='itemize'>This speed is equal to <span class='mathjax-inline'>\(c\)</span>, the measured two-way speed.</li></ul>
+<!-- l. 564 --><p class='indent'>   So when we say we’ve synchronized two clocks “Einstein-style,” we’ve built in the assumption that the
+one-way speed of light is <span class='mathjax-inline'>\(c\)</span>.
+</p><!-- l. 567 --><p class='indent'>   The Circularity
+</p><!-- l. 569 --><p class='indent'>   If you now ask:
+</p><!-- l. 571 --><p class='indent'>   “Can I test whether the one-way speed of light really is <span class='mathjax-inline'>\(c\)</span>?”
+</p><!-- l. 573 --><p class='indent'>   You’re faced with this issue: </p>
+                                                                                      
+                                                                                      
+     <ul class='itemize1'>
+     <li class='itemize'>To measure how long it takes for light to go from A to B, you need synchronized clocks at A and
+     B.
+     </li>
+     <li class='itemize'>But you synchronized those clocks by assuming the very thing you’re trying to test – that light
+     takes the same amount of time in both directions.
+     </li>
+     <li class='itemize'>Therefore, any such measurement cannot independently confirm or refute the one-way speed of
+     light being <span class='mathjax-inline'>\(c\)</span>; it’s conventional.</li></ul>
+<!-- l. 584 --><p class='indent'>   The Conventionality Thesis
+</p><!-- l. 586 --><p class='indent'>   This insight has been formalized in philosophy of physics, especially by thinkers like Hans Reichenbach. He
+proposed a more general synchronization scheme using a parameter <span class='mathjax-inline'>\(\epsilon \in [0,1]\)</span>, where: </p><div class='mathjax-env mathjax-equation'>\begin{equation} t_{AB} = \epsilon (t_1 + t_2), t_{BA} = (1-\epsilon )(t_1 + t_2) \end{equation}</div>
+<p><a id='x1-17002r8'></a>
+     </p><ul class='itemize1'>
+     <li class='itemize'>Einstein synchronization sets <span class='mathjax-inline'>\(\epsilon = 0.5\)</span>
+     </li>
+     <li class='itemize'>But any <span class='mathjax-inline'>\(\epsilon \in [0,1]\)</span> leads to a logically consistent theory, as long as the two-way speed is still <span class='mathjax-inline'>\(c\)</span>.</li></ul>
+<!-- l. 597 --><p class='noindent'>So the one-way speed of light is not an observable quantity – it’s a convention that completes the formalism of
+relativity.
+</p><!-- l. 600 --><p class='indent'>   What Is Measurable? </p>
+     <ul class='itemize1'>
+     <li class='itemize'>The two-way (round-trip) speed of light: Measured directly by bouncing light off a mirror and
+     recording round-trip time with a single clock.
+     </li>
+     <li class='itemize'>Observables  like  time  dilation,  length  contraction,  Doppler  shift,  and  light  aberration  –  all
+     frame-independent or computable with Einstein synchronization.</li></ul>
+<!-- l. 610 --><p class='indent'>   Why All Experiments Agree
+</p><!-- l. 612 --><p class='indent'>   Every experiment that measures the speed of light (from Michelson-Morley to modern cavity resonator
+setups) ultimately measures the round-trip speed. No known experiment can avoid the need for clock
+synchronization to measure a one-way speed, and thus none can determine it independently.
+</p><!-- l. 618 --><p class='indent'>   Conclusion
+</p><!-- l. 620 --><p class='indent'>   Yes, Einstein’s synchronization convention defines the one-way speed of light to be <span class='mathjax-inline'>\(c\)</span>. Once you accept that
+postulate:
+</p><!-- l. 623 --><p class='indent'>   You’ve removed the one-way speed of light from the list of things you can empirically measure.
+</p><!-- l. 626 --><p class='indent'>   It’s not a weakness – it’s a recognition of how time and simultaneity must be operationally defined in special
+relativity.
+</p><!-- l. 629 --><p class='indent'>   Let me know if you’d like examples or spacetime diagrams to visualize this.
+   
+</p>
+   <h4 class='subsectionHead' id='if-we-reject-einsteins-clock-synchronization-postulate-does-it-become-possible-to-measure-one-way-speed-of-light'><span class='titlemark'>A.2   </span>   <a id='x1-18000A.2'></a>If we reject Einstein’s clock synchronization postulate, does it become possible to measure one way
+speed of light?</h4>
+   
+                                                                                      
+                                                                                      
+<!-- l. 635 --><p class='noindent'><span class='paragraphHead' id='i-followed-up-a-bit-further-about-rejecting-einsteins-postulate'> <a id='x1-19000'></a><span class='cmbx-10'>I followed up a bit further about rejecting Einstein’s postulate:</span></span>
+   Suppose one wished to reject Einstein’s clock synchronization postulate, and instead follow a theory such as
+Lorentz Ether Theory. Does the one way speed of light then become a value that can be discovered, rather than
+assumed?
+   
+</p>
+<!-- l. 642 --><p class='noindent'><span class='paragraphHead' id='chaptgpts-reponse3'> <a id='x1-20000'></a><span class='cmbx-10'>ChaptGPT’s reponse:</span></span>
+   Yes – if you reject Einstein’s synchronization convention and adopt a framework like Lorentz Ether Theory
+(LET), then the one-way speed of light becomes, in principle, a quantity that could be discovered, not just
+assumed.
+</p><!-- l. 649 --><p class='indent'>   But this comes with important caveats – both philosophical and empirical.
+</p><!-- l. 652 --><p class='indent'>   In Lorentz Ether Theory (LET): </p>
+     <ul class='itemize1'>
+     <li class='itemize'>There is a preferred “ether” frame in which light travels isotropically at speed <span class='mathjax-inline'>\(c\)</span>.
+     </li>
+     <li class='itemize'>In all other frames, light travels anisotropically (i.e., with different speeds in different directions).
+     </li>
+     <li class='itemize'>The asymmetry in the one-way speed of light between moving frames is considered physically real,
+     not just a coordinate effect.
+     </li>
+     <li class='itemize'>Clocks can, in principle, be synchronized to reveal this anisotropy – if you could find the ether
+     frame or distinguish it experimentally.</li></ul>
+<!-- l. 664 --><p class='noindent'>So under LET:
+</p><!-- l. 666 --><p class='indent'>   The one-way speed of light is not postulated to be <span class='mathjax-inline'>\(c\)</span> in all directions – and could be discovered, if you can
+identify the ether frame or detect the anisotropy.
+</p><!-- l. 670 --><p class='indent'>   But Here’s the Catch:
+</p><!-- l. 672 --><p class='indent'>   Despite this theoretical openness to a discoverable one-way speed of light, LET makes all the same
+experimental predictions as Special Relativity (SR) – including: </p>
+     <ul class='itemize1'>
+     <li class='itemize'>Michelson–Morley experiment: LET explains the null result by length contraction and time dilation
+     due to motion through the ether.
+     </li>
+     <li class='itemize'>Kennedy–Thorndike experiment
+     </li>
+     <li class='itemize'>Ives–Stilwell experiment</li></ul>
+<!-- l. 683 --><p class='indent'>   Every experiment that tests light speed or time dilation gives results indistinguishable from SR, because
+LET essentially hides the ether’s effects perfectly.
+</p><!-- l. 687 --><p class='indent'>   This is what led Einstein and later physicists to regard LET as superfluous – philosophically heavier but
+empirically equivalent to SR.
+</p><!-- l. 691 --><p class='indent'>   Why LET Still Can’t Measure the One-Way Speed of Light
+</p><!-- l. 693 --><p class='indent'>   Even in LET, if you’re inside a lab moving with respect to the ether, and all your measuring devices (clocks,
+rods) are affected by time dilation and length contraction according to LET, you still can’t tell that your
+one-way light speed is anisotropic – because: </p>
+                                                                                      
+                                                                                      
+     <ul class='itemize1'>
+     <li class='itemize'>Your rods have contracted exactly enough,
+     </li>
+     <li class='itemize'>Your clocks have slowed down exactly enough,
+     </li>
+     <li class='itemize'>So that all your measurements appear as if light speed is <span class='mathjax-inline'>\(c\)</span> in all directions.</li></ul>
+<!-- l. 703 --><p class='noindent'>So unless you can somehow escape or detect the ether frame (which has never been done), you still can’t
+operationally determine the one-way speed of light.
+</p><!-- l. 707 --><p class='indent'>   Summary
+</p>
+                        <table class='tabular' id='TBL-4'><colgroup id='TBL-4-1g'><col id='TBL-4-1' /></colgroup><colgroup id='TBL-4-2g'><col id='TBL-4-2' /></colgroup><colgroup id='TBL-4-3g'><col id='TBL-4-3' /></colgroup><colgroup id='TBL-4-4g'><col id='TBL-4-4' /></colgroup><tr class='cline'><td style='border-top:1px solid #000;'></td><td style='border-top:1px solid #000;'></td><td style='border-top:1px solid #000;'></td><td style='border-top:1px solid #000;'></td></tr><tr id='TBL-4-2-' style='vertical-align:baseline;'><td class='td11' id='TBL-4-2-1' style='white-space:normal; text-align:left;'> <!-- l. 719 --><p class='noindent'>Framework
+                                 </p></td><td class='td11' id='TBL-4-2-2' style='white-space:normal; text-align:left;'> <!-- l. 719 --><p class='noindent'>One-way speed of light:   </p></td><td class='td11' id='TBL-4-2-3' style='white-space:normal; text-align:left;'> <!-- l. 719 --><p class='noindent'>Can be measured?  </p></td><td class='td11' id='TBL-4-2-4' style='white-space:normal; text-align:left;'> <!-- l. 719 --><p class='noindent'>Requires
+  synchronization
+  convention?                 </p></td>
+   </tr><tr class='cline'><td style='border-top:1px solid #000;'></td><td style='border-top:1px solid #000;'></td><td style='border-top:1px solid #000;'></td><td style='border-top:1px solid #000;'></td></tr><tr id='TBL-4-4-' style='vertical-align:baseline;'><td class='td11' id='TBL-4-4-1' style='white-space:normal; text-align:left;'> <!-- l. 719 --><p class='noindent'>Special Relativity
+                                 </p></td><td class='td11' id='TBL-4-4-2' style='white-space:normal; text-align:left;'> <!-- l. 719 --><p class='noindent'>Postulated <span class='mathjax-inline'>\(= c\)</span>                  </p></td><td class='td11' id='TBL-4-4-3' style='white-space:normal; text-align:left;'> <!-- l. 719 --><p class='noindent'>No                      </p></td><td class='td11' id='TBL-4-4-4' style='white-space:normal; text-align:left;'> <!-- l. 719 --><p class='noindent'>Yes              (Einstein
+  convention)                 </p></td>
+   </tr><tr class='cline'><td style='border-top:1px solid #000;'></td><td style='border-top:1px solid #000;'></td><td style='border-top:1px solid #000;'></td><td style='border-top:1px solid #000;'></td></tr><tr id='TBL-4-6-' style='vertical-align:baseline;'><td class='td11' id='TBL-4-6-1' style='white-space:normal; text-align:left;'> <!-- l. 719 --><p class='noindent'>Lorentz Ether Theory
+                                 </p></td><td class='td11' id='TBL-4-6-2' style='white-space:normal; text-align:left;'> <!-- l. 719 --><p class='noindent'>Anisotropic   except   in
+  ether frame                  </p></td><td class='td11' id='TBL-4-6-3' style='white-space:normal; text-align:left;'> <!-- l. 719 --><p class='noindent'>No, in practice      </p></td><td class='td11' id='TBL-4-6-4' style='white-space:normal; text-align:left;'> <!-- l. 719 --><p class='noindent'>Yes, but defined by real
+  ether time                   </p></td>
+   </tr><tr class='cline'><td style='border-top:1px solid #000;'></td><td style='border-top:1px solid #000;'></td><td style='border-top:1px solid #000;'></td><td style='border-top:1px solid #000;'></td></tr><tr id='TBL-4-8-' style='vertical-align:baseline;'><td class='td11' id='TBL-4-8-1' style='white-space:normal; text-align:left;'> <!-- l. 719 --><p class='noindent'>If ether frame is found
+                                 </p></td><td class='td11' id='TBL-4-8-2' style='white-space:normal; text-align:left;'> <!-- l. 719 --><p class='noindent'>Then: discoverable         </p></td><td class='td11' id='TBL-4-8-3' style='white-space:normal; text-align:left;'> <!-- l. 719 --><p class='noindent'>Yes, in principle     </p></td><td class='td11' id='TBL-4-8-4' style='white-space:normal; text-align:left;'> <!-- l. 719 --><p class='noindent'>No              (objective
+  simultaneity exists)       </p></td>
+   </tr><tr class='cline'><td style='border-top:1px solid #000;'></td><td style='border-top:1px solid #000;'></td><td style='border-top:1px solid #000;'></td><td style='border-top:1px solid #000;'></td></tr></table><p>
+So yes: in principle, LET treats the one-way speed of light as discoverable – but in practice, due to the empirical
+equivalence with SR and the undetectability of the ether, it remains unmeasurable.
+<!-- l. 724 --></p><p class='indent'>   Would you like to explore experimental setups that attempt to measure the one-way speed of light – and
+why they fail – even from a LET perspective?
+   
+</p>
+   <h4 class='subsectionHead' id='experimental-setups-that-attempt-to-measure-the-one-way-speed-of-light-and-why-they-fail-even-from-let-perspective'><span class='titlemark'>A.3   </span>   <a id='x1-21000A.3'></a>Experimental setups that attempt to measure the one way speed of light, and why they fail, even
+from LET perspective</h4>
+   
+<!-- l. 731 --><p class='noindent'><span class='paragraphHead' id='my-next-prompt'> <a id='x1-22000'></a><span class='cmbx-10'>My next prompt:</span></span>
+   Please explore experimental setups that attempt to measure the one-way-speed of light, and why they fail,
+even from a LET perspective.
+   
+</p>
+<!-- l. 737 --><p class='noindent'><span class='paragraphHead' id='chaptgpts-reponse4'> <a id='x1-23000'></a><span class='cmbx-10'>ChaptGPT’s reponse:</span></span>
+   Great – let’s dig into this.
+</p><!-- l. 741 --><p class='indent'>   You’re asking about experimental attempts to measure the one-way speed of light, and especially why they
+fail, even under the assumption of a preferred frame like in Lorentz Ether Theory (LET).
+</p><!-- l. 745 --><p class='indent'>   This gets at a subtle point in both philosophy of physics and measurement theory: why clock
+synchronization, or the absence of a universal simultaneity, makes the one-way speed inaccessible, no matter
+how clever the setup.
+</p><!-- l. 750 --><p class='indent'>   General Idea Behind One-Way Light Speed Experiments
+</p><!-- l. 752 --><p class='indent'>   To measure the one-way speed of light from point A to point B, you need:
+     </p><ol class='enumerate1'>
+<li class='enumerate' id='x1-23002x1'>A clock at A to mark the light’s departure time.
+                                                                                      
+                                                                                      
+     </li>
+<li class='enumerate' id='x1-23004x2'>A clock at B to mark the arrival time.
+     </li>
+<li class='enumerate' id='x1-23006x3'>The clocks must be synchronized in a physically meaningful way that does not assume the very
+     light speed you’re trying to measure.</li></ol>
+<!-- l. 760 --><p class='noindent'>This third requirement is where every setup fails – either explicitly, by assuming Einstein synchronization, or
+implicitly, by using signals whose behavior depends on light’s speed.
+</p><!-- l. 764 --><p class='indent'>   Categories of Proposed Experiments (and Why They Fail)
+</p><!-- l. 766 --><p class='indent'>   1. Einstein Synchronization Itself
+</p><!-- l. 768 --><p class='indent'>   Method: Send a light signal from A to B and back to A. Assume it travels the same speed both ways, so the
+midpoint of round-trip time is when it hit B.
+</p><!-- l. 772 --><p class='indent'>   Why it fails: It defines the one-way speed of light to be equal in both directions. So using it to measure the
+one-way speed is circular.
+</p><!-- l. 776 --><p class='indent'>   2. Slow Clock Transport
+</p><!-- l. 778 --><p class='indent'>   Method: Synchronize clocks at the same location, then slowly move one to the other location.
+</p><!-- l. 781 --><p class='indent'>   Why it fails: </p>
+     <ul class='itemize1'>
+     <li class='itemize'>In LET: the transported clock experiences time dilation due to movement through the ether, even
+     if slow.
+     </li>
+     <li class='itemize'>This makes the result frame-dependent, and if the ether is undetectable, so is the effect.
+     </li>
+     <li class='itemize'>In SR: same problem – the result depends on assumptions about simultaneity and inertial frames.</li></ul>
+<!-- l. 790 --><p class='noindent'>So slow transport can’t determine whether any observed discrepancy is due to clock transport or actual light
+anisotropy.
+</p><!-- l. 793 --><p class='indent'>   3. Use of “Clock-Free” Methods (e.g., one-arm interferometers)
+</p><!-- l. 795 --><p class='indent'>   Example: A light signal is sent from A to B, reflected back, but with a detector that moves to record the
+one-way leg specifically.
+</p><!-- l. 798 --><p class='indent'>   Why it fails: Even if you cleverly design a setup to record only the forward travel, you still rely on:
+</p>
+     <ul class='itemize1'>
+     <li class='itemize'>Assumptions about timing mechanisms,
+     </li>
+     <li class='itemize'>Mechanical or electromagnetic signals traveling at predictable speeds,
+     </li>
+     <li class='itemize'>Which ultimately trace back to synchronization based on light or some equivalent.</li></ul>
+<!-- l. 807 --><p class='noindent'>So you haven’t escaped the need for synchronized clocks or signal calibration that presumes isotropy.
+</p><!-- l. 810 --><p class='indent'>   4. Atomic or GPS-like Time Transfer
+</p><!-- l. 812 --><p class='indent'>   Method: Use portable atomic clocks, or time-transfer protocols (like those in GPS) to synchronize clocks
+independently of light.
+</p><!-- l. 815 --><p class='indent'>   Why it fails: </p>
+                                                                                      
+                                                                                      
+     <ul class='itemize1'>
+     <li class='itemize'>All  practical  time-transfer  methods  either  rely  on  round-trip  signals  (so  the  same  symmetry
+     assumption sneaks in), or require extremely precise control over motion and knowledge of all inertial
+     effects.
+     </li>
+     <li class='itemize'>GPS works by assuming SR’s validity – not testing it. In fact, GPS is designed assuming the
+     one-way speed of light is isotropic in ECI (Earth-Centered Inertial) frame.</li></ul>
+<!-- l. 825 --><p class='noindent'>So if you try to use GPS to “measure” the one-way speed, you’re assuming what you want to test.
+</p><!-- l. 828 --><p class='indent'>   5. Two Clocks Launched in Opposite Directions
+</p><!-- l. 830 --><p class='indent'>   Method: Launch two synchronized clocks from a midpoint in opposite directions (e.g., rockets or satellites).
+They both receive the same light pulse from the midpoint.
+</p><!-- l. 834 --><p class='indent'>   Why it fails: </p>
+     <ul class='itemize1'>
+     <li class='itemize'>Time dilation affects both clocks differently depending on their motion.
+     </li>
+     <li class='itemize'>Again, interpreting the results requires assuming a simultaneity convention.
+     </li>
+     <li class='itemize'>LET would say the different readings are due to motion through the ether; SR would attribute it
+     to coordinate-dependent simultaneity. But the observations are the same.</li></ul>
+<!-- l. 845 --><p class='indent'>   What LET Says About All This
+</p><!-- l. 847 --><p class='indent'>   In Lorentz Ether Theory, there’s a preferred absolute frame in which the one-way speed of light is isotropic.
+But: </p>
+     <ul class='itemize1'>
+     <li class='itemize'>Clocks moving through the ether tick slower,
+     </li>
+     <li class='itemize'>Rods contract in the direction of motion,
+     </li>
+     <li class='itemize'>All measuring devices conspire to hide the anisotropy of light’s one-way speed.</li></ul>
+<!-- l. 855 --><p class='noindent'>This “conspiracy” is not mystical – it’s a mathematical consequence of the transformation rules that LET inherits
+from Lorentz transformations (just like SR does).
+</p><!-- l. 859 --><p class='indent'>   So any experiment done with physical clocks and rods, no matter how precise, will give the same result
+predicted by SR. You can postulate a preferred frame, but you can’t detect it.
+</p><!-- l. 863 --><p class='indent'>   Bottom Line
+</p><!-- l. 865 --><p class='indent'>   Why all known attempts fail (even in LET): </p>
+     <ul class='itemize1'>
+     <li class='itemize'>You always need synchronized clocks at two locations.
+     </li>
+     <li class='itemize'>Synchronization requires assumptions – either about signal speeds or time transport.
+                                                                                      
+                                                                                      
+     </li>
+     <li class='itemize'>LET allows for a true one-way speed of light – but makes it experimentally undetectable, due to
+     the way time dilation and length contraction perfectly hide the ether.</li></ul>
+<!-- l. 875 --><p class='indent'>   What Would It Take to Measure the One-Way Speed?
+</p><!-- l. 877 --><p class='indent'>   You’d need:
+     </p><ol class='enumerate1'>
+<li class='enumerate' id='x1-23008x1'>A way to synchronize distant clocks without using light or slow transport or any system affected
+     by ether motion.
+     </li>
+<li class='enumerate' id='x1-23010x2'>Or, detect physical effects that vary with light directionality and cannot be explained by time
+     dilation or length contraction – but no such effects have ever been observed.</li></ol>
+<!-- l. 886 --><p class='indent'>   Closing Thought
+</p><!-- l. 888 --><p class='indent'>   Let’s quote Einstein himself (paraphrased from his 1905 paper):
+</p><!-- l. 890 --><p class='indent'>   “We assume the speed of light to be the same in both directions. That is a stipulation... not a hypothesis
+about the nature of light.”
+</p><!-- l. 893 --><p class='indent'>   This is as true in Special Relativity as it is as a criticism of any experiment claiming to measure the one-way
+speed.
+</p><!-- l. 896 --><p class='indent'>   Let me know if you’d like a diagrammatic explanation, or an overview of how this plays into the design of
+systems like GPS, or into the philosophy of simultaneity.
+   
+</p>
+   <h4 class='subsectionHead' id='what-would-anisotropic-speeds-of-light-in-lorentz-ether-theory-look-like'><span class='titlemark'>A.4   </span>   <a id='x1-24000A.4'></a>What would anisotropic speeds of light in Lorentz Ether Theory look like?</h4>
+   
+<!-- l. 903 --><p class='noindent'><span class='paragraphHead' id='the-discussion-above-and-my-own-investigations-led-me-to-ask-this'> <a id='x1-25000'></a><span class='cmbx-10'>The discussion above and my own investigations led me to ask this:</span></span>
+   Theoretically, what would anisotropic speeds of light in different directions look like when moving relative to
+the ether in Lorentz ether theory?
+   
+</p>
+<!-- l. 909 --><p class='noindent'><span class='paragraphHead' id='chaptgpts-reponse5'> <a id='x1-26000'></a><span class='cmbx-10'>ChaptGPT’s reponse:</span></span>
+   Excellent question. You’re now asking:
+</p><!-- l. 913 --><p class='indent'>   If Lorentz Ether Theory (LET) is correct, and there is a preferred “ether frame,” what would anisotropic
+one-way speeds of light look like in a frame moving relative to the ether?
+</p><!-- l. 917 --><p class='indent'>   This dives into how LET conceptualizes the behavior of light and time across different frames –
+and how it agrees numerically with Special Relativity while maintaining a different interpretive
+stance.
+</p><!-- l. 922 --><p class='indent'>   Basic Setup in Lorentz Ether Theory
+</p>
+     <ul class='itemize1'>
+     <li class='itemize'>LET postulates a preferred frame – the “ether frame” – in which the laws of physics take their
+     simplest form, and the speed of light is isotropic (same in all directions), equal to <span class='mathjax-inline'>\(c\)</span>.
+                                                                                      
+                                                                                      
+     </li>
+     <li class='itemize'>All other inertial frames move relative to the ether.
+     </li>
+     <li class='itemize'>Objects and clocks in moving frames undergo length contraction and time dilation when moving
+     through the ether, as real physical effects.
+     </li>
+     <li class='itemize'>The coordinate transformations between frames are still Lorentz transformations – just with a
+     hidden preferred frame underneath.</li></ul>
+<!-- l. 936 --><p class='indent'>   What Happens in a Frame Moving at Velocity <span class='mathjax-inline'>\(\vec {v}\)</span> Through the Ether?
+</p><!-- l. 938 --><p class='indent'>   Suppose frame <span class='mathjax-inline'>\(S'\)</span> moves at velocity <span class='mathjax-inline'>\(\vec {v}\)</span> relative to the ether frame <span class='mathjax-inline'>\(S\)</span>. In <span class='mathjax-inline'>\(S\)</span>, light moves at speed <span class='mathjax-inline'>\(c\)</span> in all
+directions.
+</p><!-- l. 941 --><p class='indent'>   In <span class='mathjax-inline'>\(S'\)</span>, due to LET: </p>
+     <ul class='itemize1'>
+     <li class='itemize'>Light still takes the same total round-trip time over any path (because clocks and rods are distorted
+     in just the right way).
+     </li>
+     <li class='itemize'>BUT the one-way speed of light becomes anisotropic in <span class='mathjax-inline'>\(S'\)</span>.</li></ul>
+<!-- l. 948 --><p class='indent'>   Anisotropic Light Speed in LET
+</p><!-- l. 950 --><p class='indent'>   Let <span class='mathjax-inline'>\(\hatvec {n}\)</span> be a unit vector representing direction, and let <span class='mathjax-inline'>\(\vec {v}\)</span> be the velocity of the moving frame through the ether
+(both 3D vectors).
+</p><!-- l. 954 --><p class='indent'>   Then, in LET, the one-way speed of light in direction <span class='mathjax-inline'>\(\hatvec {n}\)</span> is given by: </p><div class='mathjax-env mathjax-equation'>\begin{equation} c_{one-way}(\hatvec {n}) = \frac {c^2}{c + \vec {v}\cdot \hatvec {n}} \end{equation}</div>
+<p><a id='x1-26001r9'></a>
+<!-- l. 959 --></p><p class='indent'>   Similarly, in the opposite direction <span class='mathjax-inline'>\(-\hatvec {n}\)</span>, it becomes: </p><div class='mathjax-env mathjax-equation'>\begin{equation} c_{one-way}(-\hatvec {n}) = \frac {c^2}{c - \vec {v}\cdot \hatvec {n}} \end{equation}</div>
+<p><a id='x1-26002r10'></a>
+<!-- l. 963 --></p><p class='indent'>   This is assuming you’re using “true time” and “true rods” (i.e., from the ether frame), and measuring what
+the moving observer would perceive as the one-way speed.
+</p><!-- l. 967 --><p class='indent'>   Note: </p>
+     <ul class='itemize1'>
+     <li class='itemize'>When <span class='mathjax-inline'>\(\vec {v} \cdot \hatvec {n} = 0\)</span>: the direction is perpendicular to motion through the ether <span class='tcrm-1000'>→ </span>speed = <span class='mathjax-inline'>\(c\)</span>
+     </li>
+     <li class='itemize'>When <span class='mathjax-inline'>\(\hatvec {n}\)</span> is in the direction of motion, the speed is less than <span class='mathjax-inline'>\(c\)</span>.
+     </li>
+     <li class='itemize'>When <span class='mathjax-inline'>\(\hatvec {n}\)</span> is opposite to motion, the speed is greater than <span class='mathjax-inline'>\(c\)</span>.</li></ul>
+<!-- l. 976 --><p class='noindent'>But since LET includes length contraction, time dilation, and asynchronous clocks, all these anisotropies are
+undetectable with standard equipment.
+</p><!-- l. 980 --><p class='indent'>   Derivation Sketch (From Lorentz Transformations)
+</p><!-- l. 982 --><p class='indent'>
+     </p><ol class='enumerate1'>
+<li class='enumerate' id='x1-26004x1'>
+     <!-- l. 984 --><p class='noindent'>Light in the ether frame obeys: </p><div class='mathjax-env mathjax-equation'>\begin{equation} x = ct \end{equation}</div>
+<a id='x1-26005r11'></a>
+                                                                                      
+                                                                                      
+     </li>
+<li class='enumerate' id='x1-26007x2'>
+     <!-- l. 989 --><p class='noindent'>Transform to the moving frame <span class='mathjax-inline'>\(S'\)</span> (moving at velocity <span class='mathjax-inline'>\(v\)</span> in the <span class='mathjax-inline'>\(x\)</span>-direction): </p><div class='mathjax-env mathjax-equation'>\begin{equation} x' = \gamma (x-vt), t' = \gamma (t-vx/c^2) \end{equation}</div>
+<a id='x1-26008r12'></a>
+     </li>
+<li class='enumerate' id='x1-26010x3'>
+     <!-- l. 995 --><p class='noindent'>Solve for the apparent speed <span class='mathjax-inline'>\(dx'/dt'\)</span>, and you find: </p><div class='mathjax-env mathjax-equation'>\begin{equation} \frac {dx'}{dt'} = \frac {c-v}{1-(vc)/c^2} = \text {anisotropic} \end{equation}</div>
+<a id='x1-26011r13'></a>
+     </li></ol>
+<!-- l. 1001 --><p class='indent'>   [Editor’s note, not written by ChatGPT: Note that the last equation above is algebraically equal to <span class='mathjax-inline'>\(c\)</span>. This
+error is corrected in the answer to the next prompt below.]
+</p><!-- l. 1005 --><p class='indent'>   This calculation shows how even though light moves at speed <span class='mathjax-inline'>\(c\)</span> in the ether frame, the transformed
+coordinates show direction-dependent speeds in the moving frame.
+</p><!-- l. 1009 --><p class='indent'>   Visual/Physical Interpretation
+</p><!-- l. 1011 --><p class='indent'>   Imagine an observer in a spaceship moving through the ether: </p>
+     <ul class='itemize1'>
+     <li class='itemize'>If they try to measure the time it takes light to travel forward vs backward using clocks at both
+     ends, they’ll measure equal times, because their clocks are desynchronized in just the right way
+     (due to Lorentz transformations).
+     </li>
+     <li class='itemize'>But in “real” terms (from the ether perspective), the light really did go slower in the forward
+     direction and faster in the backward one.</li></ul>
+<!-- l. 1021 --><p class='noindent'>In this view: </p>
+     <ul class='itemize1'>
+     <li class='itemize'>The one-way speed is anisotropic,
+     </li>
+     <li class='itemize'>But the two-way speed is always <span class='mathjax-inline'>\(c\)</span>.
+     </li>
+     <li class='itemize'>And the instruments conspire to hide the anisotropy.</li></ul>
+<!-- l. 1028 --><p class='indent'>   Philosophical Takeaway
+</p><!-- l. 1030 --><p class='indent'>   This is where LET and SR diverge philosophically but not experimentally:
+</p>
+                              <table class='tabular' id='TBL-7'><colgroup id='TBL-7-1g'><col id='TBL-7-1' /></colgroup><colgroup id='TBL-7-2g'><col id='TBL-7-2' /></colgroup><colgroup id='TBL-7-3g'><col id='TBL-7-3' /></colgroup><tr class='cline'><td style='border-top:1px solid #000;'></td><td style='border-top:1px solid #000;'></td><td style='border-top:1px solid #000;'></td></tr><tr id='TBL-7-2-' style='vertical-align:baseline;'><td class='td11' id='TBL-7-2-1' style='white-space:normal; text-align:left;'> <!-- l. 1047 --><p class='noindent'>Feature
+                                          </p></td><td class='td11' id='TBL-7-2-2' style='white-space:normal; text-align:left;'> <!-- l. 1047 --><p class='noindent'>Special Relativity                 </p></td><td class='td11' id='TBL-7-2-3' style='white-space:normal; text-align:left;'> <!-- l. 1047 --><p class='noindent'>Lorentz Ether Theory           </p></td></tr><tr class='cline'><td style='border-top:1px solid #000;'></td><td style='border-top:1px solid #000;'></td><td style='border-top:1px solid #000;'></td></tr><tr id='TBL-7-4-' style='vertical-align:baseline;'><td class='td11' id='TBL-7-4-1' style='white-space:normal; text-align:left;'> <!-- l. 1047 --><p class='noindent'>Speed of light (one-way)
+                                          </p></td><td class='td11' id='TBL-7-4-2' style='white-space:normal; text-align:left;'> <!-- l. 1047 --><p class='noindent'>Defined       isotropic       by
+  convention                          </p></td><td class='td11' id='TBL-7-4-3' style='white-space:normal; text-align:left;'> <!-- l. 1047 --><p class='noindent'>Isotropic <span class='cmti-10'>only </span>in ether frame  </p></td>
+   </tr><tr class='cline'><td style='border-top:1px solid #000;'></td><td style='border-top:1px solid #000;'></td><td style='border-top:1px solid #000;'></td></tr><tr id='TBL-7-6-' style='vertical-align:baseline;'><td class='td11' id='TBL-7-6-1' style='white-space:normal; text-align:left;'> <!-- l. 1047 --><p class='noindent'>Simultaneity
+                                          </p></td><td class='td11' id='TBL-7-6-2' style='white-space:normal; text-align:left;'> <!-- l. 1047 --><p class='noindent'>Relative and conventional      </p></td><td class='td11' id='TBL-7-6-3' style='white-space:normal; text-align:left;'> <!-- l. 1047 --><p class='noindent'>Absolute but hidden             </p></td></tr><tr class='cline'><td style='border-top:1px solid #000;'></td><td style='border-top:1px solid #000;'></td><td style='border-top:1px solid #000;'></td></tr><tr id='TBL-7-8-' style='vertical-align:baseline;'><td class='td11' id='TBL-7-8-1' style='white-space:normal; text-align:left;'> <!-- l. 1047 --><p class='noindent'>Time dilation
+                                          </p></td><td class='td11' id='TBL-7-8-2' style='white-space:normal; text-align:left;'> <!-- l. 1047 --><p class='noindent'>Symmetric between observers  </p></td><td class='td11' id='TBL-7-8-3' style='white-space:normal; text-align:left;'> <!-- l. 1047 --><p class='noindent'>Real  physical  effect  due  to
+  motion through ether            </p></td>
+   </tr><tr class='cline'><td style='border-top:1px solid #000;'></td><td style='border-top:1px solid #000;'></td><td style='border-top:1px solid #000;'></td></tr><tr id='TBL-7-10-' style='vertical-align:baseline;'><td class='td11' id='TBL-7-10-1' style='white-space:normal; text-align:left;'> <!-- l. 1047 --><p class='noindent'>Preferred frame                    </p></td><td class='td11' id='TBL-7-10-2' style='white-space:normal; text-align:left;'> <!-- l. 1047 --><p class='noindent'>None                                 </p></td><td class='td11' id='TBL-7-10-3' style='white-space:normal; text-align:left;'> <!-- l. 1047 --><p class='noindent'>Exists but undetectable         </p></td>
+   </tr><tr class='cline'><td style='border-top:1px solid #000;'></td><td style='border-top:1px solid #000;'></td><td style='border-top:1px solid #000;'></td></tr><tr id='TBL-7-12-' style='vertical-align:baseline;'><td class='td11' id='TBL-7-12-1' style='white-space:normal; text-align:left;'> <!-- l. 1047 --><p class='noindent'>Experimental predications      </p></td><td class='td11' id='TBL-7-12-2' style='white-space:normal; text-align:left;'> <!-- l. 1047 --><p class='noindent'>Identical                             </p></td><td class='td11' id='TBL-7-12-3' style='white-space:normal; text-align:left;'> <!-- l. 1047 --><p class='noindent'>Identical                             </p></td>
+   </tr><tr class='cline'><td style='border-top:1px solid #000;'></td><td style='border-top:1px solid #000;'></td><td style='border-top:1px solid #000;'></td></tr></table><p>                                                          LET
+says: There is a “true” frame, and light is only really isotropic in that frame – but our rulers and clocks deform
+in such a way that we can never prove this.
+                                                                                      
+                                                                                      
+<!-- l. 1052 --></p><p class='indent'>   Summary
+</p>
+     <ul class='itemize1'>
+     <li class='itemize'>In Lorentz Ether Theory, the one-way speed of light in a frame moving at velocity <span class='mathjax-inline'>\(\vec {v}\)</span> through the
+     ether becomes anisotropic.
+     </li>
+     <li class='itemize'>
+     <!-- l. 1057 --><p class='noindent'>The apparent one-way speed in direction <span class='mathjax-inline'>\(\hatvec {n}\)</span> is: </p><div class='mathjax-env mathjax-equation'>\begin{equation} c_{one-way}(\hatvec {n}) = \frac {c^2}{c + \vec {v}\cdot \hatvec {n}} \end{equation}</div>
+<a id='x1-26012r14'></a>
+     </li>
+     <li class='itemize'>This anisotropy is perfectly compensated by physical effects (time dilation, length contraction, clock
+     desynchronization), making it undetectable.
+     </li>
+     <li class='itemize'>Thus, LET and SR yield identical experimental predictions, but differ in interpretation.</li></ul>
+<!-- l. 1068 --><p class='indent'>   Would you like a diagram showing this anisotropy visually, or a code snippet to simulate light paths with
+anisotropic speed?
+   
+</p>
+   <h4 class='subsectionHead' id='correcting-something-in-chatgpts-previous-answer'><span class='titlemark'>A.5   </span>   <a id='x1-27000A.5'></a>Correcting something in ChatGPT’s previous answer</h4>
+   
+<!-- l. 1074 --><p class='noindent'><span class='paragraphHead' id='i-checked-the-calculation-in-the-previous-answer-for-dxdt-and-found-it-is-always-exactly-c-which-seemed-not-to-be-what-it-was-intended-to-show-which-was-a-speed-other-than-c'> <a id='x1-28000'></a><span class='cmbx-10'>I checked the calculation in the previous answer for </span><span class='mathjax-inline'>\(dx'/dt'\)</span><span class='cmbx-10'>, and found it is always exactly </span><span class='mathjax-inline'>\(c\)</span><span class='cmbx-10'>,
+which seemed not to be what it was intended to show, which was a speed other than
+</span><span class='mathjax-inline'>\(c\)</span><span class='cmbx-10'>:</span></span>
+   The Lorentz transform sketch you gave showed that <span class='mathjax-inline'>\(dx'/dt' = (c-v)/(1-(vc)/c^2)\)</span>, which is exactly <span class='mathjax-inline'>\(c\)</span>. That does not seem to demonstrate
+what you wanted to show.
+   
+</p>
+<!-- l. 1080 --><p class='noindent'><span class='paragraphHead' id='chaptgpts-reponse6'> <a id='x1-29000'></a><span class='cmbx-10'>ChaptGPT’s reponse:</span></span>
+   You’re absolutely right – excellent catch.
+</p><!-- l. 1084 --><p class='indent'>   The expression </p><div class='mathjax-env mathjax-equation'>\begin{equation} \frac {dx'}{dt'} = \frac {c-v}{1-(vc)/c^2} = c \end{equation}</div>
+<p><a id='x1-29001r15'></a>
+<!-- l. 1088 --></p><p class='indent'>   is indeed exactly equal to <span class='mathjax-inline'>\(c\)</span>, so it doesn’t show anisotropy at all. That was a misstep in the
+sketch – it’s just the standard Lorentz transformation preserving the speed of light for light in any
+direction (as expected in Special Relativity). So you’re right to point out: it fails to demonstrate
+what Lorentz Ether Theory (LET) uniquely claims – anisotropy of one-way light speed in moving
+frames.
+</p><!-- l. 1095 --><p class='indent'>   Let’s now correctly approach the anisotropy of the one-way speed of light in LET, and distinguish this from
+what Lorentz transformations show in Einstein’s interpretation (SR).
+</p><!-- l. 1099 --><p class='indent'>   Correct Perspective: LET’s View of One-Way Light Speed
+</p><!-- l. 1101 --><p class='indent'>   In Lorentz Ether Theory, the key is to not assume Einstein synchronization of clocks in the moving frame.
+Instead, clocks are synchronized according to “true” simultaneity defined in the ether frame, and this is what
+reveals anisotropy.
+</p><!-- l. 1106 --><p class='indent'>   Setup: </p>
+                                                                                      
+                                                                                      
+     <ul class='itemize1'>
+     <li class='itemize'>Ether frame: <span class='mathjax-inline'>\(S\)</span>
+     </li>
+     <li class='itemize'>Moving frame: <span class='mathjax-inline'>\(S'\)</span>, moving at velocity <span class='mathjax-inline'>\(\vec {v}\)</span> relative to the ether
+     </li>
+     <li class='itemize'>Light emitted from the origin at <span class='mathjax-inline'>\(t=0\)</span> in all directions</li></ul>
+<!-- l. 1114 --><p class='indent'>   From the ether frame’s perspective, light travels outward spherically at speed <span class='mathjax-inline'>\(c\)</span>. But observers in <span class='mathjax-inline'>\(S'\)</span> are moving,
+and their rulers and clocks are affected by length contraction and time dilation in just the right way to hide
+anisotropy if Einstein synchronization is used.
+</p><!-- l. 1119 --><p class='indent'>   If instead they use absolute simultaneity from the ether frame to synchronize clocks, then one-way light
+speed becomes anisotropic in <span class='mathjax-inline'>\(S'\)</span>.
+</p><!-- l. 1123 --><p class='indent'>   Actual Anisotropic Speed in LET
+</p><!-- l. 1125 --><p class='indent'>   Let’s derive the apparent one-way speed of light in the moving frame <span class='mathjax-inline'>\(S'\)</span>, for light traveling in some direction <span class='mathjax-inline'>\(\hatvec {n}\)</span>,
+using absolute simultaneity (i.e. clocks are synchronized by the ether frame’s simultaneity).
+</p><!-- l. 1130 --><p class='indent'>   Let: </p>
+     <ul class='itemize1'>
+     <li class='itemize'><span class='mathjax-inline'>\(\vec {v} =\)</span> velocity of <span class='mathjax-inline'>\(S'\)</span> through the ether
+     </li>
+     <li class='itemize'><span class='mathjax-inline'>\(\hatvec {n} =\)</span> unit vector in direction light is traveling</li></ul>
+<!-- l. 1135 --><p class='noindent'>Then the one-way speed of light in <span class='mathjax-inline'>\(S'\)</span>, using ether-defined simultaneity, is: </p><div class='mathjax-env mathjax-equation'>\begin{equation} c'(\hatvec {n}) = c - \vec {v} \cdot \hatvec {n} \end{equation}</div>
+<p><a id='x1-29002r16'></a>
+<!-- l. 1140 --></p><p class='indent'>   This is <span class='cmti-10'>not </span>relativistic velocity addition – it is simply expressing that if the ether frame sees light move at
+speed <span class='mathjax-inline'>\(c\)</span> and the moving observer travels at velocity <span class='mathjax-inline'>\(\vec {v}\)</span>, then the observer in <span class='mathjax-inline'>\(S'\)</span>, with clocks synchronized
+according to the ether, will observe light approaching faster or slower depending on the direction:
+</p>
+     <ul class='itemize1'>
+     <li class='itemize'>In direction of motion (<span class='mathjax-inline'>\(\hatvec {n} = \hatvec {v}\)</span>): speed is <span class='mathjax-inline'>\(c-v\)</span>
+     </li>
+     <li class='itemize'>Against direction of motion (<span class='mathjax-inline'>\(\hatvec {n} = -\hatvec {v}\)</span>): speed is <span class='mathjax-inline'>\(c+v\)</span>
+     </li>
+     <li class='itemize'>Perpendicular (<span class='mathjax-inline'>\(\vec {v} \cdot \hatvec {n} = 0\)</span>): speed is <span class='mathjax-inline'>\(c\)</span></li></ul>
+<!-- l. 1152 --><p class='noindent'>This is the LET picture of anisotropy of one-way light speed.
+</p><!-- l. 1154 --><p class='indent'>   Why Lorentz Transformations Still Show <span class='mathjax-inline'>\(c\)</span>
+</p><!-- l. 1156 --><p class='indent'>   The earlier sketch used Lorentz transformations to transform coordinates of light motion – but those
+transformations assume Einstein synchronization in every frame.
+</p><!-- l. 1160 --><p class='indent'>   So when you apply the Lorentz transform to light paths from the ether frame into <span class='mathjax-inline'>\(S'\)</span>, you always get light
+traveling at speed <span class='mathjax-inline'>\(c\)</span> in all directions, because Einstein’s postulate is baked into the transformation.
+</p><!-- l. 1165 --><p class='indent'>   That’s why: </p>
+     <ul class='itemize1'>
+     <li class='itemize'>In Special Relativity: light speed is always <span class='mathjax-inline'>\(c\)</span>, even after transforming between frames.
+                                                                                      
+                                                                                      
+     </li>
+     <li class='itemize'>In Lorentz Ether Theory: light speed is <span class='cmti-10'>really  </span>only isotropic in the ether frame; the observed
+     anisotropy in other frames is masked unless you use absolute simultaneity to reveal it.</li></ul>
+<!-- l. 1174 --><p class='indent'>   Summary
+</p>
+     <ul class='itemize1'>
+     <li class='itemize'>You’re right: the earlier expression showing <span class='mathjax-inline'>\(dx'/dt' = c\)</span> is correct only when using Einstein-synchronized clocks,
+     and shows no anisotropy.
+     </li>
+     <li class='itemize'>To see anisotropy, you must drop Einstein synchronization and use the ether-defined simultaneity,
+     which is not built into the Lorentz transformation.
+     </li>
+     <li class='itemize'>
+     <!-- l. 1186 --><p class='noindent'>In Lorentz Ether Theory, the one-way speed of light in a frame moving at velocity <span class='mathjax-inline'>\(\vec {v}\)</span> through the ether is:
+     </p><div class='mathjax-env mathjax-equation'>\begin{equation} c'(\hatvec {n}) = c - \vec {v} \cdot \hatvec {n} \end{equation}</div>
+<a id='x1-29003r17'></a>
+     </li>
+     <li class='itemize'>But this anisotropy is undetectable experimentally, because Einstein synchronization erases it – hence
+     LET and SR make the same predictions.</li></ul>
+<!-- l. 1197 --><p class='indent'>   Would you like to explore how this anisotropy affects time synchronization and simultaneity surfaces in
+LET?
+   
+</p>
+   <h4 class='subsectionHead' id='is-einsteins-clock-synchronization-postulate-baked-into-the-lorentz-transform'><span class='titlemark'>A.6   </span>   <a id='x1-30000A.6'></a>Is Einstein’s clock synchronization postulate baked into the Lorentz transform?</h4>
+<!-- l. 1203 --><p class='noindent'>Above ChatGPT made this statement:
+</p><!-- l. 1205 --><p class='indent'>   “So when you apply the Lorentz transform to light paths from the ether frame into <span class='mathjax-inline'>\(S'\)</span>, you always get light
+traveling at speed <span class='mathjax-inline'>\(c\)</span> in all directions, because Einstein’s postulate is baked into the transformation.”
+   
+</p>
+<!-- l. 1210 --><p class='noindent'><span class='paragraphHead' id='i-decided-to-follow-up-on-the-statement-from-chatgpt-above-with-this-prompt'> <a id='x1-31000'></a><span class='cmbx-10'>I decided to follow up on the statement from ChatGPT above with this prompt:</span></span>
+   How are is Einstein’s postulate of clock synchronization baked into the Lorentz tranformation?
+   
+</p>
+<!-- l. 1215 --><p class='noindent'><span class='paragraphHead' id='chaptgpts-reponse7'> <a id='x1-32000'></a><span class='cmbx-10'>ChaptGPT’s reponse:</span></span>
+   This is a very deep and subtle question, and you’re right to probe it. The short answer is:
+</p><!-- l. 1220 --><p class='indent'>   The Lorentz transformation is constructed in such a way that it assumes the Einstein synchronization
+convention in every inertial frame.
+</p><!-- l. 1224 --><p class='indent'>   Let’s unpack what this really means, step by step.
+</p><!-- l. 1226 --><p class='indent'>   1. Einstein’s Synchronization Convention
+</p><!-- l. 1228 --><p class='indent'>   Einstein’s 1905 method for synchronizing distant clocks is:
+                                                                                      
+                                                                                      
+     </p><ol class='enumerate1'>
+<li class='enumerate' id='x1-32002x1'>Send a light signal from clock A to clock B.
+     </li>
+<li class='enumerate' id='x1-32004x2'>Assume the light travels at the same speed in both directions (one-way speed = <span class='mathjax-inline'>\(c\)</span>).
+     </li>
+<li class='enumerate' id='x1-32006x3'>
+     <!-- l. 1233 --><p class='noindent'>Set the time on B’s clock such that: </p><div class='mathjax-env mathjax-equation'>\begin{equation} t_B = t_A + \frac {1}{2} (t_{A'} - t_A) \end{equation}</div>
+<a id='x1-32007r18'></a>
+     <!-- l. 1237 --><p class='noindent'>where <span class='mathjax-inline'>\(t_A\)</span> is the send time, <span class='mathjax-inline'>\(t_{A'}\)</span> is the receive time of the round-trip signal at A.</p></li></ol>
+<!-- l. 1240 --><p class='noindent'>This convention defines simultaneity in each frame, by assuming isotropic light speed.
+</p><!-- l. 1243 --><p class='indent'>   You can’t measure one-way light speed without synchronized clocks – and you can’t synchronize clocks
+without assuming something about one-way light speed. Einstein’s method breaks this circularity by defining
+both together.
+</p><!-- l. 1248 --><p class='indent'>   2. Lorentz Transform: What It Encodes
+</p><!-- l. 1250 --><p class='indent'>   The Lorentz transformation between two frames <span class='mathjax-inline'>\(S\)</span> and <span class='mathjax-inline'>\(S'\)</span>, where <span class='mathjax-inline'>\(S'\)</span> moves at velocity <span class='mathjax-inline'>\(\vec {v}\)</span> along the <span class='mathjax-inline'>\(x\)</span>-axis relative to <span class='mathjax-inline'>\(S\)</span>,
+is: </p><div class='mathjax-env mathjax-align*'>\begin{align*} x' &amp; = \gamma (x - vt) \\ t' &amp; = \gamma (t - \frac {vx}{c^2}) \end{align*}</div>
+<!-- l. 1256 --><p class='indent'>   where <span class='mathjax-inline'>\(\gamma = \frac {1}{\sqrt {1 - v^2/c^2}}\)</span>.
+</p><!-- l. 1258 --><p class='indent'>   The Key Thing:
+</p><!-- l. 1260 --><p class='indent'>   The Lorentz transformation preserves the form of the spacetime interval: </p><div class='mathjax-env mathjax-equation'>\begin{equation} ds^2 = c^2dt^2 - dx^2 - dy^2 - dz^2 \end{equation}</div>
+<p><a id='x1-32008r19'></a>
+<!-- l. 1265 --></p><p class='indent'>   and guarantees that light always moves at speed <span class='mathjax-inline'>\(c\)</span> in all directions, in all inertial frames, when you use <span class='mathjax-inline'>\((x', t')\)</span> as
+your new coordinates.
+</p><!-- l. 1269 --><p class='indent'>   This is only true if: </p>
+     <ul class='itemize1'>
+     <li class='itemize'>You define time <span class='mathjax-inline'>\(t'\)</span> using the same synchronization procedure (Einstein’s) in each frame.</li></ul>
+<!-- l. 1275 --><p class='indent'>   3. Where Synchronization Is Hidden in the Lorentz Transform
+</p><!-- l. 1277 --><p class='indent'>   Look at the transformed time coordinate: </p><div class='mathjax-env mathjax-equation'>\begin{equation} t' = \gamma (t - \frac {vx}{c^2}) \end{equation}</div>
+<p><a id='x1-32009r20'></a>
+<!-- l. 1281 --></p><p class='indent'>   This term <span class='mathjax-inline'>\(\frac {vx}{c^2}\)</span> introduces a position-dependent offset in time – it shifts simultaneity in a way that makes light
+travel at speed <span class='mathjax-inline'>\(c\)</span> in <span class='mathjax-inline'>\(S'\)</span>.
+</p><!-- l. 1285 --><p class='indent'>   This shift encodes Einstein synchronization.
+</p><!-- l. 1287 --><p class='indent'>   Let’s explain how.
+</p><!-- l. 1289 --><p class='indent'>   4. What If You Used a Different Synchronization?
+</p><!-- l. 1291 --><p class='indent'>   Suppose instead of Einstein’s convention, you used a more general clock synchronization in <span class='mathjax-inline'>\(S'\)</span>. For example,
+the Reichenbach epsilon convention: </p><div class='mathjax-env mathjax-equation'>\begin{equation} t_B = t_A + \epsilon (t_{A'} - t_A) \end{equation}</div>
+<p><a id='x1-32010r21'></a>
+<!-- l. 1297 --></p><p class='indent'>   with <span class='mathjax-inline'>\(0 &lt; \epsilon &lt; 1\)</span>, where Einstein’s method assumes <span class='mathjax-inline'>\(\epsilon = 1/2\)</span>.
+</p><!-- l. 1300 --><p class='indent'>   Then your coordinate transformation from <span class='mathjax-inline'>\(S\)</span> to <span class='mathjax-inline'>\(S'\)</span> would look different – the time coordinate in <span class='mathjax-inline'>\(S'\)</span> would no
+longer be: </p><div class='mathjax-env mathjax-equation'>\begin{equation} t' = \gamma (t - \frac {vx}{c^2}) \end{equation}</div>
+<p><a id='x1-32011r22'></a>
+<!-- l. 1305 --></p><p class='indent'>   but something more general, perhaps: </p><div class='mathjax-env mathjax-equation'>\begin{equation} t' = \gamma (t - \frac {v (1 - 2\epsilon ) x}{c^2}) \end{equation}</div>
+<p><a id='x1-32012r23'></a>
+<!-- l. 1309 --></p><p class='indent'>   This breaks the symmetry that makes the one-way speed of light the same in all directions.
+</p><!-- l. 1312 --><p class='indent'>   So:
+</p><!-- l. 1314 --><p class='indent'>   The form of the Lorentz transformation assumes clocks in every frame are synchronized using Einstein’s
+method, i.e., so that light’s one-way speed = <span class='mathjax-inline'>\(c\)</span>.
+</p><!-- l. 1318 --><p class='indent'>   5. In Contrast: LET’s Viewpoint
+                                                                                      
+                                                                                      
+</p><!-- l. 1320 --><p class='indent'>   In Lorentz Ether Theory, the “true” frame (the ether frame) has real simultaneity, and any other frame is
+moving relative to that.
+</p><!-- l. 1323 --><p class='indent'>   In that view, clocks in moving frames are not truly synchronized when using Einstein’s convention – they’re
+conventionally synchronized in a way that masks the anisotropy of light’s one-way speed.
+</p><!-- l. 1327 --><p class='indent'>   So from the LET perspective:
+</p><!-- l. 1329 --><p class='indent'>   The Lorentz transformation doesn’t describe “reality” – it describes what you would measure if you
+synchronized clocks as Einstein prescribes, which conceals the anisotropy due to motion through the
+ether.
+</p><!-- l. 1334 --><p class='indent'>   Conclusion: How Is Einstein’s Synchronization Built In?
+</p>
+                        <table class='tabular' id='TBL-9'><colgroup id='TBL-9-1g'><col id='TBL-9-1' /></colgroup><colgroup id='TBL-9-2g'><col id='TBL-9-2' /></colgroup><tr class='cline'><td style='border-top:1px solid #000;'></td><td style='border-top:1px solid #000;'></td></tr><tr id='TBL-9-2-' style='vertical-align:baseline;'><td class='td11' id='TBL-9-2-1' style='white-space:normal; text-align:left;'> <!-- l. 1348 --><p class='noindent'>Element
+                                 </p></td><td class='td11' id='TBL-9-2-2' style='white-space:normal; text-align:left;'> <!-- l. 1348 --><p class='noindent'>How it shows Einstein synchronization                                    </p></td></tr><tr class='cline'><td style='border-top:1px solid #000;'></td><td style='border-top:1px solid #000;'></td></tr><tr id='TBL-9-4-' style='vertical-align:baseline;'><td class='td11' id='TBL-9-4-1' style='white-space:normal; text-align:left;'> <!-- l. 1348 --><p class='noindent'>Lorentz             time
+  transformation           </p></td><td class='td11' id='TBL-9-4-2' style='white-space:normal; text-align:left;'> <!-- l. 1348 --><p class='noindent'><span class='mathjax-inline'>\(t' = \gamma (t - \frac {vx}{c^2})\)</span>  contains   position-dependent   shift   that   enforces   Einstein
+  simultaneity                                                                       </p></td>
+   </tr><tr class='cline'><td style='border-top:1px solid #000;'></td><td style='border-top:1px solid #000;'></td></tr><tr id='TBL-9-6-' style='vertical-align:baseline;'><td class='td11' id='TBL-9-6-1' style='white-space:normal; text-align:left;'> <!-- l. 1348 --><p class='noindent'>Isotropy of light speed
+  in all frames               </p></td><td class='td11' id='TBL-9-6-2' style='white-space:normal; text-align:left;'> <!-- l. 1348 --><p class='noindent'>Guaranteed only if Einstein clock sync is used                           </p></td>
+   </tr><tr class='cline'><td style='border-top:1px solid #000;'></td><td style='border-top:1px solid #000;'></td></tr><tr id='TBL-9-8-' style='vertical-align:baseline;'><td class='td11' id='TBL-9-8-1' style='white-space:normal; text-align:left;'> <!-- l. 1348 --><p class='noindent'>Form   invariance   of
+  wave equation            </p></td><td class='td11' id='TBL-9-8-2' style='white-space:normal; text-align:left;'> <!-- l. 1348 --><p class='noindent'>Requires Einstein synchronization                                           </p></td>
+   </tr><tr class='cline'><td style='border-top:1px solid #000;'></td><td style='border-top:1px solid #000;'></td></tr><tr id='TBL-9-10-' style='vertical-align:baseline;'><td class='td11' id='TBL-9-10-1' style='white-space:normal; text-align:left;'> <!-- l. 1348 --><p class='noindent'>Failure     to     detect
+  anisotropy                 </p></td><td class='td11' id='TBL-9-10-2' style='white-space:normal; text-align:left;'> <!-- l. 1348 --><p class='noindent'>Only holds under Einstein synchronization                               </p></td>
+   </tr><tr class='cline'><td style='border-top:1px solid #000;'></td><td style='border-top:1px solid #000;'></td></tr></table>
+<!-- l. 1350 --><p class='indent'>   In short: the Lorentz transformation is constructed such that every inertial observer sees light travel
+at speed <span class='mathjax-inline'>\(c\)</span> in all directions, and this only works if clocks are synchronized according to Einstein’s
+convention.
+</p><!-- l. 1355 --><p class='indent'>   That’s what “baking in” the synchronization means.
+</p><!-- l. 1357 --><p class='indent'>   Would you like to see what the Lorentz transformation would look like if you used a non-Einstein
+synchronization convention, like Reichenbach’s <span class='mathjax-inline'>\(\epsilon \)</span>-scheme?
+   
+</p>
+<!-- l. 1361 --><p class='noindent'><span class='paragraphHead' id='take-advantage-of-the-offer-made-by-chatgpt'> <a id='x1-33000'></a><span class='cmbx-10'>Take advantage of the offer made by ChatGPT:</span></span>
+   Yes.
+   
+</p>
+<!-- l. 1365 --><p class='noindent'><span class='paragraphHead' id='chaptgpts-reponse8'> <a id='x1-34000'></a><span class='cmbx-10'>ChaptGPT’s reponse:</span></span>
+   Great! Let’s construct the generalized Lorentz transformation using a non-Einstein synchronization
+convention, often called the Reichenbach <span class='mathjax-inline'>\(\epsilon \)</span>-convention.
+</p><!-- l. 1371 --><p class='indent'>   1. What Is the <span class='mathjax-inline'>\(\epsilon \)</span>-Synchronization Convention?
+</p><!-- l. 1373 --><p class='indent'>   In Einstein synchronization, we assume the one-way speed of light is equal in both directions, so:
+</p>
+     <ul class='itemize1'>
+     <li class='itemize'>Light travel time from A to B = travel time from B to A.
+     </li>
+     <li class='itemize'>
+     <!-- l. 1377 --><p class='noindent'>This corresponds to setting: </p><div class='mathjax-env mathjax-equation'>\begin{equation} \epsilon = 1/2 \end{equation}</div>
+<a id='x1-34001r24'></a>
+     </li></ul>
+<!-- l. 1382 --><p class='noindent'>The Reichenbach <span class='mathjax-inline'>\(\epsilon \)</span>-convention generalizes this by defining simultaneity asymmetrically: </p>
+     <ul class='itemize1'>
+     <li class='itemize'>
+     <!-- l. 1385 --><p class='noindent'>When clock A sends a light signal at time <span class='mathjax-inline'>\(t_1\)</span>, and receives the return at time <span class='mathjax-inline'>\(t_3\)</span>, we say that the event of
+     reception at B happened at: </p><div class='mathjax-env mathjax-equation'>\begin{equation} t_2 = t_1 + \epsilon (t_3 - t_1) \end{equation}</div>
+                                                                                      
+                                                                                      
+<a id='x1-34002r25'></a>
+     <!-- l. 1391 --><p class='noindent'>with <span class='mathjax-inline'>\(0 &lt; \epsilon &lt; 1\)</span>.</p></li></ul>
+<!-- l. 1393 --><p class='noindent'>Thus: </p>
+     <ul class='itemize1'>
+     <li class='itemize'>If <span class='mathjax-inline'>\(\epsilon &lt; 1/2\)</span>: Light is faster from A to B than B to A.
+     </li>
+     <li class='itemize'>If <span class='mathjax-inline'>\(\epsilon &gt; 1/2\)</span>: Light is slower from A to B than B to A.</li></ul>
+<!-- l. 1398 --><p class='noindent'>This is a coordinate choice, not a physical difference – all values of <span class='mathjax-inline'>\(\epsilon \)</span> produce the same measurable
+outcomes.
+</p><!-- l. 1401 --><p class='indent'>   2. Generalized Lorentz Transformation with <span class='mathjax-inline'>\(\epsilon \)</span>-Synchronization
+</p><!-- l. 1403 --><p class='indent'>   We now modify the Lorentz time transformation to reflect the fact that clocks are not synchronized using
+Einstein’s method.
+</p><!-- l. 1406 --><p class='indent'>   The modified transformation becomes: </p><div class='mathjax-env mathjax-align*'>\begin{align*} x' &amp; = \gamma (x - vt) \\ t' &amp; = \gamma (t - \frac {vx}{c^2} (1 - 2 \epsilon )) \end{align*}</div>
+<!-- l. 1411 --><p class='indent'>   Compare this with the standard Lorentz transform (Einstein synchronization, <span class='mathjax-inline'>\(\epsilon = 1/2\)</span>): </p><div class='mathjax-env mathjax-align*'>\begin{align*} t' &amp; = \gamma (t - \frac {vx}{c^2}) \end{align*}</div>
+<!-- l. 1416 --><p class='indent'>   So:
+</p><!-- l. 1418 --><p class='indent'>   The only change is that <span class='mathjax-inline'>\(\frac {vx}{c^2}\)</span> becomes <span class='mathjax-inline'>\(\frac {vx}{c^2}(1-2\epsilon )\)</span>.
+</p><!-- l. 1421 --><p class='indent'>   This means: </p>
+     <ul class='itemize1'>
+     <li class='itemize'>When <span class='mathjax-inline'>\(\epsilon = 1/2\)</span>, you recover Einstein synchronization.
+     </li>
+     <li class='itemize'>When <span class='mathjax-inline'>\(\epsilon \neq 1/2\)</span>, the time coordinate is shifted to reflect the asymmetric synchronization choice.</li></ul>
+<!-- l. 1428 --><p class='indent'>   3. What Does This Do Physically?
+</p><!-- l. 1430 --><p class='indent'>   This shift changes what events are considered simultaneous in the primed frame: </p>
+     <ul class='itemize1'>
+     <li class='itemize'>Different values of <span class='mathjax-inline'>\(\epsilon \)</span> define different simultaneity slices.
+     </li>
+     <li class='itemize'>It does not change what anyone measures – round-trip speeds of light are still <span class='mathjax-inline'>\(c\)</span>, time dilation and
+     length contraction remain the same.</li></ul>
+<!-- l. 1439 --><p class='noindent'>But it does alter: </p>
+     <ul class='itemize1'>
+     <li class='itemize'>The coordinate velocity of light in one direction vs the other.
+     </li>
+     <li class='itemize'>The coordinate time assigned to distant events.</li></ul>
+<!-- l. 1445 --><p class='indent'>   4. Coordinate Speed of Light Becomes Direction-Dependent
+</p><!-- l. 1447 --><p class='indent'>   If a light signal travels in the <span class='mathjax-inline'>\(x\)</span>-direction in <span class='mathjax-inline'>\(S'\)</span>, the coordinate speed becomes:
+</p>
+   <div class='mathjax-env mathjax-equation'>\begin{equation} c' = \frac {dx'}{dt'} = \frac {c-v}{1 - v(1-2\epsilon )/c} \end{equation}</div>
+<p><a id='x1-34003r26'></a>
+<!-- l. 1453 --></p><p class='indent'>   This depends on <span class='mathjax-inline'>\(\epsilon \)</span>.
+</p><!-- l. 1455 --><p class='indent'>   For example: </p>
+                                                                                      
+                                                                                      
+     <ul class='itemize1'>
+     <li class='itemize'>If <span class='mathjax-inline'>\(\epsilon = 0\)</span>, then <span class='mathjax-inline'>\(t' = \gamma (t - \frac {vx}{c^2})\)</span> shifts more than Einstein’s.
+     </li>
+     <li class='itemize'>If <span class='mathjax-inline'>\(\epsilon = 1\)</span>, the shift goes the other way.</li></ul>
+<!-- l. 1462 --><p class='indent'>   Only for <span class='mathjax-inline'>\(\epsilon = 1/2\)</span> does <span class='mathjax-inline'>\(c' = c\)</span> in both directions.
+</p><!-- l. 1464 --><p class='indent'>   Thus, the one-way speed of light is only isotropic if <span class='mathjax-inline'>\(\epsilon = 1/2\)</span>.
+</p><!-- l. 1467 --><p class='indent'>   5. Summary
+</p>
+                              <table class='tabular' id='TBL-12'><colgroup id='TBL-12-1g'><col id='TBL-12-1' /></colgroup><colgroup id='TBL-12-2g'><col id='TBL-12-2' /></colgroup><colgroup id='TBL-12-3g'><col id='TBL-12-3' /></colgroup><tr class='cline'><td style='border-top:1px solid #000;'></td><td style='border-top:1px solid #000;'></td><td style='border-top:1px solid #000;'></td></tr><tr id='TBL-12-2-' style='vertical-align:baseline;'><td class='td11' id='TBL-12-2-1' style='white-space:normal; text-align:left;'> <!-- l. 1477 --><p class='noindent'>Synchronization Convention
+                                          </p></td><td class='td11' id='TBL-12-2-2' style='white-space:normal; text-align:left;'> <!-- l. 1477 --><p class='noindent'>Time Transformation    </p></td><td class='td11' id='TBL-12-2-3' style='white-space:normal; text-align:left;'> <!-- l. 1477 --><p class='noindent'>One-way speed of light                       </p></td></tr><tr class='cline'><td style='border-top:1px solid #000;'></td><td style='border-top:1px solid #000;'></td><td style='border-top:1px solid #000;'></td></tr><tr id='TBL-12-4-' style='vertical-align:baseline;'><td class='td11' id='TBL-12-4-1' style='white-space:normal; text-align:left;'> <!-- l. 1477 --><p class='noindent'>Einstein (<span class='mathjax-inline'>\(\epsilon = 1/2\)</span>)                          </p></td><td class='td11' id='TBL-12-4-2' style='white-space:normal; text-align:left;'> <!-- l. 1477 --><p class='noindent'><span class='mathjax-inline'>\(t' = \gamma (t - \frac {vx}{c^2})\)</span>                    </p></td><td class='td11' id='TBL-12-4-3' style='white-space:normal; text-align:left;'> <!-- l. 1477 --><p class='noindent'>Isotropic (same both ways)                 </p></td>
+   </tr><tr class='cline'><td style='border-top:1px solid #000;'></td><td style='border-top:1px solid #000;'></td><td style='border-top:1px solid #000;'></td></tr><tr id='TBL-12-6-' style='vertical-align:baseline;'><td class='td11' id='TBL-12-6-1' style='white-space:normal; text-align:left;'> <!-- l. 1477 --><p class='noindent'>Reichenbach <span class='mathjax-inline'>\(\epsilon \)</span>                       </p></td><td class='td11' id='TBL-12-6-2' style='white-space:normal; text-align:left;'> <!-- l. 1477 --><p class='noindent'><span class='mathjax-inline'>\(t' = \gamma (t - \frac {vx}{c^2} (1 - 2\epsilon ))\)</span>                    </p></td><td class='td11' id='TBL-12-6-3' style='white-space:normal; text-align:left;'> <!-- l. 1477 --><p class='noindent'>Anisotropic (depends on direction)       </p></td>
+   </tr><tr class='cline'><td style='border-top:1px solid #000;'></td><td style='border-top:1px solid #000;'></td><td style='border-top:1px solid #000;'></td></tr></table>
+<!-- l. 1479 --><p class='indent'>   So:
+</p><!-- l. 1481 --><p class='indent'>   Einstein’s synchronization is just one choice among many valid conventions – but it’s the one that makes the
+Lorentz transformation clean and symmetric, and that makes the one-way speed of light come out the same in
+every direction.
+</p><!-- l. 1486 --><p class='indent'>   Optional: Minkowski Geometry View
+</p><!-- l. 1488 --><p class='indent'>   The change in synchronization affects the tilt of simultaneity planes (slices of constant time) in spacetime
+diagrams.
+</p><!-- l. 1491 --><p class='indent'>   Different values of <span class='mathjax-inline'>\(\epsilon \)</span> result in different choices of how to foliate spacetime.
+</p><!-- l. 1494 --><p class='indent'>   Would you like a spacetime diagram showing how simultaneity planes tilt with different <span class='mathjax-inline'>\(\epsilon \)</span> values?
+   
+</p>
+   <h4 class='subsectionHead' id='can-we-measure-the-oneway-speed-of-physical-objects-in-the-absence-of-an-agreedupon-time-synchronization-convention'><span class='titlemark'>A.7   </span>   <a id='x1-35000A.7'></a>Can we measure the one-way speed of physical objects in the absence of an agreed-upon time
+synchronization convention?</h4>
+   
+<!-- l. 1500 --><p class='noindent'><span class='paragraphHead' id='my-question'> <a id='x1-36000'></a><span class='cmbx-10'>My question:</span></span>
+   If it makes sense to say that we do not know the one-way speed of light, in the absence of an
+agreed-upon time-synchronization convention, is it also true to say that we do not know the one-way
+speed of even low-speed physical objects, in the absence of an agreed-upon time-synchronization
+convention?
+   
+</p>
+<!-- l. 1508 --><p class='noindent'><span class='paragraphHead' id='chaptgpts-reponse9'> <a id='x1-37000'></a><span class='cmbx-10'>ChaptGPT’s reponse:</span></span>
+   Yes. The one-way speed of any physical object – not just light – depends on the synchronization convention
+used to assign times to events at different locations. This is true even for objects moving much more slowly than
+light.
+</p><!-- l. 1515 --><p class='indent'>   There is, however, an important practical distinction: for ordinary synchronization conventions, the
+differences in assigned speeds are extremely small for slow-moving objects. But with sufficiently
+unusual synchronization conventions, even the assigned speed of a slowly moving object can differ
+substantially.
+</p><!-- l. 1521 --><p class='indent'>   1. Deriving the effect on an arbitrary moving object
+</p><!-- l. 1523 --><p class='indent'>   Begin with an inertial coordinate system <span class='mathjax-inline'>\((t,x)\)</span> using Einstein synchronization.
+</p><!-- l. 1526 --><p class='indent'>   Suppose an object moves along the <span class='mathjax-inline'>\(x\)</span>-axis at constant velocity </p><div class='mathjax-env mathjax-equation'>\begin{equation} v = \frac {dx}{dt} \end{equation}</div>
+<p><a id='x1-37001r27'></a>
+<!-- l. 1531 --></p><p class='indent'>   Now introduce a different synchronization convention: </p><div class='mathjax-env mathjax-equation'>\begin{equation} t' = t + \frac {\kappa x}{c} \end{equation}</div>
+<p><a id='x1-37002r28'></a>
+<!-- l. 1536 --></p><p class='indent'>   where <span class='mathjax-inline'>\(-1&lt;\kappa &lt;1\)</span>, and leave <span class='mathjax-inline'>\(x\)</span> unchanged.
+</p><!-- l. 1538 --><p class='indent'>   Differentiating, </p><div class='mathjax-env mathjax-equation'>\begin{equation} dt' = dt + \frac {\kappa }{c} dx \end{equation}</div>
+                                                                                      
+                                                                                      
+<p><a id='x1-37003r29'></a>
+<!-- l. 1543 --></p><p class='indent'>   Therefore, </p><div class='mathjax-env mathjax-equation'>\begin{equation} \frac {dt'}{dt} = 1 + \frac {\kappa v}{c} \end{equation}</div>
+<p><a id='x1-37004r30'></a>
+<!-- l. 1548 --></p><p class='indent'>   The object’s velocity in the new coordinates is </p><div class='mathjax-env mathjax-equation'>\begin{equation} v' = \frac {dx}{dt'} = \frac {dx/dt}{dt'/dt} \end{equation}</div>
+<p><a id='x1-37005r31'></a>
+<!-- l. 1553 --></p><p class='indent'>   Hence, </p><div class='mathjax-env mathjax-equation'>\begin{equation} v' = \frac {v}{1 + \kappa v / c} \end{equation}</div>
+<p><a id='x1-37006r32'></a>
+<!-- l. 1558 --></p><p class='indent'>   This transformation applies to any object, regardless of its speed.
+</p><!-- l. 1560 --><p class='indent'>   For light traveling in the <span class='mathjax-inline'>\(+x\)</span> direction, <span class='mathjax-inline'>\(v=c\)</span>, giving </p><div class='mathjax-env mathjax-equation'>\begin{equation} c'_{+} = \frac {c}{1 + \kappa } \end{equation}</div>
+<p><a id='x1-37007r33'></a>
+<!-- l. 1565 --></p><p class='indent'>   For light traveling in the <span class='mathjax-inline'>\(-x\)</span> direction, <span class='mathjax-inline'>\(v=-c\)</span>, giving </p><div class='mathjax-env mathjax-equation'>\begin{equation} c'_{-} = \frac {c}{1 - \kappa } \end{equation}</div>
+<p><a id='x1-37008r34'></a>
+<!-- l. 1569 --></p><p class='indent'>   for the magnitude of its velocity.
+</p><!-- l. 1571 --><p class='indent'>   These are precisely the anisotropic one-way light speeds associated with Reichenbach synchronization, where
+</p><div class='mathjax-env mathjax-equation'>\begin{equation} \epsilon = \frac {1+\kappa }{2} \end{equation}</div>
+<p><a id='x1-37009r35'></a>
+<!-- l. 1577 --></p><p class='indent'>   2. What happens to a slowly moving object?
+</p><!-- l. 1579 --><p class='indent'>   Suppose a spacecraft travels at <span class='mathjax-inline'>\(1{,}000\ \text {m/s}\)</span> in Einstein-synchronized coordinates.
+</p><!-- l. 1582 --><p class='indent'>   Even if we choose a very extreme synchronization convention, <span class='mathjax-inline'>\(\kappa =0.99\)</span>, its assigned velocity becomes
+</p><div class='mathjax-env mathjax-equation'>\begin{equation} v' = \frac {1000}{1 + 0.99(1000/c)} \approx 999.9967 \text {m/s} \end{equation}</div>
+<p><a id='x1-37010r36'></a>
+<!-- l. 1588 --></p><p class='indent'>   The difference is only about <span class='mathjax-inline'>\(0.0033\ \text {m/s}\)</span>.
+</p><!-- l. 1590 --><p class='indent'>   The reason is that <span class='mathjax-inline'>\(\frac {\kappa v}{c}\)</span> is tiny whenever <span class='mathjax-inline'>\(v \ll c\)</span>.
+</p><!-- l. 1592 --><p class='indent'>   In fact, for any admissible constant <span class='mathjax-inline'>\(\kappa \)</span>, the relative difference between the assigned speed and the
+Einstein-synchronized speed is of order <span class='mathjax-inline'>\(v/c\)</span>.
+</p><!-- l. 1596 --><p class='indent'>   Here are some examples, using <span class='mathjax-inline'>\(\kappa =0.99\)</span>:
+</p>
+                   <table class='tabular' id='TBL-14'><colgroup id='TBL-14-1g'><col id='TBL-14-1' /></colgroup><colgroup id='TBL-14-2g'><col id='TBL-14-2' /></colgroup><colgroup id='TBL-14-3g'><col id='TBL-14-3' /></colgroup><tr class='cline'><td style='border-top:1px solid #000;'></td><td style='border-top:1px solid #000;'></td><td style='border-top:1px solid #000;'></td></tr><tr id='TBL-14-2-' style='vertical-align:baseline;'><td class='td11' id='TBL-14-2-1' style='white-space:normal; text-align:left;'> <!-- l. 1612 --><p class='noindent'>Einstein speed
+                         </p></td><td class='td11' id='TBL-14-2-2' style='white-space:normal; text-align:left;'> <!-- l. 1612 --><p class='noindent'>New coordinate speed   </p></td><td class='td11' id='TBL-14-2-3' style='white-space:normal; text-align:left;'> <!-- l. 1612 --><p class='noindent'>Relative difference   </p></td></tr><tr class='cline'><td style='border-top:1px solid #000;'></td><td style='border-top:1px solid #000;'></td><td style='border-top:1px solid #000;'></td></tr><tr id='TBL-14-4-' style='vertical-align:baseline;'><td class='td11' id='TBL-14-4-1' style='white-space:normal; text-align:left;'> <!-- l. 1612 --><p class='noindent'>1 m/s               </p></td><td class='td11' id='TBL-14-4-2' style='white-space:normal; text-align:left;'> <!-- l. 1612 --><p class='noindent'>0.999999997 m/s          </p></td><td class='td11' id='TBL-14-4-3' style='white-space:normal; text-align:left;'> <!-- l. 1612 --><p class='noindent'>0.00000033%           </p></td>
+   </tr><tr class='cline'><td style='border-top:1px solid #000;'></td><td style='border-top:1px solid #000;'></td><td style='border-top:1px solid #000;'></td></tr><tr id='TBL-14-6-' style='vertical-align:baseline;'><td class='td11' id='TBL-14-6-1' style='white-space:normal; text-align:left;'> <!-- l. 1612 --><p class='noindent'>1,000 m/s          </p></td><td class='td11' id='TBL-14-6-2' style='white-space:normal; text-align:left;'> <!-- l. 1612 --><p class='noindent'>999.9967 m/s              </p></td><td class='td11' id='TBL-14-6-3' style='white-space:normal; text-align:left;'> <!-- l. 1612 --><p class='noindent'>0.00033%               </p></td>
+   </tr><tr class='cline'><td style='border-top:1px solid #000;'></td><td style='border-top:1px solid #000;'></td><td style='border-top:1px solid #000;'></td></tr><tr id='TBL-14-8-' style='vertical-align:baseline;'><td class='td11' id='TBL-14-8-1' style='white-space:normal; text-align:left;'> <!-- l. 1612 --><p class='noindent'>30,000 m/s         </p></td><td class='td11' id='TBL-14-8-2' style='white-space:normal; text-align:left;'> <!-- l. 1612 --><p class='noindent'>29,997.03 m/s             </p></td><td class='td11' id='TBL-14-8-3' style='white-space:normal; text-align:left;'> <!-- l. 1612 --><p class='noindent'>0.0099%                 </p></td>
+   </tr><tr class='cline'><td style='border-top:1px solid #000;'></td><td style='border-top:1px solid #000;'></td><td style='border-top:1px solid #000;'></td></tr><tr id='TBL-14-10-' style='vertical-align:baseline;'><td class='td11' id='TBL-14-10-1' style='white-space:normal; text-align:left;'> <!-- l. 1612 --><p class='noindent'><span class='mathjax-inline'>\(0.5c\)</span>               </p></td><td class='td11' id='TBL-14-10-2' style='white-space:normal; text-align:left;'> <!-- l. 1612 --><p class='noindent'><span class='mathjax-inline'>\(0.3344c\)</span>                    </p></td><td class='td11' id='TBL-14-10-3' style='white-space:normal; text-align:left;'> <!-- l. 1612 --><p class='noindent'>33.1%                    </p></td>
+   </tr><tr class='cline'><td style='border-top:1px solid #000;'></td><td style='border-top:1px solid #000;'></td><td style='border-top:1px solid #000;'></td></tr><tr id='TBL-14-12-' style='vertical-align:baseline;'><td class='td11' id='TBL-14-12-1' style='white-space:normal; text-align:left;'> <!-- l. 1612 --><p class='noindent'><span class='mathjax-inline'>\(c\)</span>               </p></td><td class='td11' id='TBL-14-12-2' style='white-space:normal; text-align:left;'> <!-- l. 1612 --><p class='noindent'><span class='mathjax-inline'>\(0.5025c\)</span>                    </p></td><td class='td11' id='TBL-14-12-3' style='white-space:normal; text-align:left;'> <!-- l. 1612 --><p class='noindent'>49.75%                  </p></td>
+   </tr><tr class='cline'><td style='border-top:1px solid #000;'></td><td style='border-top:1px solid #000;'></td><td style='border-top:1px solid #000;'></td></tr></table>
+<!-- l. 1614 --><p class='indent'>   So although the conceptual issue is identical for slow-moving objects and light, the numerical consequences
+differ enormously.
+</p><!-- l. 1617 --><p class='indent'>   3. Can we measure the one-way speed of an object using just one clock?
+</p><!-- l. 1619 --><p class='indent'>   There is an interesting distinction between a one-way trip and a round trip.
+</p><!-- l. 1622 --><p class='indent'>   Imagine an object travels from <span class='mathjax-inline'>\(A\)</span> to <span class='mathjax-inline'>\(B\)</span>, separated by a known distance <span class='mathjax-inline'>\(L\)</span>.
+</p><!-- l. 1625 --><p class='indent'>   If we measure its departure time using a clock at <span class='mathjax-inline'>\(A\)</span> and its arrival time using a clock at <span class='mathjax-inline'>\(B\)</span>, the calculated speed
+is <span class='mathjax-inline'>\(v_{AB} = L / (t_B - t_A)\)</span>.
+</p><!-- l. 1629 --><p class='indent'>   This requires a synchronization convention between the two clocks.
+</p><!-- l. 1631 --><p class='indent'>   But suppose instead that we send the object from <span class='mathjax-inline'>\(A\)</span> to <span class='mathjax-inline'>\(B\)</span>, turn it around, and bring it back to <span class='mathjax-inline'>\(A\)</span>. We can
+measure the total elapsed time using only the clock at <span class='mathjax-inline'>\(A\)</span>.
+</p><!-- l. 1635 --><p class='indent'>   That measurement is synchronization-independent.
+</p><!-- l. 1637 --><p class='indent'>   However, it determines the average speed over the complete journey, not the speed of the outward leg
+alone.
+</p><!-- l. 1640 --><p class='indent'>   4. What if the object carries its own clock?
+</p><!-- l. 1642 --><p class='indent'>   This is where massive objects differ significantly from light.
+</p><!-- l. 1644 --><p class='indent'>   A spacecraft can carry a clock and measure its own elapsed proper time <span class='mathjax-inline'>\(\Delta \tau \)</span> between departure and
+arrival.
+</p><!-- l. 1647 --><p class='indent'>   For inertial motion in special relativity, </p><div class='mathjax-env mathjax-equation'>\begin{equation} \Delta \tau = \Delta t \sqrt { 1 - \frac {v^2}{c^2} } \end{equation}</div>
+<p><a id='x1-37011r37'></a>
+<!-- l. 1652 --></p><p class='indent'>   where <span class='mathjax-inline'>\(\Delta t\)</span> is the Einstein-coordinate travel time.
+</p><!-- l. 1654 --><p class='indent'>   Could we determine the spacecraft’s speed without synchronizing clocks at <span class='mathjax-inline'>\(A\)</span> and <span class='mathjax-inline'>\(B\)</span>?
+</p><!-- l. 1657 --><p class='indent'>   Yes, if we know additional physical information.
+                                                                                      
+                                                                                      
+</p><!-- l. 1659 --><p class='indent'>   For example, suppose the spacecraft travels inertially between two markers that are at rest relative to one
+another, separated by a known proper distance <span class='mathjax-inline'>\(L\)</span>.
+</p><!-- l. 1663 --><p class='indent'>   Its onboard clock measures the elapsed proper time <span class='mathjax-inline'>\(\Delta \tau \)</span>.
+</p><!-- l. 1665 --><p class='indent'>   Then </p><div class='mathjax-env mathjax-equation'>\begin{equation} \Delta \tau = \frac {L}{v} \sqrt { 1 - \frac {v^2}{c^2} } \end{equation}</div>
+<p><a id='x1-37012r38'></a>
+<!-- l. 1670 --></p><p class='indent'>   Solving for <span class='mathjax-inline'>\(v\)</span>, </p><div class='mathjax-env mathjax-equation'>\begin{equation} v = \frac {L}{\sqrt { \Delta \tau ^2 + (L/c)^2 }} \end{equation}</div>
+<p><a id='x1-37013r39'></a>
+<!-- l. 1675 --></p><p class='indent'>   Here <span class='mathjax-inline'>\(v\)</span> is the speed relative to the inertial rest frame of the markers, expressed using that frame’s standard
+Einstein synchronization.
+</p><!-- l. 1679 --><p class='indent'>   No distant clock synchronization is required to obtain this numerical value.
+</p><!-- l. 1682 --><p class='indent'>   This does not contradict synchronization conventionality: the measured proper time and distance are
+invariant quantities, and the derived <span class='mathjax-inline'>\(v\)</span> is specifically the Einstein-synchronized velocity associated with the
+markers’ rest frame.
+</p><!-- l. 1687 --><p class='indent'>   In other words, additional assumptions and invariant measurements can select a useful velocity parameter
+without making every possible coordinate velocity identical.
+</p><!-- l. 1691 --><p class='indent'>   5. An even more fundamental distinction
+</p><!-- l. 1693 --><p class='indent'>   There are two related but different questions:
+</p><!-- l. 1695 --><p class='indent'>   Question A: Can we measure a physical object’s motion relative to a local observer?
+</p><!-- l. 1698 --><p class='indent'>   Yes. We can measure its instantaneous velocity locally using a single observer’s clock and measuring
+apparatus, or using Doppler shifts and other local observations. No distant synchronization convention is
+needed.
+</p><!-- l. 1703 --><p class='indent'>   Question B: Can we assign a unique coordinate speed to an object traveling between distant points without
+specifying how distant clocks are synchronized?
+</p><!-- l. 1707 --><p class='indent'>   No. Different synchronization conventions assign different elapsed coordinate times to the same journey, and
+therefore different one-way coordinate speeds.
+</p><!-- l. 1711 --><p class='indent'>   The same distinction applies to light.
+</p><!-- l. 1713 --><p class='indent'>   For example, a local inertial observer measures the speed of light in vacuum to be <span class='mathjax-inline'>\(c\)</span>, independently of any
+convention for synchronizing distant clocks.
+</p><!-- l. 1717 --><p class='indent'>   But the speed assigned to light traveling from Earth to a distant star depends on the time coordinate
+used.
+</p><!-- l. 1720 --><p class='indent'>   6. A consequence for the Earth-centered convention we discussed
+</p><!-- l. 1722 --><p class='indent'>   Recall the Earth-centered synchronization <span class='mathjax-inline'>\(t' = t + ar/c\)</span>.
+</p><!-- l. 1724 --><p class='indent'>   For a radially moving object, </p><div class='mathjax-env mathjax-equation'>\begin{equation} v'_r = \frac {v_r}{1 + av_r/c} \end{equation}</div>
+<p><a id='x1-37014r40'></a>
+<!-- l. 1729 --></p><p class='indent'>   For inward motion, <span class='mathjax-inline'>\(v_r&lt;0\)</span>.
+</p><!-- l. 1731 --><p class='indent'>   In the limiting convention <span class='mathjax-inline'>\(a=1\)</span>, an inward-moving object with Einstein-coordinate speed <span class='mathjax-inline'>\(v\)</span> (as a positive
+magnitude) has assigned inward speed </p><div class='mathjax-env mathjax-equation'>\begin{equation} v'_{inward} = \frac {v}{1 - v/c} \end{equation}</div>
+<p><a id='x1-37015r41'></a>
+<!-- l. 1738 --></p><p class='indent'>   Thus an inward-moving spacecraft at <span class='mathjax-inline'>\(0.5c\)</span> is assigned a speed of <span class='mathjax-inline'>\(c\)</span>, while one at <span class='mathjax-inline'>\(0.9c\)</span> is assigned a speed of
+<span class='mathjax-inline'>\(9c\)</span>.
+</p><!-- l. 1741 --><p class='indent'>   But a spacecraft moving inward at <span class='mathjax-inline'>\(1{,}000\ \text {m/s}\)</span> is still assigned approximately <span class='mathjax-inline'>\(1{,}000.0033\ \text {m/s}\)</span>.
+</p><!-- l. 1744 --><p class='indent'>   The same synchronization convention affects all moving objects, not just light.
+</p><!-- l. 1747 --><p class='indent'>   The central conclusion: The conventionality of distant clock synchronization is not fundamentally a
+peculiarity of light. It affects the coordinate description of every moving object. Light is special because its
+speed is large enough that the differences between synchronization conventions can be dramatic, whereas for
+ordinary slow-moving objects those differences are usually negligible.
+</p><!-- l. 1754 --><p class='indent'>   There is also a deeper question here: whether the one-way speed of a slowly moving object can be used
+to establish a synchronization convention independently of light. That is closely related to the
+concept of slow clock transport and to whether it provides an independent justification for Einstein
+synchronization.
+                                                                                      
+                                                                                      
+</p>
+    
+</body> 
+</html>

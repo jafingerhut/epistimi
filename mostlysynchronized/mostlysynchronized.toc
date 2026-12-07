@@ -1,0 +1,35 @@
+\contentsline {section}{\numberline {1}Introduction}{1}{section.1}%
+\contentsline {section}{\numberline {2}Methods that seem like they might be able to allow light-precise clock sychronization}{1}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Synchronize stationary clocks with known distance between them by constant-speed traveler}{1}{subsection.2.1}%
+\contentsline {subsubsection}{\numberline {2.1.1}First ChatGPT prompt and response}{1}{subsubsection.2.1.1}%
+\contentsline {paragraph}{I asked ChatGPT to comment on it using this prompt:}{1}{section*.2}%
+\contentsline {paragraph}{ChaptGPT's reponse:}{2}{section*.3}%
+\contentsline {subsection}{\numberline {2.2}Synchronize two clocks at $A$ and $B$ by observing them from $C$ on the perpendicular bisector of $AB$, far away}{3}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Slow clock-transport synchronization, aka Eddington synchronization}{3}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}Roemer's observations of Jupiter's moons}{3}{subsection.2.4}%
+\contentsline {paragraph}{A question I asked ChatGPT on this topic:}{3}{section*.4}%
+\contentsline {paragraph}{ChaptGPT's reponse:}{3}{section*.5}%
+\contentsline {section}{\numberline {A}Q\&A with ChatGPT I found interesting}{5}{appendix.A}%
+\contentsline {subsection}{\numberline {A.1}Does Einstein's clock synchronization postulate make it impossible to measure one way speed of light?}{5}{subsection.A.1}%
+\contentsline {paragraph}{I followed up with this prompt:}{5}{section*.6}%
+\contentsline {paragraph}{ChaptGPT's reponse:}{5}{section*.7}%
+\contentsline {subsection}{\numberline {A.2}If we reject Einstein's clock synchronization postulate, does it become possible to measure one way speed of light?}{6}{subsection.A.2}%
+\contentsline {paragraph}{I followed up a bit further about rejecting Einstein's postulate:}{6}{section*.8}%
+\contentsline {paragraph}{ChaptGPT's reponse:}{6}{section*.9}%
+\contentsline {subsection}{\numberline {A.3}Experimental setups that attempt to measure the one way speed of light, and why they fail, even from LET perspective}{7}{subsection.A.3}%
+\contentsline {paragraph}{My next prompt:}{7}{section*.10}%
+\contentsline {paragraph}{ChaptGPT's reponse:}{8}{section*.11}%
+\contentsline {subsection}{\numberline {A.4}What would anisotropic speeds of light in Lorentz Ether Theory look like?}{9}{subsection.A.4}%
+\contentsline {paragraph}{The discussion above and my own investigations led me to ask this:}{9}{section*.12}%
+\contentsline {paragraph}{ChaptGPT's reponse:}{10}{section*.13}%
+\contentsline {subsection}{\numberline {A.5}Correcting something in ChatGPT's previous answer}{11}{subsection.A.5}%
+\contentsline {paragraph}{I checked the calculation in the previous answer for $dx'/dt'$, and found it is always exactly $c$, which seemed not to be what it was intended to show, which was a speed other than $c$:}{11}{section*.14}%
+\contentsline {paragraph}{ChaptGPT's reponse:}{12}{section*.15}%
+\contentsline {subsection}{\numberline {A.6}Is Einstein's clock synchronization postulate baked into the Lorentz transform?}{13}{subsection.A.6}%
+\contentsline {paragraph}{I decided to follow up on the statement from ChatGPT above with this prompt:}{13}{section*.16}%
+\contentsline {paragraph}{ChaptGPT's reponse:}{13}{section*.17}%
+\contentsline {paragraph}{Take advantage of the offer made by ChatGPT:}{15}{section*.18}%
+\contentsline {paragraph}{ChaptGPT's reponse:}{15}{section*.19}%
+\contentsline {subsection}{\numberline {A.7}Can we measure the one-way speed of physical objects in the absence of an agreed-upon time synchronization convention?}{16}{subsection.A.7}%
+\contentsline {paragraph}{My question:}{16}{section*.20}%
+\contentsline {paragraph}{ChaptGPT's reponse:}{16}{section*.21}%
