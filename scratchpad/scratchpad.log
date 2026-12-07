@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Debian) (preloaded format=latex 2026.5.9)  7 DEC 2026 04:14
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Debian) (preloaded format=latex 2026.5.9)  7 DEC 2026 05:50
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -7,8 +7,8 @@ de"##1"{\Link##1}\expandafter\HCode\else\expandafter\Link\fi}\def\Link#1.a.b.c.
 {\let\HCode\documentstyle\def\documentstyle{\let\documentstyle\HCode\expandafte
 r\def\csname tex4ht\endcsname{#1,html}\def\HCode####1{\documentstyle[tex4ht,}\@
 ifnextchar[{\HCode}{\documentstyle[tex4ht]}}\RequirePackage[#1,html]{tex4ht}}\m
-akeatother\HCode xhtml,mathjax,svg,toc,charset=utf-8,html5.a.b.c.\input "\detok
-enize{scratchpad.tex}"
+akeatother\HCode config.cfg,mathjax,svg,toc,charset=utf-8,html5.a.b.c.\input "\
+detokenize{scratchpad.tex}"
 (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/tex4ht.sty
 version 2026-03-11-13:21
 Package: tex4ht 
@@ -674,7 +674,8 @@ Package: array 2025/09/25 v2.6n Tabular extension package (FMi)
 \TX@ftn=\toks53
 ) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/tikz-hooks.4ht
 version 2025-11-20-13:54
-) (./macros.tex) (/usr/share/texlive/texmf-dist/tex/generic/tex4ht/tex4ht.4ht
+) (./macros.tex) (./config.cfg (/usr/share/texlive/texmf-dist/tex/generic/tex4h
+t/tex4ht.4ht
 version 2026-03-11-13:22
 --------------------------------------
 --- Note --- for additional information, use the command line option `info'
@@ -757,7 +758,7 @@ option `frames-fn'
 --------------------------------------
 --- Note --- for file extension name xht, use the command line option `xht'
 --------------------------------------
-TeX4ht package options: xhtml,mathjax,svg,toc,charset=utf-8,html5,html
+TeX4ht package options: mathjax,svg,toc,charset=utf-8,html5,html,xhtml
 --------------------------------------
 --- Note --- To print a timestamp, use the command line option timestamp
 --------------------------------------
@@ -1350,24 +1351,24 @@ version 2026-01-18-07:06
 )) (./scratchpad.aux)
 \openout1 = `scratchpad.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 100.
-LaTeX Font Info:    ... okay on input line 100.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 100.
-LaTeX Font Info:    ... okay on input line 100.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 100.
-LaTeX Font Info:    ... okay on input line 100.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 100.
-LaTeX Font Info:    ... okay on input line 100.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 100.
-LaTeX Font Info:    ... okay on input line 100.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 100.
-LaTeX Font Info:    ... okay on input line 100.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 100.
-LaTeX Font Info:    ... okay on input line 100.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 100.
-LaTeX Font Info:    ... okay on input line 100.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 100.
-LaTeX Font Info:    ... okay on input line 100.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 8.
+LaTeX Font Info:    ... okay on input line 8.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 8.
+LaTeX Font Info:    ... okay on input line 8.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 8.
+LaTeX Font Info:    ... okay on input line 8.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 8.
+LaTeX Font Info:    ... okay on input line 8.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 8.
+LaTeX Font Info:    ... okay on input line 8.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 8.
+LaTeX Font Info:    ... okay on input line 8.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 8.
+LaTeX Font Info:    ... okay on input line 8.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 8.
+LaTeX Font Info:    ... okay on input line 8.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 8.
+LaTeX Font Info:    ... okay on input line 8.
 *geometry* driver: auto-detecting
 *geometry* detected driver: dvips
 *geometry* verbose mode - [ preamble ] result:
@@ -1402,9 +1403,9 @@ LaTeX Font Info:    ... okay on input line 100.
 * \@reversemarginfalse
 * (1in=72.27pt=25.4mm, 1cm=28.453pt)
 
-Package hyperref Info: Link coloring ON on input line 100.
+Package hyperref Info: Link coloring ON on input line 8.
 --- file scratchpad.css ---
-[1
+) [1
 
 ] [2]
 LaTeX Font Info:    Trying to load font information for U+msa on input line 101
@@ -1876,12 +1877,12 @@ LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
 
  ) 
 Here is how much of TeX's memory you used:
- 29658 strings out of 467526
- 529103 string characters out of 5421688
- 1069075 words of memory out of 5000000
+ 29661 strings out of 467526
+ 529136 string characters out of 5421688
+ 1069131 words of memory out of 5000000
  57673 multiletter control sequences out of 15000+600000
  642861 words of font info for 98 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 124i,13n,149p,1097b,1069s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 124i,13n,149p,1119b,1069s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on scratchpad.dvi (95 pages, 685452 bytes).
+Output written on scratchpad.dvi (95 pages, 685500 bytes).
