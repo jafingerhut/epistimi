@@ -24,7 +24,7 @@ jobs:
         uses: docker://ghcr.io/michal-h21/make4ht-action:latest
         env:
           # Compiles main.tex as UTF-8 into the 'out' folder, using MathJax for crisp equations
-          command: 'cd scratchpad && pdflatex scratchpad && bibtex scratchpad && make4ht -u scratchpad.tex "mathjax,svg"'
+          command: 'cd scratchpad && pdflatex scratchpad && bibtex scratchpad && make4ht -u scratchpad.tex "mathjax,svg,toc"'
 
       - name: scratchpad - Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
@@ -44,7 +44,7 @@ jobs:
         uses: docker://ghcr.io/michal-h21/make4ht-action:latest
         env:
           # Compiles main.tex as UTF-8 into the 'out' folder, using MathJax for crisp equations
-          command: 'cd mostlysynchronized && pdflatex mostlysynchronized && bibtex mostlysynchronized && make4ht -u mostlysynchronized.tex "mathjax,svg"'
+          command: 'cd mostlysynchronized && pdflatex mostlysynchronized && bibtex mostlysynchronized && make4ht -u mostlysynchronized.tex "mathjax,svg,toc"'
 
       - name: mostlysynchronized - Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
