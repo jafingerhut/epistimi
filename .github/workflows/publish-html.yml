@@ -14,11 +14,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-#      - name: Convert PDF figures to SVG
-#        run: |
-#          sudo apt-get update && sudo apt-get install -y pdf2svg
-#          cd scratchpad
-#          for f in fig/*.pdf; do pdf2svg "$f" "${f%.pdf}.svg"; done
+      - name: Convert PDF figures to SVG
+        run: |
+          sudo apt-get update && sudo apt-get install -y pdf2svg
+          cd scratchpad
+          for f in fig/*.pdf; do pdf2svg "$f" "${f%.pdf}.svg"; done
 
       - name: Compile LaTeX to HTML
         uses: docker://ghcr.io/michal-h21/make4ht-action:latest
@@ -34,4 +34,5 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./scratchpad
+          destination_dir: scratchpad
           force_orphan: true
