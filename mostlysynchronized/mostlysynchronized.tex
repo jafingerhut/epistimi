@@ -101,14 +101,12 @@
 %\newcommand{\jhat}{\textbf{j}}
 %\newcommand{\khat}{\textbf{k}}
 %\newcommand{\rhat}{\hat{\textbf{r}}}
-%\newcommand{\vect}[1]{\textbf{#1}}
 %\newcommand{\hatvec}[1]{\hat{\textbf{#1}}}
 
 \newcommand{\ihat}{\mathbf{i}}
 \newcommand{\jhat}{\mathbf{j}}
 \newcommand{\khat}{\mathbf{k}}
 \newcommand{\rhat}{\hat{\mathbf{r}}}
-\newcommand{\vect}[1]{\mathbf{#1}}
 \newcommand{\hatvec}[1]{\hat{\mathbf{#1}}}
 
 \begin{document}
@@ -130,7 +128,7 @@ the speed of light in one direction.  A recent video describing some
 of these attempts was published by Veritasium in
 2021~\cite{OneWaySpeedOfLight}.
 
-There are many methods to synchronize clocks that are {\em not}
+There are many methods to synchronize clocks that are \emph{not}
 precise enough to measure the one way speed of light, e.g. methods
 used in computer networks like the Network Time Protocol
 (NTP)~\cite{NetworkTimeProtocol} and {\sc Huygens}~\cite{GLYN2018}.
@@ -407,27 +405,27 @@ successfully accounts for the observations.
 2. Why this does not determine a unique one-way speed
 
 Consider a simplified model with Jupiter stationary at position
-$\vect{x}_J$, and Earth moving between positions $\vect{x}_1$ and
-$\vect{x}_2$.
+$\vec{x}_J$, and Earth moving between positions $\vec{x}_1$ and
+$\vec{x}_2$.
 
 Start with Einstein-synchronized coordinates and change the
 synchronization to
 
 \begin{equation}
-t' = t + \frac{\vect{\boldsymbol{\kappa}} \cdot \vect{x}}{c}
+t' = t + \frac{\vec{\boldsymbol{\kappa}} \cdot \vec{x}}{c}
 \end{equation}
 
-The light-travel time from Jupiter to Earth at position $\vect{x}_i$
+The light-travel time from Jupiter to Earth at position $\vec{x}_i$
 becomes
 
 \begin{equation}
-\Delta t'_i = \frac{R_i}{c} + \frac{\vect{\boldsymbol{\kappa}} \cdot (\vect{x}_i - \vect{x}_J)}{c}
+\Delta t'_i = \frac{R_i}{c} + \frac{\vec{\boldsymbol{\kappa}} \cdot (\vec{x}_i - \vec{x}_J)}{c}
 \end{equation}
 
 Therefore, the difference in assigned light-travel times is
 
 \begin{equation}
-\Delta t'_2 - \Delta t'_1 = \frac{R_2 - R_1}{c} + \frac{\vect{\boldsymbol{\kappa}} \cdot (\vect{x}_2 - \vect{x}_1)}{c}
+\Delta t'_2 - \Delta t'_1 = \frac{R_2 - R_1}{c} + \frac{\vec{\boldsymbol{\kappa}} \cdot (\vec{x}_2 - \vec{x}_1)}{c}
 \end{equation}
 
 At first glance, the second term appears to produce an observable
@@ -439,7 +437,7 @@ The coordinate-time interval between the two reception events at Earth
 also changes:
 
 \begin{equation}
-T'_2 - T'_1 = T_2 - T_1 + \frac{\vect{\boldsymbol{\kappa}} \cdot (\vect{x_2} - \vect{x_1})}{c}
+T'_2 - T'_1 = T_2 - T_1 + \frac{\vec{\boldsymbol{\kappa}} \cdot (\vec{x_2} - \vec{x_1})}{c}
 \end{equation}
 
 Consequently, the additional terms cancel when we compare the observed
@@ -935,9 +933,9 @@ Basic Setup in Lorentz Ether Theory
   transformations -- just with a hidden preferred frame underneath.
 \end{itemize}
 
-What Happens in a Frame Moving at Velocity $\vect{v}$ Through the Ether?
+What Happens in a Frame Moving at Velocity $\vec{v}$ Through the Ether?
 
-Suppose frame $S'$ moves at velocity $\vect{v}$ relative to the ether
+Suppose frame $S'$ moves at velocity $\vec{v}$ relative to the ether
 frame $S$.  In $S$, light moves at speed $c$ in all directions.
 
 In $S'$, due to LET:
@@ -950,17 +948,17 @@ In $S'$, due to LET:
 Anisotropic Light Speed in LET
 
 Let $\hatvec{n}$ be a unit vector representing direction, and let
-$\vect{v}$ be the velocity of the moving frame through the ether (both
+$\vec{v}$ be the velocity of the moving frame through the ether (both
 3D vectors).
 
 Then, in LET, the one-way speed of light in direction $\hatvec{n}$ is
 given by:
 \begin{equation}
-c_{one-way}(\hatvec{n}) = \frac{c^2}{c + \vect{v}\cdot\hatvec{n}}
+c_{one-way}(\hatvec{n}) = \frac{c^2}{c + \vec{v}\cdot\hatvec{n}}
 \end{equation}
 Similarly, in the opposite direction $-\hatvec{n}$, it becomes:
 \begin{equation}
-c_{one-way}(-\hatvec{n}) = \frac{c^2}{c - \vect{v}\cdot\hatvec{n}}
+c_{one-way}(-\hatvec{n}) = \frac{c^2}{c - \vec{v}\cdot\hatvec{n}}
 \end{equation}
 This is assuming you're using ``true time'' and ``true rods'' (i.e.,
 from the ether frame), and measuring what the moving observer would
@@ -968,7 +966,7 @@ perceive as the one-way speed.
 
 Note:
 \begin{itemize}
-\item When $\vect{v} \cdot \hatvec{n} = 0$: the direction is
+\item When $\vec{v} \cdot \hatvec{n} = 0$: the direction is
   perpendicular to motion through the ether → speed = $c$
 \item When $\hatvec{n}$ is in the direction of motion, the speed is
   less than $c$.
@@ -1036,7 +1034,7 @@ experimentally:
 \cline{1-3}
 Feature & Special Relativity & Lorentz Ether Theory
 \\ \cline{1-3}
-Speed of light (one-way) & Defined isotropic by convention & Isotropic {\em only} in ether frame
+Speed of light (one-way) & Defined isotropic by convention & Isotropic \emph{only} in ether frame
 \\ \cline{1-3}
 Simultaneity & Relative and conventional & Absolute but hidden
 \\ \cline{1-3}
@@ -1055,10 +1053,10 @@ Summary
 
 \begin{itemize}
 \item In Lorentz Ether Theory, the one-way speed of light in a frame
-  moving at velocity $\vect{v}$ through the ether becomes anisotropic.
+  moving at velocity $\vec{v}$ through the ether becomes anisotropic.
 \item The apparent one-way speed in direction $\hatvec{n}$ is:
 \begin{equation}
-c_{one-way}(\hatvec{n}) = \frac{c^2}{c + \vect{v}\cdot\hatvec{n}}
+c_{one-way}(\hatvec{n}) = \frac{c^2}{c + \vec{v}\cdot\hatvec{n}}
 \end{equation}
 \item This anisotropy is perfectly compensated by physical effects
   (time dilation, length contraction, clock desynchronization), making
@@ -1108,7 +1106,7 @@ frame, and this is what reveals anisotropy.
 Setup:
 \begin{itemize}
 \item Ether frame: $S$
-\item Moving frame: $S'$, moving at velocity $\vect{v}$ relative to
+\item Moving frame: $S'$, moving at velocity $\vec{v}$ relative to
   the ether
 \item Light emitted from the origin at $t=0$ in all directions
 \end{itemize}
@@ -1131,17 +1129,17 @@ frame’s simultaneity).
 
 Let:
 \begin{itemize}
-\item $\vect{v} =$ velocity of $S'$ through the ether
+\item $\vec{v} =$ velocity of $S'$ through the ether
 \item $\hatvec{n} =$ unit vector in direction light is traveling
 \end{itemize}
 Then the one-way speed of light in $S'$, using ether-defined
 simultaneity, is:
 \begin{equation}
-c'(\hatvec{n}) = c - \vect{v} \cdot \hatvec{n}
+c'(\hatvec{n}) = c - \vec{v} \cdot \hatvec{n}
 \end{equation}
-This is {\em not} relativistic velocity addition -- it is simply
+This is \emph{not} relativistic velocity addition -- it is simply
 expressing that if the ether frame sees light move at speed $c$ and
-the moving observer travels at velocity $\vect{v}$, then the observer
+the moving observer travels at velocity $\vec{v}$, then the observer
 in $S'$, with clocks synchronized according to the ether, will observe
 light approaching faster or slower depending on the direction:
 \begin{itemize}
@@ -1149,7 +1147,7 @@ light approaching faster or slower depending on the direction:
   $c-v$
 \item Against direction of motion ($\hatvec{n} = -\hatvec{v}$): speed
   is $c+v$
-\item Perpendicular ($\vect{v} \cdot \hatvec{n} = 0$): speed is $c$
+\item Perpendicular ($\vec{v} \cdot \hatvec{n} = 0$): speed is $c$
 \end{itemize}
 This is the LET picture of anisotropy of one-way light speed.
 
@@ -1168,7 +1166,7 @@ That's why:
 \begin{itemize}
 \item In Special Relativity: light speed is always $c$, even after
   transforming between frames.
-\item In Lorentz Ether Theory: light speed is {\em really} only
+\item In Lorentz Ether Theory: light speed is \emph{really} only
   isotropic in the ether frame; the observed anisotropy in other
   frames is masked unless you use absolute simultaneity to reveal it.
 \end{itemize}
@@ -1186,9 +1184,9 @@ Summary
   Lorentz transformation.
 
 \item In Lorentz Ether Theory, the one-way speed of light in a frame
-  moving at velocity $\vect{v}$ through the ether is:
+  moving at velocity $\vec{v}$ through the ether is:
 \begin{equation}
-c'(\hatvec{n}) = c - \vect{v} \cdot \hatvec{n}
+c'(\hatvec{n}) = c - \vec{v} \cdot \hatvec{n}
 \end{equation}
 
 \item But this anisotropy is undetectable experimentally, because
@@ -1250,7 +1248,7 @@ defining both together.
 2. Lorentz Transform: What It Encodes
 
 The Lorentz transformation between two frames $S$ and $S'$, where $S'$
-moves at velocity $\vect{v}$ along the $x$-axis relative to $S$, is:
+moves at velocity $\vec{v}$ along the $x$-axis relative to $S$, is:
 \begin{align*}
 x' & = \gamma (x - vt) \\
 t' & = \gamma (t - \frac{vx}{c^2})
