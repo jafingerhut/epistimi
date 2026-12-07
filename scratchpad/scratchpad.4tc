@@ -1,0 +1,112 @@
+\expandafter\ifx\csname doTocEntry\endcsname\relax \expandafter\endinput\fi
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{1}{x1-1000}{QQ2-1-1}{Contents}}{3}\relax 
+\doTocEntry\tocsection{1}{\csname a:TocLink\endcsname{1}{x1-20001}{QQ2-1-2}{Introduction}}{4}\relax 
+\doTocEntry\tocsection{2}{\csname a:TocLink\endcsname{1}{x1-30002}{QQ2-1-3}{Electromagnetic force between two point charges at rest relative to each other}}{4}\relax 
+\doTocEntry\toclof{1}{\csname a:TocLink\endcsname{1}{x1-3001r1}{}{\ignorespaces Two point charges at rest}}{figure}\relax 
+\doTocEntry\toclof{2}{\csname a:TocLink\endcsname{1}{x1-3002r2}{}{\ignorespaces Two point charges moving at same constant velocity}}{figure}\relax 
+\doTocEntry\tocsubsection{2.1}{\csname a:TocLink\endcsname{1}{x1-40002.1}{QQ2-1-6}{Scenario 1: Both charges at rest}}{10}\relax 
+\doTocEntry\tocsubsection{2.2}{\csname a:TocLink\endcsname{1}{x1-50002.2}{QQ2-1-7}{Scenario 2: Both charges with equal and constant velocity upwards}}{10}\relax 
+\doTocEntry\tocsubsubsection{2.2.1}{\csname a:TocLink\endcsname{1}{x1-60002.2.1}{QQ2-1-8}{Scenario 2 calculated by electromagnetic field equations from Griffiths}}{10}\relax 
+\doTocEntry\tocsubsubsection{2.2.2}{\csname a:TocLink\endcsname{1}{x1-70002.2.2}{QQ2-1-9}{Scenario 2 calculated by Heaviside-Feynman formula}}{11}\relax 
+\doTocEntry\toclof{3}{\csname a:TocLink\endcsname{1}{x1-7002r3}{}{\ignorespaces The retarded position of charge $a$ from charge $b$}}{figure}\relax 
+\doTocEntry\tocsection{3}{\csname a:TocLink\endcsname{1}{x1-80003}{QQ2-1-11}{Simple time scenarios in Special Relativity and Lorentz Ether Theory}}{15}\relax 
+\doTocEntry\tocsubsection{3.1}{\csname a:TocLink\endcsname{1}{x1-90003.1}{QQ2-1-12}{Special Relativity Scenario 1a: Two entities moving relative to each other at constant velocity}}{16}\relax 
+\doTocEntry\tocsubsubsection{3.1.1}{\csname a:TocLink\endcsname{1}{x1-100003.1.1}{QQ2-1-13}{$B$ sends periodic pulses to $A$}}{16}\relax 
+\doTocEntry\tocsubsubsection{3.1.2}{\csname a:TocLink\endcsname{1}{x1-110003.1.2}{QQ2-1-14}{$A$ sends periodic pulses to $B$}}{16}\relax 
+\doTocEntry\tocsubsubsection{3.1.3}{\csname a:TocLink\endcsname{1}{x1-120003.1.3}{QQ2-1-15}{Relationship to Lorentz Ether Theory}}{17}\relax 
+\doTocEntry\tocsubsection{3.2}{\csname a:TocLink\endcsname{1}{x1-130003.2}{QQ2-1-16}{Special Relativity Scenario 1b: Three entities, two of them moving at constant velocity along $x$ axis}}{19}\relax 
+\doTocEntry\tocsubsubsection{3.2.1}{\csname a:TocLink\endcsname{1}{x1-140003.2.1}{QQ2-1-17}{$B$ sends periodic pulses to $C$}}{19}\relax 
+\doTocEntry\tocsubsubsection{3.2.2}{\csname a:TocLink\endcsname{1}{x1-150003.2.2}{QQ2-1-18}{$C$ sends periodic pulses to $B$}}{20}\relax 
+\doTocEntry\tocsubsection{3.3}{\csname a:TocLink\endcsname{1}{x1-160003.3}{QQ2-1-19}{Special Relativity Scenario 1c: Three entities, two of them moving at constant velocity towards or away from each other, but otherwise arbitrary 3-d directions}}{20}\relax 
+\doTocEntry\tocsubsection{3.4}{\csname a:TocLink\endcsname{1}{x1-170003.4}{QQ2-1-20}{Summary of results in this section}}{20}\relax 
+\doTocEntry\tocsection{4}{\csname a:TocLink\endcsname{1}{x1-180004}{QQ2-1-21}{Simple length contraction scenarios in special relativity and Lorentz Ether Theory}}{22}\relax 
+\doTocEntry\tocsubsection{4.1}{\csname a:TocLink\endcsname{1}{x1-190004.1}{QQ2-1-22}{Special Relativity Scenario 2a: Two rods moving towards each other at constant velocity}}{22}\relax 
+\doTocEntry\toclof{4}{\csname a:TocLink\endcsname{1}{x1-19001r4}{}{\ignorespaces Two collinear rods moving towards each other, observers far away in perpendicular direction}}{figure}\relax 
+\doTocEntry\toclof{5}{\csname a:TocLink\endcsname{1}{x1-19002r5}{}{\ignorespaces Events of interest for Scenario 2a}}{figure}\relax 
+\doTocEntry\tocsubsubsection{4.1.1}{\csname a:TocLink\endcsname{1}{x1-200004.1.1}{QQ2-1-25}{Where do observers at rest in $A$'s frame receive event 2 or 3 pulse first?}}{28}\relax 
+\doTocEntry\toclof{6}{\csname a:TocLink\endcsname{1}{x1-20004r6}{}{\ignorespaces Locations with selected values of $k$ for $\beta =0.5$, $q_3 - q_2 = 0.27$ sec}}{figure}\relax 
+\doTocEntry\tocsubsubsection{4.1.2}{\csname a:TocLink\endcsname{1}{x1-210004.1.2}{QQ2-1-27}{Difference in time of pulses arriving to $B$, calculated in $A$'s frame}}{32}\relax 
+\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-22000}{QQ2-1-28}{Time when $B$ receives pulse from event 2}}{32}\relax 
+\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-23000}{QQ2-1-29}{Time when $B$ receives pulse from event 3}}{32}\relax 
+\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-24000}{QQ2-1-30}{Relative time when $B$ receives pulses from events 2 and 3}}{32}\relax 
+\doTocEntry\tocsubsection{4.2}{\csname a:TocLink\endcsname{1}{x1-250004.2}{QQ2-1-31}{Special Relativity Scenario 2b: Two rods moving towards each other at constant velocity along $x$ axis, and both relative to observer}}{33}\relax 
+\doTocEntry\toclof{7}{\csname a:TocLink\endcsname{1}{x1-25008r7}{}{\ignorespaces 8 times of interest in Scenario 2b: $R$, $A$ black, $S$, $B$ red, $E$ green, circles show expanding wavefronts of pulses from Event 2 and 3}}{figure}\relax 
+\doTocEntry\toclof{8}{\csname a:TocLink\endcsname{1}{x1-25009r8}{}{\ignorespaces Comparing $d_E$ to $d_A$ when $E$ and $A$ receive pulse 3 at the same time and place, $D=3$}}{figure}\relax 
+\doTocEntry\toclof{9}{\csname a:TocLink\endcsname{1}{x1-25010r9}{}{\ignorespaces Comparing $d_E$ to $d_A$ when $E$ and $A$ receive pulse 3 at the same time and place, $D=1000$}}{figure}\relax 
+\doTocEntry\tocsection{5}{\csname a:TocLink\endcsname{1}{x1-260005}{QQ2-1-35}{Special Relativity Scenario 3b: Angled rods length-contracted diagonally}}{43}\relax 
+\doTocEntry\toclof{10}{\csname a:TocLink\endcsname{1}{x1-26001r10}{}{\ignorespaces Two angled rods moving towards each other, and 2 events of interest}}{figure}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{1}{x1-27000}{QQ2-1-37}{References}}{46}\relax 
+\doTocEntry\tocsection{A}{\csname a:TocLink\endcsname{1}{x1-28000A}{QQ2-1-38}{Miscellaneous math facts}}{47}\relax 
+\doTocEntry\tocsubsection{A.1}{\csname a:TocLink\endcsname{1}{x1-29000A.1}{QQ2-1-39}{Math facts about relativistic velocity addition and subtraction in one dimension}}{48}\relax 
+\doTocEntry\tocsubsection{A.2}{\csname a:TocLink\endcsname{1}{x1-30000A.2}{QQ2-1-40}{Using hyperbolic functions for relativistic velocity arithmetic in one dimension}}{49}\relax 
+\doTocEntry\tocsubsection{A.3}{\csname a:TocLink\endcsname{1}{x1-31000A.3}{QQ2-1-41}{Relativistic velocity addition and subtraction in 3 dimensions}}{50}\relax 
+\doTocEntry\tocsubsubsection{A.3.1}{\csname a:TocLink\endcsname{1}{x1-32000A.3.1}{QQ2-1-42}{Decomposing vector $\vec  {u}$ into components parallel and perpendicular to vector $\vec  {v}$}}{52}\relax 
+\doTocEntry\tocsubsubsection{A.3.2}{\csname a:TocLink\endcsname{1}{x1-33000A.3.2}{QQ2-1-43}{Differences in notation used by other authors}}{53}\relax 
+\doTocEntry\tocsubsubsection{A.3.3}{\csname a:TocLink\endcsname{1}{x1-34000A.3.3}{QQ2-1-44}{Proofs and counterexamples of 3-d relativistic velocity identities}}{53}\relax 
+\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-35000}{QQ2-1-45}{3-d counterexample where $a \oplus b \neq  b \oplus a$}}{54}\relax 
+\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-36000}{QQ2-1-46}{3-d counterexample where $(a \oplus b) \oplus d \neq  a \oplus (b \oplus d)$}}{54}\relax 
+\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-37000}{QQ2-1-47}{3-d counterexample where $a \ominus b \neq  - (b \ominus a)$}}{54}\relax 
+\doTocEntry\tocsubsection{A.4}{\csname a:TocLink\endcsname{1}{x1-38000A.4}{QQ2-1-48}{Math facts about the Doppler factor and Lorentz factor}}{56}\relax 
+\doTocEntry\tocsubsection{A.5}{\csname a:TocLink\endcsname{1}{x1-39000A.5}{QQ2-1-49}{When a moving observer intersects with a spherically spreading pulse}}{60}\relax 
+\doTocEntry\tocsubsubsection{A.5.1}{\csname a:TocLink\endcsname{1}{x1-40000A.5.1}{QQ2-1-50}{Proof for simplified case}}{60}\relax 
+\doTocEntry\tocsection{B}{\csname a:TocLink\endcsname{1}{x1-41000B}{QQ2-1-51}{Length contraction}}{61}\relax 
+\doTocEntry\toclof{11}{\csname a:TocLink\endcsname{1}{x1-41001r11}{}{\ignorespaces Length contraction of a rectangular prism moving with velocity at an angle to its sides}}{figure}\relax 
+\doTocEntry\toclof{12}{\csname a:TocLink\endcsname{1}{x1-41002r12}{}{\ignorespaces Length contraction of a thin rod moving with velocity at an angle to its sides}}{figure}\relax 
+\doTocEntry\tocsection{C}{\csname a:TocLink\endcsname{1}{x1-42000C}{QQ2-1-54}{Aberration}}{67}\relax 
+\doTocEntry\toclof{13}{\csname a:TocLink\endcsname{1}{x1-42001r13}{}{\ignorespaces An early classical explanation of aberration}}{figure}\relax 
+\doTocEntry\toclof{14}{\csname a:TocLink\endcsname{1}{x1-42002r14}{}{\ignorespaces Mathematical analysis of classical explanation of aberration}}{figure}\relax 
+\doTocEntry\tocsubsection{C.1}{\csname a:TocLink\endcsname{1}{x1-43000C.1}{QQ2-1-57}{Relationship between relativistic velocity addition and aberration}}{73}\relax 
+\doTocEntry\tocsection{D}{\csname a:TocLink\endcsname{1}{x1-44000D}{QQ2-1-58}{Double-check results from ChatGPT}}{74}\relax 
+\doTocEntry\tocsubsection{D.1}{\csname a:TocLink\endcsname{1}{x1-45000D.1}{QQ2-1-59}{Scenario 1b, $B$ sends periodic pulses to $C$, double-check by ChatGPT}}{74}\relax 
+\doTocEntry\tocsubsection{D.2}{\csname a:TocLink\endcsname{1}{x1-46000D.2}{QQ2-1-60}{Using the Doppler factor in special relatitivity in longitudinal scenarios}}{74}\relax 
+\doTocEntry\tocsubsubsection{D.2.1}{\csname a:TocLink\endcsname{1}{x1-47000D.2.1}{QQ2-1-61}{Using the Doppler factor, according to the Feynman Lectures}}{75}\relax 
+\doTocEntry\tocsubsubsection{D.2.2}{\csname a:TocLink\endcsname{1}{x1-48000D.2.2}{QQ2-1-62}{Using the Doppler factor, according to Wikipedia}}{75}\relax 
+\doTocEntry\tocsubsubsection{D.2.3}{\csname a:TocLink\endcsname{1}{x1-49000D.2.3}{QQ2-1-63}{Using the Doppler factor, according to ChatGPT}}{76}\relax 
+\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-50000}{QQ2-1-64}{Doppler factor formula}}{76}\relax 
+\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-51000}{QQ2-1-65}{Rule for $\beta $}}{76}\relax 
+\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-52000}{QQ2-1-66}{Rule for interpreting the sign:}}{77}\relax 
+\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-53000}{QQ2-1-67}{How to determine $\beta $ systematically:}}{77}\relax 
+\doTocEntry\tocsection{E}{\csname a:TocLink\endcsname{1}{x1-54000E}{QQ2-1-68}{Details of Scenario 1 calculations}}{77}\relax 
+\doTocEntry\tocsubsection{E.1}{\csname a:TocLink\endcsname{1}{x1-55000E.1}{QQ2-1-69}{Scenario 1b: $B$ sends periodic pulses to $C$}}{78}\relax 
+\doTocEntry\tocsubsection{E.2}{\csname a:TocLink\endcsname{1}{x1-56000E.2}{QQ2-1-70}{Scenario 1c: $B$ sends periodic pulses to $C$}}{78}\relax 
+\doTocEntry\tocsubsection{E.3}{\csname a:TocLink\endcsname{1}{x1-57000E.3}{QQ2-1-71}{Scenario 1c: Relationship with relativistic velocity subtraction}}{78}\relax 
+\doTocEntry\tocsubsection{E.4}{\csname a:TocLink\endcsname{1}{x1-58000E.4}{QQ2-1-72}{Scenario 1c: $C$ sends periodic pulses to $B$}}{79}\relax 
+\doTocEntry\tocsection{F}{\csname a:TocLink\endcsname{1}{x1-59000F}{QQ2-1-73}{Details of Scenario 2b calculations}}{79}\relax 
+\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-60000}{QQ2-1-74}{Find time in rest frame that event 2 pulse reaches $A$}}{79}\relax 
+\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-61000}{QQ2-1-75}{Find time in rest frame that event 3 pulse reaches $A$}}{80}\relax 
+\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-62000}{QQ2-1-76}{Find difference in times that event 2 and event 3 pulses reach $A$, on $A$'s clock}}{80}\relax 
+\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-63000}{QQ2-1-77}{Find time in rest frame that event 2 pulse reaches $B$}}{80}\relax 
+\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-64000}{QQ2-1-78}{Find time in rest frame that event 3 pulse reaches $B$}}{80}\relax 
+\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-65000}{QQ2-1-79}{Find difference in times that event 2 and event 3 pulses reach $B$, on $A$'s clock}}{80}\relax 
+\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-66000}{QQ2-1-80}{Details of observer $E$}}{80}\relax 
+\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-67000}{QQ2-1-81}{Event 2, Observer $E$:}}{80}\relax 
+\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-68000}{QQ2-1-82}{Event 3, Observer $E$:}}{80}\relax 
+\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-69000}{QQ2-1-83}{Find difference in times that event 2 and event 3 pulses reach $E$, on $A$'s clock}}{81}\relax 
+\doTocEntry\tocsection{G}{\csname a:TocLink\endcsname{1}{x1-70000G}{QQ2-1-84}{Details of Scenario 3b calculations}}{81}\relax 
+\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-71000}{QQ2-1-85}{Event 1:}}{81}\relax 
+\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-72000}{QQ2-1-86}{Event 2:}}{81}\relax 
+\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-73000}{QQ2-1-87}{Observer $A$:}}{81}\relax 
+\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-74000}{QQ2-1-88}{Observer $B$:}}{82}\relax 
+\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-75000}{QQ2-1-89}{Observer $D$:}}{82}\relax 
+\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-76000}{QQ2-1-90}{Event 1, Observer $A$:}}{82}\relax 
+\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-77000}{QQ2-1-91}{Event 2, Observer $A$:}}{82}\relax 
+\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-78000}{QQ2-1-92}{Observer $A$ difference in time receiving pulses:}}{82}\relax 
+\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-79000}{QQ2-1-93}{Event 1, Observer $B$:}}{82}\relax 
+\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-80000}{QQ2-1-94}{Event 2, Observer $B$:}}{82}\relax 
+\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-81000}{QQ2-1-95}{Observer $B$ difference in time receiving pulses:}}{82}\relax 
+\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-82000}{QQ2-1-96}{Event 1, Observer $D$:}}{82}\relax 
+\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-83000}{QQ2-1-97}{Event 2, Observer $D$:}}{83}\relax 
+\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-84000}{QQ2-1-98}{Observer $D$ difference in time receiving pulses:}}{83}\relax 
+\doTocEntry\tocsection{H}{\csname a:TocLink\endcsname{1}{x1-85000H}{QQ2-1-99}{Deriving Lorentz transformations from Einstein's postulates}}{83}\relax 
+\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-86000}{QQ2-1-100}{Reciprocity:}}{85}\relax 
+\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-87000}{QQ2-1-101}{Isotropy (no preferred direction):}}{85}\relax 
+\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-88000}{QQ2-1-102}{Continuity when $v=0$:}}{85}\relax 
+\doTocEntry\tocsubsection{H.1}{\csname a:TocLink\endcsname{1}{x1-89000H.1}{QQ2-1-103}{Assumptions in the derivation, and compared to Lorentz Ether Theory}}{86}\relax 
+\doTocEntry\tocsubsection{H.2}{\csname a:TocLink\endcsname{1}{x1-90000H.2}{QQ2-1-104}{3-D Lorentz transformations from Einstein's postulates}}{87}\relax 
+\doTocEntry\tocsubsection{H.3}{\csname a:TocLink\endcsname{1}{x1-91000H.3}{QQ2-1-105}{Derive relativistic velocity addition formulas from Lorentz transformations}}{88}\relax 
+\doTocEntry\tocsubsection{H.4}{\csname a:TocLink\endcsname{1}{x1-92000H.4}{QQ2-1-106}{Derive relativistic velocity subtraction formulas from Lorentz transformations}}{88}\relax 
+\doTocEntry\tocsection{I}{\csname a:TocLink\endcsname{1}{x1-93000I}{QQ2-1-107}{ChatGPT conversation about Reichenbach $\epsilon $ convention and relationship to one-way speed of light}}{88}\relax 
+\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-94000}{QQ2-1-108}{I asked ChatGPT this question:}}{88}\relax 
+\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-95000}{QQ2-1-109}{ChaptGPT's reponse:}}{88}\relax 
+\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-96000}{QQ2-1-110}{I followed up with this question:}}{91}\relax 
+\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-97000}{QQ2-1-111}{ChaptGPT's reponse:}}{91}\relax 

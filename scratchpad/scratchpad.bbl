@@ -1,0 +1,151 @@
+\begin{thebibliography}{21}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Feynman({\natexlab{a}})]{FeynmanLecturesVolICh28}
+Feynman.
+\newblock {Feynman's Lectures on Physics Volume I Chapter 28: Electromagnetic
+  Radiation}, 2025{\natexlab{a}}.
+\newblock URL
+  \url{https://www.feynmanlectures.caltech.edu/I_28.html#Ch28-S1-p10}.
+
+\bibitem[Feynman({\natexlab{b}})]{FeynmanLecturesVolICh34Sec6}
+Feynman.
+\newblock {Feynman's Lectures on Physics Volume I Chapter 34, Section 6: The
+  Doppler effect}, 2025{\natexlab{b}}.
+\newblock URL \url{https://www.feynmanlectures.caltech.edu/I_34.html#Ch34-S6}.
+
+\bibitem[Fingerhut(2025)]{FingerhutScenario1c-program}
+J.~Andrew Fingerhut.
+\newblock {Python program to test equality of two methods of calculating
+  receiver period for Scenario 1c}, 2025.
+\newblock URL
+  \url{https://github.com/jafingerhut/epistimi/blob/main/scratchpad/scen1c-calc-receiver-period.py}.
+
+\bibitem[Griffiths(2013)]{Griffiths1998}
+David~J. Griffiths.
+\newblock \emph{Introduction to Electrodynamics, Section 10.3.2 ``The fields of
+  a moving point charge''}, pages 456--462.
+\newblock Pearson Education, 4th edition, 2013.
+
+\bibitem[Iyer and Prabhu(2006)]{IP2006}
+Chandru Iyer and G~M Prabhu.
+\newblock Reversal in the time order of interactive events: the collision of
+  inclined rods.
+\newblock \emph{European Journal of Physics}, 27\penalty0 (4):\penalty0
+  819–824, May 2006.
+\newblock ISSN 1361-6404.
+\newblock \href{https://doi.org/10.1088/0143-0807/27/4/013}{\ttfamily\path{
+  doi:10.1088/0143-0807/27/4/013}}.
+\newblock URL \url{http://dx.doi.org/10.1088/0143-0807/27/4/013}.
+
+\bibitem[Koczan(2021)]{Koczan2021}
+G.M. Koczan.
+\newblock Relativistic relative velocities and relativistic acceleration.
+\newblock \emph{Acta Physica Polonica A}, 139\penalty0 (4):\penalty0 401–406,
+  April 2021.
+\newblock ISSN 0587-4246.
+\newblock \href{https://doi.org/10.12693/aphyspola.139.401}{\ttfamily\path{
+  doi:10.12693/aphyspola.139.401}}.
+\newblock URL \url{http://dx.doi.org/10.12693/APhysPolA.139.401}.
+
+\bibitem[Mocanu(1992)]{Mocanu1992}
+Constantin~I. Mocanu.
+\newblock On the relativistic velocity composition paradox and the thomas
+  rotation.
+\newblock \emph{Foundations of Physics Letters}, 5\penalty0 (5):\penalty0
+  443--456, October 1992.
+\newblock ISSN 1572-9524.
+\newblock \href{https://doi.org/10.1007/BF00690425}{\ttfamily\path{
+  doi:10.1007/BF00690425}}.
+\newblock URL \url{https://doi.org/10.1007/BF00690425}.
+
+\bibitem[Physics Stack Exchange()]{PhysicsSEIsLorentzForceFrameIndependent}
+Physics Stack Exchange.
+\newblock How is {Lorentz} force frame-independent?, 2022.
+\newblock URL
+  \url{https://physics.stackexchange.com/questions/661883/how-is-lorentz-force-frame-independent}.
+
+\bibitem[Sexl and Urbantke(2012)]{SexlUrbantke2012}
+R.U. Sexl and H.K. Urbantke.
+\newblock \emph{Relativity, Groups, Particles: Special Relativity and
+  Relativistic Symmetry in Field and Particle Physics}.
+\newblock Physics and Astronomy. Springer Vienna, 2012.
+\newblock URL \url{https://books.google.com/books?id=iyj0CAAAQBAJ}.
+\newblock {ISBN:} 978-37-091-6234-7.
+
+\bibitem[Ungar(1988)]{Ungar1988}
+Abraham~A. Ungar.
+\newblock Thomas rotation and the parametrization of the lorentz transformation
+  group.
+\newblock \emph{Foundations of Physics Letters}, 1\penalty0 (1):\penalty0
+  57--89, March 1988.
+\newblock ISSN 1572-9524.
+\newblock \href{https://doi.org/10.1007/BF00661317}{\ttfamily\path{
+  doi:10.1007/BF00661317}}.
+\newblock URL \url{https://doi.org/10.1007/BF00661317}.
+
+\bibitem[Wikipedia({\natexlab{a}})]{AberrationAstronomy}
+Wikipedia.
+\newblock {Aberration (astronomy)}, 2025{\natexlab{a}}.
+\newblock URL \url{https://en.wikipedia.org/wiki/Aberration_(astronomy)}.
+
+\bibitem[Wikipedia({\natexlab{b}})]{CoulombsLaw}
+Wikipedia.
+\newblock {Coulomb's Law}, 2025{\natexlab{b}}.
+\newblock URL \url{https://en.wikipedia.org/wiki/Coulomb%27s_law}.
+
+\bibitem[Wikipedia({\natexlab{c}})]{EMFieldFromPointCharge}
+Wikipedia.
+\newblock {Biot-Savart Law page, section titled ``Point charge at constant
+  velocity''}, 2025{\natexlab{c}}.
+\newblock URL
+  \url{https://en.wikipedia.org/wiki/Biot%E2%80%93Savart_law#Point_charge_at_constant_velocity}.
+
+\bibitem[Wikipedia({\natexlab{d}})]{JefimenkosEquations}
+Wikipedia.
+\newblock {Jefimenko's Equations page, section title ``Heaviside-Feynman
+  formula''}, 2025{\natexlab{d}}.
+\newblock URL
+  \url{https://en.wikipedia.org/wiki/Jefimenko%27s_equations#Heaviside%E2%80%93Feynman_formula}.
+
+\bibitem[Wikipedia({\natexlab{e}})]{LorentzTransformation}
+Wikipedia.
+\newblock {Lorentz transformation}, 2025{\natexlab{e}}.
+\newblock URL \url{https://en.wikipedia.org/wiki/Lorentz_transformation}.
+
+\bibitem[Wikipedia({\natexlab{f}})]{WikipediaHyperbolaDefnLocusOfPoints}
+Wikipedia.
+\newblock {Hyperbola article, section ``As locus of points''},
+  2025{\natexlab{f}}.
+\newblock URL \url{https://en.wikipedia.org/wiki/Hyperbola#As_locus_of_points}.
+
+\bibitem[Wikipedia({\natexlab{g}})]{WikipediaHyperbolicFunctions}
+Wikipedia.
+\newblock {Hyperbolic functions}, 2025{\natexlab{g}}.
+\newblock URL \url{https://en.wikipedia.org/wiki/Hyperbolic_functions}.
+
+\bibitem[Wikipedia({\natexlab{h}})]{WikipediaRelativisticDopplerEffect}
+Wikipedia.
+\newblock {Relativistic Doppler effect}, 2025{\natexlab{h}}.
+\newblock URL \url{https://en.wikipedia.org/wiki/Relativistic_Doppler_effect}.
+
+\bibitem[Wikipedia({\natexlab{i}})]{WikipediaTimeDilation}
+Wikipedia.
+\newblock {Time dilation}, 2025{\natexlab{i}}.
+\newblock URL \url{https://en.wikipedia.org/wiki/Time_dilation}.
+
+\bibitem[Wikipedia({\natexlab{j}})]{WikipediaVelocityAdditionFormula}
+Wikipedia.
+\newblock {Velocity-addition formula}, 2025{\natexlab{j}}.
+\newblock URL \url{https://en.wikipedia.org/wiki/Velocity-addition_formula}.
+
+\bibitem[Wikipedia({\natexlab{k}})]{GroupMathematics}
+Wikipedia.
+\newblock {Group (mathematics)}, 2026{\natexlab{k}}.
+\newblock URL \url{https://en.wikipedia.org/wiki/Group_(mathematics)}.
+
+\end{thebibliography}

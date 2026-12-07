@@ -1,0 +1,77 @@
+This is BibTeX, Version 0.99e (TeX Live 2026/Debian)
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: scratchpad.aux
+The style file: mplainnat.bst
+Database file #1: refs.bib
+Warning--entry type for "GroupMathematics" isn't style-file defined
+--line 38 of file refs.bib
+Warning--entry type for "CoulombsLaw" isn't style-file defined
+--line 46 of file refs.bib
+Warning--entry type for "EMFieldFromPointCharge" isn't style-file defined
+--line 54 of file refs.bib
+Warning--entry type for "PhysicsSEIsLorentzForceFrameIndependent" isn't style-file defined
+--line 72 of file refs.bib
+Warning--entry type for "JefimenkosEquations" isn't style-file defined
+--line 80 of file refs.bib
+Warning--entry type for "LorentzTransformation" isn't style-file defined
+--line 88 of file refs.bib
+Warning--entry type for "FeynmanLecturesVolICh28" isn't style-file defined
+--line 96 of file refs.bib
+Warning--entry type for "FeynmanLecturesVolICh34Sec6" isn't style-file defined
+--line 104 of file refs.bib
+Warning--entry type for "WikipediaTimeDilation" isn't style-file defined
+--line 112 of file refs.bib
+Warning--entry type for "WikipediaRelativisticDopplerEffect" isn't style-file defined
+--line 120 of file refs.bib
+Warning--entry type for "WikipediaHyperbolaDefnLocusOfPoints" isn't style-file defined
+--line 128 of file refs.bib
+Warning--entry type for "WikipediaHyperbolicFunctions" isn't style-file defined
+--line 136 of file refs.bib
+Warning--entry type for "WikipediaVelocityAdditionFormula" isn't style-file defined
+--line 144 of file refs.bib
+Warning--entry type for "FingerhutScenario1c-program" isn't style-file defined
+--line 202 of file refs.bib
+Warning--entry type for "AberrationAstronomy" isn't style-file defined
+--line 224 of file refs.bib
+You've used 21 entries,
+            2876 wiz_defined-function locations,
+            744 strings with 8894 characters,
+and the built_in function-call counts, 6505 in all, are:
+= -- 657
+> -- 92
+< -- 8
++ -- 59
+- -- 27
+* -- 465
+:= -- 778
+add.period$ -- 78
+call.type$ -- 21
+change.case$ -- 85
+chr.to.int$ -- 10
+cite$ -- 42
+duplicate$ -- 360
+empty$ -- 775
+format.name$ -- 38
+if$ -- 1518
+int.to.chr$ -- 12
+int.to.str$ -- 1
+missing$ -- 8
+newline$ -- 127
+num.names$ -- 28
+pop$ -- 211
+preamble$ -- 1
+purify$ -- 65
+quote$ -- 0
+skip$ -- 284
+stack$ -- 0
+substring$ -- 164
+swap$ -- 47
+text.length$ -- 1
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 221
+warning$ -- 0
+while$ -- 28
+width$ -- 0
+write$ -- 294
+(There were 15 warnings)
