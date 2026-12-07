@@ -95,30 +95,7 @@
 %	\today
 }
 
-%\newcommand{\ihat}{\textbf{i}}
-%\newcommand{\jhat}{\textbf{j}}
-%\newcommand{\khat}{\textbf{k}}
-%\newcommand{\rhat}{\hat{\textbf{r}}}
-%\newcommand{\vect}[1]{\textbf{#1}}
-%\newcommand{\hatvec}[1]{\hat{\textbf{#1}}}
-
-%\newcommand{\ihat}{\mathbf{i}}
-%\newcommand{\jhat}{\mathbf{j}}
-%\newcommand{\khat}{\mathbf{k}}
-%\newcommand{\ihat}{\vec{i}}
-%\newcommand{\jhat}{\vec{j}}
-%\newcommand{\khat}{\vec{k}}
-%\newcommand{\rhat}{\hat{\mathbf{r}}}
-\newcommand{\rhat}{\hat{r}}
-%\newcommand{\vect}[1]{\mathbf{#1}}
-\newcommand{\vect}[1]{\vec{#1}}
-%\newcommand{\hatvec}[1]{\hat{\mathbf{#1}}}
-\newcommand{\hatvec}[1]{\hat{#1}}
-\newcommand{\ihat}{\hatvec{i}}
-\newcommand{\jhat}{\hatvec{j}}
-\newcommand{\khat}{\hatvec{k}}
-
-\newcommand{\del}{\bm{\nabla}}
+\input{macros}
 
 \begin{document}
 \maketitle
@@ -190,16 +167,16 @@ Charge $b$ is to the right of charge $a$, so the direction of the force is
 $\ihat$, away from charge $a$.
 
 \begin{equation}
-\vect{E}_1 = \frac{1}{4 \pi \epsilon_0} \frac{q}{r^2} \ihat \label{eq:E1}
+\vec{E}_1 = \frac{1}{4 \pi \epsilon_0} \frac{q}{r^2} \ihat \label{eq:E1}
 \end{equation}
 
 \begin{equation}
-\vect{B}_1 = 0
+\vec{B}_1 = 0
 \end{equation}
 
 \begin{equation}
-\vect{F}_1 = q(\vect{E}_1 + \vect{v} \times \vect{B}_1)
-           = q \vect{E}_1   \label{eq:F1}
+\vec{F}_1 = q(\vec{E}_1 + \vec{v} \times \vec{B}_1)
+           = q \vec{E}_1   \label{eq:F1}
 \end{equation}
 
 
@@ -222,12 +199,12 @@ Wikipedia page are copied below.
 
 \begin{quote}
 In the case of a point charged particle $q$ moving at a constant
-veclocity $\vect{v}$, Maxwell's equations give the following
+veclocity $\vec{v}$, Maxwell's equations give the following
 expression for the electric field and magnetic field:
 \end{quote}
 \begin{align}
-\vect{E} & = \frac{q}{4 \pi \epsilon_0} \frac{1-\beta^2}{(1-\beta^2 \sin^2 \theta)^{3/2}} \frac{{\rhat}'}{|r'|^2} \label{eq:EforPtChg} \\
-\vect{B} & = \frac{1}{c^2} \vect{v} \times \vect{E} \label{eq:BforPtChg}
+\vec{E} & = \frac{q}{4 \pi \epsilon_0} \frac{1-\beta^2}{(1-\beta^2 \sin^2 \theta)^{3/2}} \frac{{\rhat}'}{|r'|^2} \label{eq:EforPtChg} \\
+\vec{B} & = \frac{1}{c^2} \vec{v} \times \vec{E} \label{eq:BforPtChg}
 \end{align}
 where:
 \begin{itemize}
@@ -235,63 +212,63 @@ where:
       (non-retarded) position of the particle to the point at which
       the field is being measured,
     \item $\beta = v/c$ is the speed in units of $c$, and
-    \item $\theta$ is the angle between $\vect{v}$ and ${\rhat}'$.
+    \item $\theta$ is the angle between $\vec{v}$ and ${\rhat}'$.
 \end{itemize}
 
 The equations above appear to be identical to equations (10.75) and
 (10.76) in Griffiths~\cite{Griffiths1998}.  Griffiths comments on the formula for the electric field:
 
 \begin{quote}
-Notice that $\vect{E}$ points along the line from the \emph{present}
+Notice that $\vec{E}$ points along the line from the \emph{present}
 position of the particle.  This is an extraordinary coincidence, since
 the ``message'' came from the retarded position.  Because of the
 $\sin^2 \theta$ in the denominator, the field of a fast-moving charge
 is flattened out like a pancake in the direction perpendicular to the
 motion (Fig. 10.10).  In the forward and backward directions
-$\vect{E}$ is reduced by a factor $(1 - v^2/c^2)$ relative to the
+$\vec{E}$ is reduced by a factor $(1 - v^2/c^2)$ relative to the
 field of a charge at rest; in the perpendicular direction it is
 \emph{enhanced} by a factor $1 / \sqrt{ 1 - v^2/c^2}$.
 \end{quote}
 
 Calculation: To get the force on charge $b$, we first calculate the
-$\vect{E}$ and $\vect{B}$ fields at the position of charge $b$.
+$\vec{E}$ and $\vec{B}$ fields at the position of charge $b$.
 
 Charge $b$ is directly to the right of charge $a$, so ${\rhat}' = \ihat$
 and $\theta = 90^{\circ}$.
 
 \begin{align}
-\vect{E}_2
+\vec{E}_2
   & = \frac{q}{4 \pi \epsilon_0} \frac{1-\beta^2}{(1-\beta^2 \sin^2 \theta)^{3/2}} \frac{{\rhat}'}{|r'|^2} & & \text{${\rhat}' = \ihat$, $|r'| = r$, $\theta=90^{\circ}$, simplify fraction} \nonumber \\
-  & = \frac{q}{4 \pi \epsilon_0} \frac{1}{(1-\beta^2)^{1/2}} \frac{\ihat}{r^2} & & \text{part of this is $\gamma$, by~\eqref{eq:E1} the rest is $\vect{E}_1$} \nonumber \\
-  & = \gamma \vect{E}_1 \label{eq:E2value}
+  & = \frac{q}{4 \pi \epsilon_0} \frac{1}{(1-\beta^2)^{1/2}} \frac{\ihat}{r^2} & & \text{part of this is $\gamma$, by~\eqref{eq:E1} the rest is $\vec{E}_1$} \nonumber \\
+  & = \gamma \vec{E}_1 \label{eq:E2value}
 \end{align}
 
-Note that $\vect{E}_2$ being $\gamma$ times larger than $\vect{E}_1$
+Note that $\vec{E}_2$ being $\gamma$ times larger than $\vec{E}_1$
 is consistent with the comment from Griffiths above: ``in the
-perpendicular direction it ($\vect{E}$) is \emph{enhanced} by a factor
+perpendicular direction it ($\vec{E}$) is \emph{enhanced} by a factor
 $1 / \sqrt{ 1 - v^2/c^2}$''.
 
 \begin{align*}
-\vect{F}_2
-  & = q (\vect{E}_2 + \vect{v} \times \vect{B}_2)   & & \text{replace $\vect{B}_2$ with \eqref{eq:BforPtChg}} \\
-  & = q (\vect{E}_2 + \vect{v} \times (\frac{1}{c^2} \vect{v} \times \vect{E}_2))  & & \vect{v} \times \vect{E}_2 = - v E_2 \khat \\
-  & = q (\vect{E}_2 - \frac{v E_2}{c^2} \vect{v} \times \khat)  & & \vect{v} \times \khat = v \ihat \\
-  & = q (\vect{E}_2 - \frac{v^2 E_2}{c^2} \ihat) \\
-  & = q (1 - \frac{v^2}{c^2}) \vect{E}_2 \\
-  & = \frac{q \vect{E}_2}{\gamma^2} & & \text{by~\eqref{eq:E2value} \ } \vect{E}_2 = \gamma \vect{E}_1 \\
-  & = \frac{q \vect{E}_1}{\gamma} & & \text{by~\eqref{eq:F1} \ } \vect{F}_1 = q \vect{E}_1 \\
-  & = \frac{\vect{F}_1}{\gamma}
+\vec{F}_2
+  & = q (\vec{E}_2 + \vec{v} \times \vec{B}_2)   & & \text{replace $\vec{B}_2$ with \eqref{eq:BforPtChg}} \\
+  & = q (\vec{E}_2 + \vec{v} \times (\frac{1}{c^2} \vec{v} \times \vec{E}_2))  & & \vec{v} \times \vec{E}_2 = - v E_2 \khat \\
+  & = q (\vec{E}_2 - \frac{v E_2}{c^2} \vec{v} \times \khat)  & & \vec{v} \times \khat = v \ihat \\
+  & = q (\vec{E}_2 - \frac{v^2 E_2}{c^2} \ihat) \\
+  & = q (1 - \frac{v^2}{c^2}) \vec{E}_2 \\
+  & = \frac{q \vec{E}_2}{\gamma^2} & & \text{by~\eqref{eq:E2value} \ } \vec{E}_2 = \gamma \vec{E}_1 \\
+  & = \frac{q \vec{E}_1}{\gamma} & & \text{by~\eqref{eq:F1} \ } \vec{F}_1 = q \vec{E}_1 \\
+  & = \frac{\vec{F}_1}{\gamma}
 \end{align*}
 
-Thus $\vect{F}_2$ differs from $\vect{F}_1$ by a factor of $\gamma$.
+Thus $\vec{F}_2$ differs from $\vec{F}_1$ by a factor of $\gamma$.
 
 TODO: Why?
 
 I do not know how to check the answer below, but it appears that three
 of the answers to an on-line question similar to
 mine~\cite{PhysicsSEIsLorentzForceFrameIndependent} say that the
-Lorentz force formula $\vect{F} = q(\vect{E} + \vect{v} \times
-\vect{B})$ is \emph{not} invariant in all inertial frames, but perhaps
+Lorentz force formula $\vec{F} = q(\vec{E} + \vec{v} \times
+\vec{B})$ is \emph{not} invariant in all inertial frames, but perhaps
 a slightly modified version of that formula is invariant between
 different inertial frames.  I quote one such answer below:
 
@@ -313,18 +290,18 @@ equations for the electric and magnetic field at a point due to a
 single moving point charge.
 
 \begin{align}
-\vect{E} & = \frac{-q}{4 \pi \epsilon_0}
+\vec{E} & = \frac{-q}{4 \pi \epsilon_0}
              \left[
-               \frac{\vect{e}_{r'}}{r'^2}
-               + \frac{r'}{c} \frac{d}{dt} \left( \frac{\vect{e}_{r'}}{r'^2} \right)
-               + \frac{1}{c^2} \frac{d^2}{dt^2} \vect{e}_{r'}
+               \frac{\vec{e}_{r'}}{r'^2}
+               + \frac{r'}{c} \frac{d}{dt} \left( \frac{\vec{e}_{r'}}{r'^2} \right)
+               + \frac{1}{c^2} \frac{d^2}{dt^2} \vec{e}_{r'}
              \right]
              \label{eq:HF-EforPtChg} \\
-\vect{B} & = - \vect{e}_{r'} \times \frac{\vect{E}}{c}
+\vec{B} & = - \vec{e}_{r'} \times \frac{\vec{E}}{c}
              \label{eq:HF-BforPtChg}
 \end{align}
 
-Here $\vect{e}_{r'}$ is a unit vector pointing from the observer to
+Here $\vec{e}_{r'}$ is a unit vector pointing from the observer to
 the charge and $r'$ is the distance between observer and charge.
 Since the electromagnetic field propagates at the speed of light, both
 of these quantities are evaluated at the retarted time $t - r'/c$.
@@ -335,7 +312,7 @@ calculating $E$ and $B$ fields''.
 Assume here that the point charges are kept at distance $r$ apart from
 each other, always horizontally, e.g. because they are connected by a
 stiff insulating rod.  This simplifies our job of calculating $E$,
-because then $\vect{e}_{r'}$ and $r'$ are unchanging over time, and
+because then $\vec{e}_{r'}$ and $r'$ are unchanging over time, and
 their derivates are thus 0.
 
 We want to calculate $r'$ as the vector from the position of charge
@@ -361,43 +338,43 @@ t & = \frac{r}{\sqrt{c^2-v^2}} \\
   & = \gamma r / c
 \end{align*}
 
-This gives us $r' = ct = \gamma r$, and $\vect{e}_{r'}$ is:
+This gives us $r' = ct = \gamma r$, and $\vec{e}_{r'}$ is:
 
 \begin{align*}
-\vect{e}_{r'} & = \frac{-r \ihat - (\gamma r v / c) \jhat}{\gamma r} \\
+\vec{e}_{r'} & = \frac{-r \ihat - (\gamma r v / c) \jhat}{\gamma r} \\
   & = - \frac{1}{\gamma} \ihat - \frac{v}{c} \jhat
 \end{align*}
 
-Substituting this value for $\vect{e}_{r'}$ into
+Substituting this value for $\vec{e}_{r'}$ into
 Equation~\eqref{eq:HF-EforPtChg} gives:
 
 \begin{align*}
-\vect{E}_3 & = \frac{q}{4 \pi \epsilon_0}
+\vec{E}_3 & = \frac{q}{4 \pi \epsilon_0}
              \left[
                \frac{\frac{1}{\gamma} \ihat + \frac{v}{c} \jhat}{\gamma^2 r^2}
              \right]
 \end{align*}
 
-Note that $\vect{E}_3$ is parallel to $\vect{e}_{r'}$, thus
-$\vect{B}_3$ from Equation~\eqref{eq:HF-BforPtChg} is 0.
+Note that $\vec{E}_3$ is parallel to $\vec{e}_{r'}$, thus
+$\vec{B}_3$ from Equation~\eqref{eq:HF-BforPtChg} is 0.
 
 This gives the force on charge $b$ as:
 \begin{align*}
-\vect{F}_3
-  & = q (\vect{E}_3 + \vect{v} \times \vect{B}_3) \\
-  & = q \vect{E}_3
+\vec{F}_3
+  & = q (\vec{E}_3 + \vec{v} \times \vec{B}_3) \\
+  & = q \vec{E}_3
 \end{align*}
-The direction of $\vect{F}_3$ is different than $\vect{F}_1$ and $\vect{F}_2$.
-Below is the relative magnitude of $\vect{E}_3$ to $\vect{E}_1$:
+The direction of $\vec{F}_3$ is different than $\vec{F}_1$ and $\vec{F}_2$.
+Below is the relative magnitude of $\vec{E}_3$ to $\vec{E}_1$:
 \begin{align*}
 E_3 & = \frac{1}{\gamma^2} E_1 \\
 F_3 & = \frac{1}{\gamma^2} F_1
 \end{align*}
 
-TODO: It seems \emph{very} odd to me that $\vect{B}_3 = 0$.
+TODO: It seems \emph{very} odd to me that $\vec{B}_3 = 0$.
 
 After Feynman explains what the retarded direction and distance
-$\vect{r'}$ is, he says~\cite{FeynmanLecturesVolICh28}:
+$\vec{r'}$ is, he says~\cite{FeynmanLecturesVolICh28}:
 \begin{quote}
 That would be easy enough to understand, too, but it is also
 wrong.  The whole thing is much more complicated.
@@ -888,10 +865,10 @@ described at the end of the previous section.
 This is a generalized version of Scenario 1b in
 Section~\ref{sec:scen1b}.
 $A$ is at rest at the origin, as before.
-$B$ is moving at constant velocity $\vect{v}_B$ relative to $A$, but
+$B$ is moving at constant velocity $\vec{v}_B$ relative to $A$, but
 here it is allowed to be any general 3-d direction and magnitude, not
 restricted to lie along the $x$ axis.
-Similarly for $C$, moving at constant velocity $\vect{v}_C$ relative
+Similarly for $C$, moving at constant velocity $\vec{v}_C$ relative
 to $A$.
 
 $B$ and $C$ are restricted in their movement in the following way:
@@ -900,16 +877,16 @@ directly away from the other.  If they are moving directly towards
 each other, they must be moving towards the same position, arriving
 there at the same time.  If they are moving directly away from each
 other, they must be moving away from a common starting position,
-having left it at the same time.  We define $\vect{x}_0$ to be this
+having left it at the same time.  We define $\vec{x}_0$ to be this
 common position, and the equations of position for $B$ and $C$ are:
 \begin{align}
-\vect{x}_B(t) & = \vect{x}_0 + \vect{v}_B t_A \label{eqn:scen1c-Bpos} \\
-\vect{x}_C(t) & = \vect{x}_0 + \vect{v}_C t_A \label{eqn:scen1c-Cpos}
+\vec{x}_B(t) & = \vec{x}_0 + \vec{v}_B t_A \label{eqn:scen1c-Bpos} \\
+\vec{x}_C(t) & = \vec{x}_0 + \vec{v}_C t_A \label{eqn:scen1c-Cpos}
 \end{align}
 These positions are relative to $A$, and $t_A$ is the time in $A$'s
-frame.  If $t < 0$, $B$ and $C$ are moving towards $\vect{x}_0$, and
+frame.  If $t < 0$, $B$ and $C$ are moving towards $\vec{x}_0$, and
 thus towards each other.  If $t > 0$, $B$ and $C$ are moving away from
-$\vect{x}_0$, and thus away from each other.
+$\vec{x}_0$, and thus away from each other.
 
 $B$'s clock runs $1/\gamma_B$ times the speed of $A$'s clock.
 $C$'s clock runs $1/\gamma_C$ times the speed of $A$'s clock.
@@ -923,12 +900,12 @@ When $B$ sends pulses with period $T_B$ measured on $B$'s clock, $C$
 receives pulses with period $T_C$ measured on $C$'s clock, where:
 \begin{align}
 \frac{T_C}{T_B}
-  & = \gamma_B \gamma_C \left[ (1 - \frac{\vect{v}_B \cdot \vect{v}_C}{c^2}) + \frac{\sqrt{ |\vect{v}_C - \vect{v}_B|^2 - \frac{v_C^2 v_B^2 \sin^2 \theta}{c^2} }}{c} \right] \nonumber \\
+  & = \gamma_B \gamma_C \left[ (1 - \frac{\vec{v}_B \cdot \vec{v}_C}{c^2}) + \frac{\sqrt{ |\vec{v}_C - \vec{v}_B|^2 - \frac{v_C^2 v_B^2 \sin^2 \theta}{c^2} }}{c} \right] \nonumber \\
   & = D_{rel} \nonumber \\
   & = \sqrt{ \frac{1+\beta_{rel}}{1-\beta_{rel}} } \nonumber
 \end{align}
-where $\theta$ is the angle between $\vect{v}_B$ and $\vect{v}_C$,
-and $\beta_{rel} = v_{rel}/c = |\vect{v}_C \ominus \vect{v}_B|/c$.
+where $\theta$ is the angle between $\vec{v}_B$ and $\vec{v}_C$,
+and $\beta_{rel} = v_{rel}/c = |\vec{v}_C \ominus \vec{v}_B|/c$.
 
 The equation for $B$ sending pulses to $C$ gives
 exactly the same results for $T_B/T_C$ as for $T_C/T_B$ above.
@@ -1319,11 +1296,11 @@ coordinate is the same as the center of $S$ at all times.
 Note that this time is calculated in $R$'s frame.
 In the notation of Lemma~\ref{lem:IntersectingSpreadingPulse}:
 \begin{align*}
-\vect{s} & = (-L/2, 0) & & \text{pulse sent from $\vect{s}$, location of event 2} \\
+\vec{s} & = (-L/2, 0) & & \text{pulse sent from $\vec{s}$, location of event 2} \\
 t_0 & = \frac{L}{\gamma v} & & \text{pulse sent at time $t_0$, time of event 2} \\
-\vect{s} + \vect{r}_1 & = ((-L/2)(1+1/\gamma), D) & & \text{$\vect{s}+\vect{r}_1$ is location of $B$ at time $t_1=0$} \\
-\vect{r}_1 & = (-L/(2 \gamma), D) & & \text{subtract $\vect{s}$ from previous line to get $\vect{r}_1$} \\
-\vect{r}_0 & = \vect{r}_1 + \vect{v}(t_0-t_1) \\
+\vec{s} + \vec{r}_1 & = ((-L/2)(1+1/\gamma), D) & & \text{$\vec{s}+\vec{r}_1$ is location of $B$ at time $t_1=0$} \\
+\vec{r}_1 & = (-L/(2 \gamma), D) & & \text{subtract $\vec{s}$ from previous line to get $\vec{r}_1$} \\
+\vec{r}_0 & = \vec{r}_1 + \vec{v}(t_0-t_1) \\
            & = (-L/(2 \gamma) + vL/(\gamma v), D) \\
            & = (L/(2 \gamma), D)
 \end{align*}
@@ -1340,11 +1317,11 @@ time (in $R$'s frame) when $B$ receives the event 2 pulse:
 This is very similar to the calculation for event 2.
 Again in the notation of Lemma~\ref{lem:IntersectingSpreadingPulse}:
 \begin{align*}
-\vect{s} & = (L/2, 0) & & \text{pulse sent from $\vect{s}$, location of event 3} \\
+\vec{s} & = (L/2, 0) & & \text{pulse sent from $\vec{s}$, location of event 3} \\
 t_0 & = \frac{L}{v} & & \text{pulse sent at time $t_0$, time of event 3} \\
-\vect{s} + \vect{r}_1 & = ((-L/2)(1+1/\gamma), D) & & \text{$\vect{s}+\vect{r}_1$ is location of $B$ at time $t_1=0$, same as above} \\
-\vect{r}_1 & = (-L - L/(2 \gamma), D) & & \text{subtract $\vect{s}$ from previous line to get $\vect{r}_1$} \\
-\vect{r}_0 & = \vect{r}_1 + \vect{v}(t_0-t_1) \\
+\vec{s} + \vec{r}_1 & = ((-L/2)(1+1/\gamma), D) & & \text{$\vec{s}+\vec{r}_1$ is location of $B$ at time $t_1=0$, same as above} \\
+\vec{r}_1 & = (-L - L/(2 \gamma), D) & & \text{subtract $\vec{s}$ from previous line to get $\vec{r}_1$} \\
+\vec{r}_0 & = \vec{r}_1 + \vec{v}(t_0-t_1) \\
            & = (-L - L/(2 \gamma) + vL/v, D) \\
            & = (-L/(2 \gamma), D)
 \end{align*}
@@ -1400,7 +1377,7 @@ observe their uniform constant motion to each other and the rods.
 
 TODO: It would be nice to generalize this further to $A$ and $B$ at
 uniform speed motion towards each other, but they both have an
-arbitrary 2-dimensional velocity vector $\vect v = (v_x, v_y)$ in the
+arbitrary 2-dimensional velocity vector $\vec v = (v_x, v_y)$ in the
 $XY$ plane.
 
 The only differences between Scenario 2b and Scenario 2a are that rod
@@ -1993,40 +1970,40 @@ and~\ref{app:3d-derive-relativistic-velocity-subtraction-eqns}.
 
 Given:
 \begin{itemize}
-\item velocity $\vect{v}$ of inertial frame $S'$ as measured in frame $S$, and
-\item velocity $\vect{u}'$ of an object as measured in frame $S'$
+\item velocity $\vec{v}$ of inertial frame $S'$ as measured in frame $S$, and
+\item velocity $\vec{u}'$ of an object as measured in frame $S'$
 \end{itemize}
-we wish to find the velocity $\vect{u}$ of the object as measured in
+we wish to find the velocity $\vec{u}$ of the object as measured in
 frame $S$.
 This can be determined by performing the relativistic velocity
-addition of $\vect{v}$ and $\vect{u}'$:
+addition of $\vec{v}$ and $\vec{u}'$:
 \begin{align}
-\vect{u} = \vect{v} \oplus \vect{u}'
-  & = \frac{ \vect{u}' + \left[ (\gamma_v-1) \frac{\vect{v} \cdot \vect{u}'}{v^2} + \gamma_v \right] \vect{v} }
-           { \gamma_v (1 + \frac{\vect{v} \cdot \vect{u}'}{c^2}) } & & \text{\cite{WikipediaVelocityAdditionFormula}} \label{eqn:relVelocityAdd1} \\
-  & = \frac{ \vect{v} + \vect{u}' + \frac{\gamma_v}{\gamma_v+1} (\vect{u}' \times \vect{v}) \times \vect{v} / c^2 }
-           { 1 + \frac{\vect{v} \cdot \vect{u}'}{c^2} } \label{eqn:relVelocityAdd2} \\
-  & = \vect{u}_{\parallel} + \vect{u}_{\perp} \label{eqn:relVelocityAddComponents}
+\vec{u} = \vec{v} \oplus \vec{u}'
+  & = \frac{ \vec{u}' + \left[ (\gamma_v-1) \frac{\vec{v} \cdot \vec{u}'}{v^2} + \gamma_v \right] \vec{v} }
+           { \gamma_v (1 + \frac{\vec{v} \cdot \vec{u}'}{c^2}) } & & \text{\cite{WikipediaVelocityAdditionFormula}} \label{eqn:relVelocityAdd1} \\
+  & = \frac{ \vec{v} + \vec{u}' + \frac{\gamma_v}{\gamma_v+1} (\vec{u}' \times \vec{v}) \times \vec{v} / c^2 }
+           { 1 + \frac{\vec{v} \cdot \vec{u}'}{c^2} } \label{eqn:relVelocityAdd2} \\
+  & = \vec{u}_{\parallel} + \vec{u}_{\perp} \label{eqn:relVelocityAddComponents}
 \end{align}
 where:
 \begin{align}
-\vect{u}_{\parallel}
-  & = \frac{ \vect{v} + \vect{u}'_{\parallel} }{1 + \frac{ \vect{v} \cdot \vect{u}'}{c^2} } \label{eqn:relVelocityAddParallelComponent} \\
-\vect{u}_{\perp}
-  & = \frac{ \vect{u}'_{\perp} }{\gamma_v (1 + \frac{ \vect{v} \cdot \vect{u}'}{c^2} )} \label{eqn:relVelocityAddPerpendicularComponent}
+\vec{u}_{\parallel}
+  & = \frac{ \vec{v} + \vec{u}'_{\parallel} }{1 + \frac{ \vec{v} \cdot \vec{u}'}{c^2} } \label{eqn:relVelocityAddParallelComponent} \\
+\vec{u}_{\perp}
+  & = \frac{ \vec{u}'_{\perp} }{\gamma_v (1 + \frac{ \vec{v} \cdot \vec{u}'}{c^2} )} \label{eqn:relVelocityAddPerpendicularComponent}
 \end{align}
 Notes:
 \begin{itemize}
-\item Formulas for $\vect{u}'_{\parallel}$ and $\vect{u}'_{\perp}$ can
+\item Formulas for $\vec{u}'_{\parallel}$ and $\vec{u}'_{\perp}$ can
   be found in the
   Appendix~\ref{app:decomposeVectorIntoParallelPlusPerpendicular}
 \item $\gamma_v$ has the subscript $v$ to make it explicit that
   $\gamma_v = 1/\sqrt{1-v^2/c^2}$.  $\gamma_v$ is independent of the
   vector $u'$.
 \item The operation $\oplus$ is \emph{not} commutative, i.e.
-  $\vect{u} \oplus \vect{v} = \vect{v} \oplus \vect{u}$ is false,
-  except in a few special cases (e.g. $\vect{u}$ is parallel to
-  $\vect{v}$, or one of them is 0).  Be careful when using $\oplus$ to
+  $\vec{u} \oplus \vec{v} = \vec{v} \oplus \vec{u}$ is false,
+  except in a few special cases (e.g. $\vec{u}$ is parallel to
+  $\vec{v}$, or one of them is 0).  Be careful when using $\oplus$ to
   get the order as it needs to be for the problem at hand.  It is
   especially confusing that some authors use not only other symbols
   besides $\oplus$ for this operation, but some also reverse the order
@@ -2045,25 +2022,25 @@ are equal, using~\eqref{eqn:uPerpendicular}.
 
 Given:
 \begin{itemize}
-\item velocity $\vect{v}$ of inertial frame $S'$ as measured in frame $S$, and
-\item velocity $\vect{u}$ of an object as measured in frame $S$
+\item velocity $\vec{v}$ of inertial frame $S'$ as measured in frame $S$, and
+\item velocity $\vec{u}$ of an object as measured in frame $S$
 \end{itemize}
-we wish to find the velocity $\vect{u}'$ of the object as measured in
+we wish to find the velocity $\vec{u}'$ of the object as measured in
 frame $S'$.
 This can be determined by performing the relativistic velocity
-subtraction of $\vect{v}$ from $\vect{u}$:
+subtraction of $\vec{v}$ from $\vec{u}$:
 \begin{align}
-\vect{u}' = \vect{u} \ominus \vect{v}
-  & = \frac{ \vect{u} - \vect{v} + \frac{\gamma_v}{\gamma_v+1} (\vect{u} \times \vect{v}) \times \vect{v} / c^2 }
-           { 1 - \frac{\vect{u} \cdot \vect{v}}{c^2} } & & \text{\cite{Koczan2021}} \\
-  & = \vect{u}'_{\parallel} + \vect{u}'_{\perp} \label{eqn:relVelocitySubComponents}
+\vec{u}' = \vec{u} \ominus \vec{v}
+  & = \frac{ \vec{u} - \vec{v} + \frac{\gamma_v}{\gamma_v+1} (\vec{u} \times \vec{v}) \times \vec{v} / c^2 }
+           { 1 - \frac{\vec{u} \cdot \vec{v}}{c^2} } & & \text{\cite{Koczan2021}} \\
+  & = \vec{u}'_{\parallel} + \vec{u}'_{\perp} \label{eqn:relVelocitySubComponents}
 \end{align}
 where:
 \begin{align}
-\vect{u}'_{\parallel}
-  & = \frac{ \vect{u}_{\parallel} - \vect{v}}{1 - \frac{ \vect{u} \cdot \vect{v}}{c^2} } \label{eqn:relVelocitySubParallelComponent} \\
-\vect{u}'_{\perp}
-  & = \frac{ \vect{u}_{\perp} }{\gamma_v (1 - \frac{ \vect{u} \cdot \vect{v}}{c^2} )} \label{eqn:relVelocitySubPerpendicularComponent}
+\vec{u}'_{\parallel}
+  & = \frac{ \vec{u}_{\parallel} - \vec{v}}{1 - \frac{ \vec{u} \cdot \vec{v}}{c^2} } \label{eqn:relVelocitySubParallelComponent} \\
+\vec{u}'_{\perp}
+  & = \frac{ \vec{u}_{\perp} }{\gamma_v (1 - \frac{ \vec{u} \cdot \vec{v}}{c^2} )} \label{eqn:relVelocitySubPerpendicularComponent}
 \end{align}
 Equations~\eqref{eqn:relVelocitySubParallelComponent}
 and~\eqref{eqn:relVelocitySubPerpendicularComponent}
@@ -2078,29 +2055,29 @@ The table below summarizes some identities true for 1-dimensional and
 \cline{1-3}
 Identity & True in 1-d? & True in 3-d?
 \\ \cline{1-3}
-$\vect{a} \oplus 0 = 0 \oplus \vect{a} = \vect{a}$ & yes & yes
+$\vec{a} \oplus 0 = 0 \oplus \vec{a} = \vec{a}$ & yes & yes
 \\ \cline{1-3}
-$\vect{a} \ominus \vect{b} = (-\vect{b}) \oplus \vect{a}$ & yes & yes
+$\vec{a} \ominus \vec{b} = (-\vec{b}) \oplus \vec{a}$ & yes & yes
 \\ \cline{1-3}
-$\vect{a} \oplus (-\vect{a}) = (-\vect{a}) \oplus \vect{a} = 0$ & yes & yes
+$\vec{a} \oplus (-\vec{a}) = (-\vec{a}) \oplus \vec{a} = 0$ & yes & yes
 \\ \cline{1-3}
-$0 \ominus \vect{b} = -\vect{b}$ & yes & yes
+$0 \ominus \vec{b} = -\vec{b}$ & yes & yes
 \\ \cline{1-3}
-$(-\vect{a}) \oplus (-\vect{b}) = -(\vect{a} \oplus \vect{b})$ & yes & yes  TODO: Reference to proof
+$(-\vec{a}) \oplus (-\vec{b}) = -(\vec{a} \oplus \vec{b})$ & yes & yes  TODO: Reference to proof
 \\ \cline{1-3}
-$(\vect{a} \oplus \vect{b}) \ominus \vect{a} = \vect{b}$ & yes & yes (Lemma~\ref{lem:3d-relplusminus1-holds})
+$(\vec{a} \oplus \vec{b}) \ominus \vec{a} = \vec{b}$ & yes & yes (Lemma~\ref{lem:3d-relplusminus1-holds})
 \\ \cline{1-3}
-$\vect{a} \oplus (\vect{b} \ominus \vect{a}) = \vect{b}$ & yes & yes (nearly identical to Lemma~\ref{lem:3d-relplusminus1-holds})
+$\vec{a} \oplus (\vec{b} \ominus \vec{a}) = \vec{b}$ & yes & yes (nearly identical to Lemma~\ref{lem:3d-relplusminus1-holds})
 \\ \cline{1-3}
-$|\vect{a} \oplus \vect{b}| = c$ if $|\vect{a}|=c$ or $|\vect{b}|=c$ & yes & yes (Lemma~\ref{lem:magVplusC})
+$|\vec{a} \oplus \vec{b}| = c$ if $|\vec{a}|=c$ or $|\vec{b}|=c$ & yes & yes (Lemma~\ref{lem:magVplusC})
 \\ \cline{1-3}
-$\vect{a} \oplus \vect{b} = \vect{b} \oplus \vect{a}$ & yes & no, but $|\vect{a} \oplus \vect{b}| = |\vect{b} \oplus \vect{a}|$ is true (Lemma~\ref{lem:magnitudeRelVecPlusMinus})
+$\vec{a} \oplus \vec{b} = \vec{b} \oplus \vec{a}$ & yes & no, but $|\vec{a} \oplus \vec{b}| = |\vec{b} \oplus \vec{a}|$ is true (Lemma~\ref{lem:magnitudeRelVecPlusMinus})
 \\ \cline{1-3}
-$\vect{a} \ominus \vect{b} = -(\vect{b} \ominus \vect{a})$ & yes & no, but $|\vect{a} \ominus \vect{b}|=|\vect{b} \ominus \vect{a}|$ is true (Lemma~\ref{lem:magnitudeRelVecPlusMinus})
+$\vec{a} \ominus \vec{b} = -(\vec{b} \ominus \vec{a})$ & yes & no, but $|\vec{a} \ominus \vec{b}|=|\vec{b} \ominus \vec{a}|$ is true (Lemma~\ref{lem:magnitudeRelVecPlusMinus})
 \\ \cline{1-3}
-$(\vect{a} \oplus \vect{b}) \oplus \vect{d} = \vect{a} \oplus (\vect{b} \oplus \vect{d})$ & yes & no
+$(\vec{a} \oplus \vec{b}) \oplus \vec{d} = \vec{a} \oplus (\vec{b} \oplus \vec{d})$ & yes & no
 \\ \cline{1-3}
-$k(\vect{a} \oplus \vect{b}) = (k\vect{a}) \oplus (k\vect{b})$ & no & no  TODO: Add counterexample
+$k(\vec{a} \oplus \vec{b}) = (k\vec{a}) \oplus (k\vec{b})$ & no & no  TODO: Add counterexample
 \\ \cline{1-3}
 \end{tabularx}
 \end{center}
@@ -2111,72 +2088,72 @@ are 1-dimensional along the line parallel to $\hatvec{d}$, and all 1-d
 identities above apply to that subset of 3-d velocity vectors.
 
 
-\subsubsection{Decomposing vector $\vect{u}$ into components parallel and perpendicular to vector $\vect{v}$}
+\subsubsection{Decomposing vector $\vec{u}$ into components parallel and perpendicular to vector $\vec{v}$}
 \label{app:decomposeVectorIntoParallelPlusPerpendicular}
 
-Sometimes it can be useful to take vectors $\vect{u}$ and $\vect{v}$,
-and express $\vect{u}$ as a sum of two vectors $\vect{u}_{\parallel}$
-and $\vect{u}_{\perp}$ that satisfy these conditions:
+Sometimes it can be useful to take vectors $\vec{u}$ and $\vec{v}$,
+and express $\vec{u}$ as a sum of two vectors $\vec{u}_{\parallel}$
+and $\vec{u}_{\perp}$ that satisfy these conditions:
 \begin{itemize}
-\item $\vect{u} = \vect{u}_{\parallel} + \vect{u}_{\perp}$
-\item $\vect{u}_{\parallel}$ is parallel to $\vect{v}$.
-\item $\vect{u}_{\perp}$ is perpendicular to $\vect{v}$,
-  i.e. $\vect{u}_{\perp} \cdot \vect{v} = 0$.
+\item $\vec{u} = \vec{u}_{\parallel} + \vec{u}_{\perp}$
+\item $\vec{u}_{\parallel}$ is parallel to $\vec{v}$.
+\item $\vec{u}_{\perp}$ is perpendicular to $\vec{v}$,
+  i.e. $\vec{u}_{\perp} \cdot \vec{v} = 0$.
 \end{itemize}
 
-The direction of $\vect{u}_{\parallel}$ is parallel to $\vect{v}$.
-The magnitude of $\vect{u}_{\parallel}$ is the portion of $\vect{u}$'s
-magnitude that is parallel to $\vect{v}$, which is $u \cos \theta$,
-where $\theta$ is the angle between $\vect{u}$ and $\vect{v}$.
+The direction of $\vec{u}_{\parallel}$ is parallel to $\vec{v}$.
+The magnitude of $\vec{u}_{\parallel}$ is the portion of $\vec{u}$'s
+magnitude that is parallel to $\vec{v}$, which is $u \cos \theta$,
+where $\theta$ is the angle between $\vec{u}$ and $\vec{v}$.
 \begin{align}
-\vect{u}_{\parallel}
-  & = (\text{unit vector in direction of $\vect{v}$})(\text{magnitude of $\vect{u}_{\parallel}$}) \nonumber \\
-  & = (\frac{\vect{v}}{v}) (u \cos \theta) \nonumber \\
-  & = (\frac{\vect{v}}{v}) (u \frac{\vect{u} \cdot \vect{v}}{uv}) & & \text{$\vect{u} \cdot \vect{v} = uv \cos \theta$} \nonumber \\
-\vect{u}_{\parallel}
-  & = \frac{\vect{u} \cdot \vect{v}}{v^2} \vect{v} & & \text{algebra} \label{eqn:uParallel}
+\vec{u}_{\parallel}
+  & = (\text{unit vector in direction of $\vec{v}$})(\text{magnitude of $\vec{u}_{\parallel}$}) \nonumber \\
+  & = (\frac{\vec{v}}{v}) (u \cos \theta) \nonumber \\
+  & = (\frac{\vec{v}}{v}) (u \frac{\vec{u} \cdot \vec{v}}{uv}) & & \text{$\vec{u} \cdot \vec{v} = uv \cos \theta$} \nonumber \\
+\vec{u}_{\parallel}
+  & = \frac{\vec{u} \cdot \vec{v}}{v^2} \vec{v} & & \text{algebra} \label{eqn:uParallel}
 \end{align}
 
 These well-known vector equation turns out to be useful in finding an
-equation for $\vect{u}_{\perp}$ in other forms:
+equation for $\vec{u}_{\perp}$ in other forms:
 \begin{align}
-\vect{a} \times (\vect{b} \times \vect{c}) & = \vect{b} (\vect{a} \cdot \vect{c}) - \vect{c} (\vect{a} \cdot \vect{b}) \label{eqn:baccabIdentity} \\
-\vect{a} \times \vect{b} & = - (\vect{b} \times \vect{a}) \label{eqn:AnticommutativityOfVectorCrossProduct} \\
-k (\vect{a} \times \vect{b}) & = \vect{a} \times (k \vect{b}) & \text{for any real $k$} \label{eqn:DistributeScalarMultiplicationOverVectorCrossProduct}
+\vec{a} \times (\vec{b} \times \vec{c}) & = \vec{b} (\vec{a} \cdot \vec{c}) - \vec{c} (\vec{a} \cdot \vec{b}) \label{eqn:baccabIdentity} \\
+\vec{a} \times \vec{b} & = - (\vec{b} \times \vec{a}) \label{eqn:AnticommutativityOfVectorCrossProduct} \\
+k (\vec{a} \times \vec{b}) & = \vec{a} \times (k \vec{b}) & \text{for any real $k$} \label{eqn:DistributeScalarMultiplicationOverVectorCrossProduct}
 \end{align}
 
 From those we can derive:
 \begin{lemma}
 \label{lem:VectorIdentityUsefulForPerpendicularComponent}
-For all vectors $\vect{u}, \vect{v}$:
+For all vectors $\vec{u}, \vec{v}$:
 \begin{equation}
-(\vect{u} \times \vect{v}) \times \vect{v} = (\vect{u} \cdot \vect{v}) \vect{v} - v^2 \vect{u} \label{eqn:2CrossProductsIdentity}
+(\vec{u} \times \vec{v}) \times \vec{v} = (\vec{u} \cdot \vec{v}) \vec{v} - v^2 \vec{u} \label{eqn:2CrossProductsIdentity}
 \end{equation}
 \end{lemma}
 
 \begin{proof}
 \begin{align*}
-(\vect{u} \times \vect{v}) \times \vect{v}
-  & = - (\vect{v} \times (\vect{u} \times \vect{v})) & & \text{Eqn.~\eqref{eqn:AnticommutativityOfVectorCrossProduct}} \\
-  & = - (\vect{v} \times (- (\vect{v} \times \vect{u}))) & & \text{Eqn.~\eqref{eqn:AnticommutativityOfVectorCrossProduct}} \\
-  & = \vect{v} \times (\vect{v} \times \vect{u}) & & \text{Eqn.~\eqref{eqn:DistributeScalarMultiplicationOverVectorCrossProduct}} \\
-  & = \vect{v} (\vect{v} \cdot \vect{u}) - \vect{u} (\vect{v} \cdot \vect{v}) & & \text{Eqn.~\eqref{eqn:baccabIdentity}} \\
-  & = (\vect{u} \cdot \vect{v}) \vect{v} - v^2 \vect{u} & & \text{commutativity of $\cdot$, $\vect{v} \cdot \vect{v} = v^2$} 
+(\vec{u} \times \vec{v}) \times \vec{v}
+  & = - (\vec{v} \times (\vec{u} \times \vec{v})) & & \text{Eqn.~\eqref{eqn:AnticommutativityOfVectorCrossProduct}} \\
+  & = - (\vec{v} \times (- (\vec{v} \times \vec{u}))) & & \text{Eqn.~\eqref{eqn:AnticommutativityOfVectorCrossProduct}} \\
+  & = \vec{v} \times (\vec{v} \times \vec{u}) & & \text{Eqn.~\eqref{eqn:DistributeScalarMultiplicationOverVectorCrossProduct}} \\
+  & = \vec{v} (\vec{v} \cdot \vec{u}) - \vec{u} (\vec{v} \cdot \vec{v}) & & \text{Eqn.~\eqref{eqn:baccabIdentity}} \\
+  & = (\vec{u} \cdot \vec{v}) \vec{v} - v^2 \vec{u} & & \text{commutativity of $\cdot$, $\vec{v} \cdot \vec{v} = v^2$} 
 \end{align*}
 \end{proof}
 
 Divide both sides of Equation~\eqref{eqn:2CrossProductsIdentity} by
 $v^2$ and rearrange a bit to get:
 \begin{equation}
-\frac{(\vect{u} \cdot \vect{v})}{v^2} \vect{v} = \frac{1}{v^2} (\vect{u} \times \vect{v}) \times \vect{v} + \vect{u} \label{eqn:2CrossProductsIdentityRearranged}
+\frac{(\vec{u} \cdot \vec{v})}{v^2} \vec{v} = \frac{1}{v^2} (\vec{u} \times \vec{v}) \times \vec{v} + \vec{u} \label{eqn:2CrossProductsIdentityRearranged}
 \end{equation}
 \begin{align}
-\vect{u} & = \vect{u}_{\parallel} + \vect{u}_{\perp} \nonumber \\
-\vect{u}_{\perp}
-  & = \vect{u} - \vect{u}_{\parallel} & & \text{algebra} \nonumber \\
-  & = \vect{u} - \frac{\vect{u} \cdot \vect{v}}{v^2} \vect{v} & & \text{Eqn.~\eqref{eqn:uParallel}} \nonumber \\
-  & = \vect{u} - (\frac{1}{v^2} (\vect{u} \times \vect{v}) \times \vect{v} + \vect{u}) & & \text{Eqn.~\eqref{eqn:2CrossProductsIdentityRearranged}} \nonumber \\\vect{u}_{\perp}
-  & = - \frac{1}{v^2} (\vect{u} \times \vect{v}) \times \vect{v} & & \text{algebra} \label{eqn:uPerpendicular}
+\vec{u} & = \vec{u}_{\parallel} + \vec{u}_{\perp} \nonumber \\
+\vec{u}_{\perp}
+  & = \vec{u} - \vec{u}_{\parallel} & & \text{algebra} \nonumber \\
+  & = \vec{u} - \frac{\vec{u} \cdot \vec{v}}{v^2} \vec{v} & & \text{Eqn.~\eqref{eqn:uParallel}} \nonumber \\
+  & = \vec{u} - (\frac{1}{v^2} (\vec{u} \times \vec{v}) \times \vec{v} + \vec{u}) & & \text{Eqn.~\eqref{eqn:2CrossProductsIdentityRearranged}} \nonumber \\\vec{u}_{\perp}
+  & = - \frac{1}{v^2} (\vec{u} \times \vec{v}) \times \vec{v} & & \text{algebra} \label{eqn:uPerpendicular}
 \end{align}
 
 
@@ -2206,20 +2183,20 @@ in this section).  The Wikipedia article calls the order of operands
 
 The equation from Mocanu on the Wikipedia page is this:
 \begin{equation}
-\vect{u} \oplus \vect{v} = \frac{1}{1+\frac{\vect{u}\cdot\vect{v}}{c^2}} \left[ \vect{v} + \vect{u} + \frac{1}{c^2} \frac{\gamma_u}{\gamma_u+1} \vect{u} \times (\vect{u} \times \vect{v}) \right] \label{eqn:RelVelAddMocanu1992}
+\vec{u} \oplus \vec{v} = \frac{1}{1+\frac{\vec{u}\cdot\vec{v}}{c^2}} \left[ \vec{v} + \vec{u} + \frac{1}{c^2} \frac{\gamma_u}{\gamma_u+1} \vec{u} \times (\vec{u} \times \vec{v}) \right] \label{eqn:RelVelAddMocanu1992}
 \end{equation}
 To make it easier to compare this equation against
 Equation~\eqref{eqn:relVelocityAdd2}, simultaneously substitute
-$\vect{u}$ with $\vect{v}$, and $\vect{v}$ with $\vect{u'}$:
+$\vec{u}$ with $\vec{v}$, and $\vec{v}$ with $\vec{u'}$:
 \begin{equation*}
-\vect{v} \oplus \vect{u}' = \frac{1}{1+\frac{\vect{v}\cdot\vect{u}'}{c^2}} \left[ \vect{u}' + \vect{v} + \frac{1}{c^2} \frac{\gamma_v}{\gamma_v+1} \vect{v} \times (\vect{v} \times \vect{u}') \right]
+\vec{v} \oplus \vec{u}' = \frac{1}{1+\frac{\vec{v}\cdot\vec{u}'}{c^2}} \left[ \vec{u}' + \vec{v} + \frac{1}{c^2} \frac{\gamma_v}{\gamma_v+1} \vec{v} \times (\vec{v} \times \vec{u}') \right]
 \end{equation*}
-Then replace $\vect{v} \times (\vect{v} \times \vect{u}')$
-with $(\vect{u}' \times \vect{v}) \times \vect{v}$,
+Then replace $\vec{v} \times (\vec{v} \times \vec{u}')$
+with $(\vec{u}' \times \vec{v}) \times \vec{v}$,
 which equal each other as can be seen in the proof of
 Lemma~\ref{lem:VectorIdentityUsefulForPerpendicularComponent}:
 \begin{equation*}
-\vect{v} \oplus \vect{u}' = \frac{1}{1+\frac{\vect{v}\cdot\vect{u}'}{c^2}} \left[ \vect{u}' + \vect{v} + \frac{1}{c^2} \frac{\gamma_v}{\gamma_v+1} (\vect{u}' \times \vect{v}) \times \vect{v}) \right]
+\vec{v} \oplus \vec{u}' = \frac{1}{1+\frac{\vec{v}\cdot\vec{u}'}{c^2}} \left[ \vec{u}' + \vec{v} + \frac{1}{c^2} \frac{\gamma_v}{\gamma_v+1} (\vec{u}' \times \vec{v}) \times \vec{v}) \right]
 \end{equation*}
 It should now be obvious that this is the same as
 Equation~\eqref{eqn:relVelocityAdd2}.
@@ -2231,9 +2208,9 @@ $\ast$ instead of $\oplus$.
 The form of equation used by Sexl and Urbantke~\cite{SexlUrbantke2012}
 is:
 \begin{equation}
-\vect{w} \circ \vect{v} = \frac{1}{1+\frac{\vect{v}\cdot\vect{w}}{c^2}} \left[ \frac{\vect{w}}{\gamma_v} + \vect{v} + \frac{1}{c^2} \frac{\gamma_v}{\gamma_v+1} (\vect{w} \cdot \vect{v}) \vect{v} \right] \label{eqn:RelVelAddSexlUrbantke2001}
+\vec{w} \circ \vec{v} = \frac{1}{1+\frac{\vec{v}\cdot\vec{w}}{c^2}} \left[ \frac{\vec{w}}{\gamma_v} + \vec{v} + \frac{1}{c^2} \frac{\gamma_v}{\gamma_v+1} (\vec{w} \cdot \vec{v}) \vec{v} \right] \label{eqn:RelVelAddSexlUrbantke2001}
 \end{equation}
-The right hand side takes only replacing $\vect{w}$ with $\vect{u}'$
+The right hand side takes only replacing $\vec{w}$ with $\vec{u}'$
 and little bit of algebra to show that it is equal to
 Equation~\eqref{eqn:relVelocityAdd1}.
 
@@ -2242,10 +2219,10 @@ Equation~\eqref{eqn:relVelocityAdd1}.
 \label{app:3drelvelocity-identities}
 
 I was able to get Mathematica to confirm that
-for all vectors $\vect{u}$, $\vect{v}$:
+for all vectors $\vec{u}$, $\vec{v}$:
 \begin{align}
-(\vect{u} \oplus \vect{v}) \ominus \vect{u} & = \vect{v} \label{eqn:relplusminus1} \\
-\vect{u} \oplus (\vect{v} \ominus \vect{u}) & = \vect{v} \label{eqn:relplusminus2}
+(\vec{u} \oplus \vec{v}) \ominus \vec{u} & = \vec{v} \label{eqn:relplusminus1} \\
+\vec{u} \oplus (\vec{v} \ominus \vec{u}) & = \vec{v} \label{eqn:relplusminus2}
 \end{align}
 We will prove Equation~\eqref{eqn:relplusminus1} below.
 We will not prove Equation~\eqref{eqn:relplusminus2} here --
@@ -2253,47 +2230,47 @@ its proof is nearly identical to the one below.
 
 \begin{lemma}
 \label{lem:3d-relplusminus1-holds}
-For all 3-d velocities $\vect{u}$ and $\vect{v}$ with
-$|\vect{u}| \leq c$ and $|\vect{v}| \leq c$,
-$(\vect{u} \oplus \vect{v}) \ominus \vect{u} = \vect{v}$.
+For all 3-d velocities $\vec{u}$ and $\vec{v}$ with
+$|\vec{u}| \leq c$ and $|\vec{v}| \leq c$,
+$(\vec{u} \oplus \vec{v}) \ominus \vec{u} = \vec{v}$.
 \end{lemma}
 
 \begin{proof}
-Let $K_{-} = 1 - \frac{(\vect{u} \oplus \vect{v}) \cdot \vect{u}}{c^2}$
-and $K_{+} = 1 + \frac{\vect{u} \cdot \vect{v}}{c^2}$.
+Let $K_{-} = 1 - \frac{(\vec{u} \oplus \vec{v}) \cdot \vec{u}}{c^2}$
+and $K_{+} = 1 + \frac{\vec{u} \cdot \vec{v}}{c^2}$.
 Then:
 \begin{align}
-(\vect{u} \oplus \vect{v}) \ominus \vect{u}
-  & = \frac{(\vect{u} \oplus \vect{v})_{\parallel} - \vect{u}}{K_{-}} + \frac{(\vect{u} \oplus \vect{v})_{\perp}}{\gamma_u K_{-}} & & \text{Eqns.~\eqref{eqn:relVelocitySubComponents},~\eqref{eqn:relVelocitySubParallelComponent}, and~\eqref{eqn:relVelocitySubPerpendicularComponent} } \nonumber \\
-  & = \frac{\frac{\vect{u} + \vect{v}_{\parallel}}{K_{+}} - \vect{u}}{K_{-}} + \frac{\frac{\vect{v}_{\perp}}{\gamma_u K_{+}}}{\gamma_u K_{-}} & & \text{Eqns.~\eqref{eqn:relVelocityAddParallelComponent} and~\eqref{eqn:relVelocityAddPerpendicularComponent} } \nonumber \\
-  & = \frac{1}{K_{+}K_{-}} \left[ \vect{u} + \vect{v}_{\parallel} - K_{+} \vect{u} + \frac{\vect{v}_{\perp}}{\gamma_u^2} \right] & & \text{algebra} \nonumber \\
-  & = \frac{1}{K_{+}K_{-}} \left[ \vect{u} + \vect{v}_{\parallel} - (1 + \frac{\vect{u} \cdot \vect{v}}{c^2}) \vect{u} + \frac{\vect{v}_{\perp}}{\gamma_u^2} \right] & & \text{substitute $K_{+}$ with its value in one place} \nonumber \\
-  & = \frac{1}{K_{+}K_{-}} \left[ \vect{v}_{\parallel} - \frac{\vect{u} \cdot \vect{v}}{c^2} \vect{u} + \frac{\vect{v}_{\perp}}{\gamma_u^2} \right] & & \text{algebra} \nonumber
+(\vec{u} \oplus \vec{v}) \ominus \vec{u}
+  & = \frac{(\vec{u} \oplus \vec{v})_{\parallel} - \vec{u}}{K_{-}} + \frac{(\vec{u} \oplus \vec{v})_{\perp}}{\gamma_u K_{-}} & & \text{Eqns.~\eqref{eqn:relVelocitySubComponents},~\eqref{eqn:relVelocitySubParallelComponent}, and~\eqref{eqn:relVelocitySubPerpendicularComponent} } \nonumber \\
+  & = \frac{\frac{\vec{u} + \vec{v}_{\parallel}}{K_{+}} - \vec{u}}{K_{-}} + \frac{\frac{\vec{v}_{\perp}}{\gamma_u K_{+}}}{\gamma_u K_{-}} & & \text{Eqns.~\eqref{eqn:relVelocityAddParallelComponent} and~\eqref{eqn:relVelocityAddPerpendicularComponent} } \nonumber \\
+  & = \frac{1}{K_{+}K_{-}} \left[ \vec{u} + \vec{v}_{\parallel} - K_{+} \vec{u} + \frac{\vec{v}_{\perp}}{\gamma_u^2} \right] & & \text{algebra} \nonumber \\
+  & = \frac{1}{K_{+}K_{-}} \left[ \vec{u} + \vec{v}_{\parallel} - (1 + \frac{\vec{u} \cdot \vec{v}}{c^2}) \vec{u} + \frac{\vec{v}_{\perp}}{\gamma_u^2} \right] & & \text{substitute $K_{+}$ with its value in one place} \nonumber \\
+  & = \frac{1}{K_{+}K_{-}} \left[ \vec{v}_{\parallel} - \frac{\vec{u} \cdot \vec{v}}{c^2} \vec{u} + \frac{\vec{v}_{\perp}}{\gamma_u^2} \right] & & \text{algebra} \nonumber
 \end{align}
 Recall that
-$\vect{v}_{\parallel} = \frac{\vect{u} \cdot \vect{v}}{u^2} \vect{u}$
+$\vec{v}_{\parallel} = \frac{\vec{u} \cdot \vec{v}}{u^2} \vec{u}$
 (Equation~\eqref{eqn:uParallel}), so
-$(\vect{u} \cdot \vect{v}) \vect{u} = u^2 \vect{v}_{\parallel}$.
+$(\vec{u} \cdot \vec{v}) \vec{u} = u^2 \vec{v}_{\parallel}$.
 Substituting the right hand side for the left where it appears
 in the equation above:
 \begin{align}
-  & = \frac{1}{K_{+}K_{-}} \left[ \vect{v}_{\parallel} - \frac{u^2}{c^2} \vect{v}_{\parallel} + \frac{\vect{v}_{\perp}}{\gamma_u^2} \right] & & \text{substitution} \nonumber \\
-  & = \frac{1}{K_{+}K_{-}} \left[ (1-\beta_u^2) \vect{v}_{\parallel} + (1-\beta_u^2)\vect{v}_{\perp} \right] & & \text{algebra, $\beta_u = u/c$, $1/\gamma_u^2 = (1-\beta_u^2)$} \nonumber \\
-  & = \frac{1}{K_{+}K_{-}} (1-\beta_u^2) \vect{v} & & \text{algebra, $\vect{v}_{\parallel} + \vect{v}_{\perp} = \vect{v}$} \label{eqn:penultimateResult}
+  & = \frac{1}{K_{+}K_{-}} \left[ \vec{v}_{\parallel} - \frac{u^2}{c^2} \vec{v}_{\parallel} + \frac{\vec{v}_{\perp}}{\gamma_u^2} \right] & & \text{substitution} \nonumber \\
+  & = \frac{1}{K_{+}K_{-}} \left[ (1-\beta_u^2) \vec{v}_{\parallel} + (1-\beta_u^2)\vec{v}_{\perp} \right] & & \text{algebra, $\beta_u = u/c$, $1/\gamma_u^2 = (1-\beta_u^2)$} \nonumber \\
+  & = \frac{1}{K_{+}K_{-}} (1-\beta_u^2) \vec{v} & & \text{algebra, $\vec{v}_{\parallel} + \vec{v}_{\perp} = \vec{v}$} \label{eqn:penultimateResult}
 \end{align}
 Now to simplify $K_{+}K_{-}$:
 \begin{align*}
 K_{+}K_{-}
-  & = K_{+} \left( 1 - \frac{(\vect{u} \oplus \vect{v}) \cdot \vect{u}}{c^2} \right) & & \text{defn of $K_{-}$} \\
-  & = K_{+} \left( 1 - \frac{ (\frac{\vect{u} + \vect{v}_{\parallel}}{K_{+}}) \cdot \vect{u}}{c^2} \right) & & \text{only need parallel part of $(\vect{u} \oplus \vect{v})$ because of dot product with $\vect{u}$} \\
-  & = K_{+} \left( 1 - \frac{ u^2 + \vect{u} \cdot \vect{v}_{\parallel}}{c^2 K_{+}}) \right) & & \text{algebra} \\
-  & = K_{+} - \frac{u^2}{c^2} - \frac{\vect{u} \cdot \vect{v}_{\parallel}}{c^2} & & \text{algebra} \\
-  & = 1 + \frac{\vect{u} \cdot \vect{v}}{c^2} - \beta_u^2 - \frac{\vect{u} \cdot \vect{v}_{\parallel}}{c^2} & & \text{defn. of $K_{+}$, $\beta_u=u/c$} \\
-  & = 1 - \beta_u^2 & & \text{defn. of $\vect{v}_{\parallel}$ means $\vect{u} \cdot \vect{v}_{\parallel} = \vect{u} \cdot \vect{v}$}
+  & = K_{+} \left( 1 - \frac{(\vec{u} \oplus \vec{v}) \cdot \vec{u}}{c^2} \right) & & \text{defn of $K_{-}$} \\
+  & = K_{+} \left( 1 - \frac{ (\frac{\vec{u} + \vec{v}_{\parallel}}{K_{+}}) \cdot \vec{u}}{c^2} \right) & & \text{only need parallel part of $(\vec{u} \oplus \vec{v})$ because of dot product with $\vec{u}$} \\
+  & = K_{+} \left( 1 - \frac{ u^2 + \vec{u} \cdot \vec{v}_{\parallel}}{c^2 K_{+}}) \right) & & \text{algebra} \\
+  & = K_{+} - \frac{u^2}{c^2} - \frac{\vec{u} \cdot \vec{v}_{\parallel}}{c^2} & & \text{algebra} \\
+  & = 1 + \frac{\vec{u} \cdot \vec{v}}{c^2} - \beta_u^2 - \frac{\vec{u} \cdot \vec{v}_{\parallel}}{c^2} & & \text{defn. of $K_{+}$, $\beta_u=u/c$} \\
+  & = 1 - \beta_u^2 & & \text{defn. of $\vec{v}_{\parallel}$ means $\vec{u} \cdot \vec{v}_{\parallel} = \vec{u} \cdot \vec{v}$}
 \end{align*}
 Substituting this result for $K_{+}K_{-}$ into
 Equation~\eqref{eqn:penultimateResult} we have shown that
-$(\vect{u} \oplus \vect{v}) \ominus \vect{u} = \vect{v}$.
+$(\vec{u} \oplus \vec{v}) \ominus \vec{u} = \vec{v}$.
 \end{proof}
 
 
@@ -2328,30 +2305,30 @@ mentioned earlier.
 
 \begin{lemma}
 \label{lem:magnitudeRelVecPlus1}
-Given vectors $\vect{v}$ and $\vect{u}$
+Given vectors $\vec{v}$ and $\vec{u}$
 with angle $\theta$ between them,
 the following equations are true:
 \begin{align}
-|\vect{v} \oplus \vect{u}|
+|\vec{v} \oplus \vec{u}|
   & = \frac{1}{K} \sqrt{(v + u \cos \theta)^2 + \frac{u^2 \sin^2 \theta}{\gamma_v^2}} \label{eqn:lemmavplusupart1} \\
-|\vect{v} \oplus \vect{u}|
-  & = \frac{1}{K} \sqrt{|\vect{v} + \vect{u}|^2 - \frac{v^2 u^2 \sin^2 \theta}{c^2}} \label{eqn:lemmavplusupart3}
+|\vec{v} \oplus \vec{u}|
+  & = \frac{1}{K} \sqrt{|\vec{v} + \vec{u}|^2 - \frac{v^2 u^2 \sin^2 \theta}{c^2}} \label{eqn:lemmavplusupart3}
 \end{align}
 where:
 \begin{equation}
 \gamma_v = \frac{1}{\sqrt{1-v^2/c^2}}  \qquad
-K = 1 + \frac{\vect{v} \cdot \vect{u}}{c^2}
+K = 1 + \frac{\vec{v} \cdot \vec{u}}{c^2}
 \end{equation}
 \end{lemma}
 
 \begin{proof}
 \begin{align*}
-|\vect{v} \oplus \vect{u}|^2
-  & = (\vect{v} \oplus \vect{u}) \cdot (\vect{v} \oplus \vect{u}) \\
-  & = (\frac{ \vect{v} + \vect{u}_{\parallel} }{K} + \frac{\vect{u}_{\perp}}{\gamma_v K}) \cdot (\frac{ \vect{v} + \vect{u}_{\parallel} }{K} + \frac{\vect{u}_{\perp}}{\gamma_v K}) & & \text{defn. of $\vect{v} \oplus \vect{u}$} \\
-  & = \frac{1}{K^2} \left[ (\vect{v} + \vect{u}_{\parallel}) \cdot (\vect{v} + \vect{u}_{\parallel}) + \frac{1}{\gamma_v^2} (\vect{u}_{\perp} \cdot \vect{u}_{\perp}) \right] & & \text{other partial products are 0} \\
-  & = \frac{1}{K^2} \left[ |\vect{v} + \vect{u}_{\parallel}|^2 + \frac{u_{\perp}^2}{\gamma_v^2} \right] & & \text{algebra} \\
-  & = \frac{1}{K^2} \left[ (v + u \cos \theta)^2 + \frac{u^2 \sin^2 \theta}{\gamma_v^2} \right] & & \text{$|\vect{u}_{\parallel}| = u \cos \theta$, $|\vect{u}_{\perp}| = u \sin \theta$}
+|\vec{v} \oplus \vec{u}|^2
+  & = (\vec{v} \oplus \vec{u}) \cdot (\vec{v} \oplus \vec{u}) \\
+  & = (\frac{ \vec{v} + \vec{u}_{\parallel} }{K} + \frac{\vec{u}_{\perp}}{\gamma_v K}) \cdot (\frac{ \vec{v} + \vec{u}_{\parallel} }{K} + \frac{\vec{u}_{\perp}}{\gamma_v K}) & & \text{defn. of $\vec{v} \oplus \vec{u}$} \\
+  & = \frac{1}{K^2} \left[ (\vec{v} + \vec{u}_{\parallel}) \cdot (\vec{v} + \vec{u}_{\parallel}) + \frac{1}{\gamma_v^2} (\vec{u}_{\perp} \cdot \vec{u}_{\perp}) \right] & & \text{other partial products are 0} \\
+  & = \frac{1}{K^2} \left[ |\vec{v} + \vec{u}_{\parallel}|^2 + \frac{u_{\perp}^2}{\gamma_v^2} \right] & & \text{algebra} \\
+  & = \frac{1}{K^2} \left[ (v + u \cos \theta)^2 + \frac{u^2 \sin^2 \theta}{\gamma_v^2} \right] & & \text{$|\vec{u}_{\parallel}| = u \cos \theta$, $|\vec{u}_{\perp}| = u \sin \theta$}
 \end{align*}
 Taking the square root of both sides proves
 Equation~\eqref{eqn:lemmavplusupart1}.
@@ -2359,8 +2336,8 @@ Continuing with our derivation we get:
 \begin{align*}
   & = \frac{1}{K^2} \left[ v^2 + 2vu \cos \theta + u^2 \cos^2 \theta + u^2 \sin^2 \theta - \beta_v^2 u^2 \sin^2 \theta \right] & & \text{algebra, $1/\gamma_v^2 = (1-\beta_v^2)$} \\
   & = \frac{1}{K^2} \left[ v^2 + 2vu \cos \theta + u^2 - \beta_v^2 u^2 \sin^2 \theta \right] & & \text{$\sin^2 \theta + \cos^2 \theta = 1$} \\
-  & = \frac{1}{K^2} \left[ |\vect{v} + \vect{u}|^2 - \beta_v^2 u^2 \sin^2 \theta \right] & & \text{algebra} \\
-  & = \frac{1}{K^2} \left[ |\vect{v} + \vect{u}|^2 - \frac{v^2 u^2 \sin^2 \theta}{c^2} \right] & & \text{$\beta_v = v/c$}
+  & = \frac{1}{K^2} \left[ |\vec{v} + \vec{u}|^2 - \beta_v^2 u^2 \sin^2 \theta \right] & & \text{algebra} \\
+  & = \frac{1}{K^2} \left[ |\vec{v} + \vec{u}|^2 - \frac{v^2 u^2 \sin^2 \theta}{c^2} \right] & & \text{$\beta_v = v/c$}
 \end{align*}
 Taking the square root of both sides proves
 Equation~\eqref{eqn:lemmavplusupart3}.
@@ -2368,19 +2345,19 @@ Equation~\eqref{eqn:lemmavplusupart3}.
 
 \begin{lemma}
 \label{lem:magnitudeRelVecMinus1}
-Given vectors $\vect{v}$ and $\vect{u}$
+Given vectors $\vec{v}$ and $\vec{u}$
 with angle $\theta$ between them,
 the following equations are true:
 \begin{align}
-|\vect{v} \ominus \vect{u}|
+|\vec{v} \ominus \vec{u}|
   & = \frac{1}{K} \sqrt{(v \cos \theta - u)^2 + \frac{v^2 \sin^2 \theta}{\gamma_u^2}} \label{eqn:lemmavminusupart1} \\
-|\vect{v} \ominus \vect{u}|
-  & = \frac{1}{K} \sqrt{|\vect{v} - \vect{u}|^2 - \frac{v^2 u^2 \sin^2 \theta}{c^2}} \label{eqn:lemmavminusupart3}
+|\vec{v} \ominus \vec{u}|
+  & = \frac{1}{K} \sqrt{|\vec{v} - \vec{u}|^2 - \frac{v^2 u^2 \sin^2 \theta}{c^2}} \label{eqn:lemmavminusupart3}
 \end{align}
 where:
 \begin{equation}
 \gamma_u = \frac{1}{\sqrt{1-u^2/c^2}}  \qquad
-K = 1 - \frac{\vect{v} \cdot \vect{u}}{c^2} \nonumber
+K = 1 - \frac{\vec{v} \cdot \vec{u}}{c^2} \nonumber
 \end{equation}
 \end{lemma}
 
@@ -2391,17 +2368,17 @@ to the proof of Lemma~\ref{lem:magnitudeRelVecPlus1}.
 
 \begin{lemma}
 \label{lem:magnitudeRelVecPlusMinus}
-Given vectors $\vect{u}$ and $\vect{v}$:
+Given vectors $\vec{u}$ and $\vec{v}$:
 \begin{align*}
-|\vect{u} \oplus \vect{v}| & = |\vect{v} \oplus \vect{u}| \\
-|\vect{u} \ominus \vect{v}| & = |\vect{v} \ominus \vect{u}|
+|\vec{u} \oplus \vec{v}| & = |\vec{v} \oplus \vec{u}| \\
+|\vec{u} \ominus \vec{v}| & = |\vec{v} \ominus \vec{u}|
 \end{align*}
 \end{lemma}
 
 \begin{proof}
 Examining Equation~\eqref{eqn:lemmavplusupart3} from
 Lemma~\ref{lem:magnitudeRelVecPlus1}, we see that it is symmetric in
-$\vect{u}$ and $\vect{v}$, giving the same result when they are
+$\vec{u}$ and $\vec{v}$, giving the same result when they are
 swapped.
 The same goes for Equation~\eqref{eqn:lemmavminusupart3} from
 Lemma~\ref{lem:magnitudeRelVecMinus1}.
@@ -2410,26 +2387,26 @@ Lemma~\ref{lem:magnitudeRelVecMinus1}.
 
 \begin{lemma}
 \label{lem:magVplusC}
-Given vectors $\vect{v}$ and $\vect{u}$,
-if either $|\vect{v}|=c$ or $|\vect{u}|=c$,
-then $|\vect{v} \oplus \vect{u}|=c$.
+Given vectors $\vec{v}$ and $\vec{u}$,
+if either $|\vec{v}|=c$ or $|\vec{u}|=c$,
+then $|\vec{v} \oplus \vec{u}|=c$.
 \end{lemma}
 
 \begin{proof}
-Start by proving the case when $|\vect{u}|=c$.
+Start by proving the case when $|\vec{u}|=c$.
 By Equation~\eqref{eqn:lemmavplusupart1}
 of Lemma~\ref{lem:magnitudeRelVecPlus1}
 \begin{align*}
-|\vect{v} \oplus \vect{u}|
+|\vec{v} \oplus \vec{u}|
   & = \frac{1}{K} \sqrt{(v + u \cos \theta)^2 + \frac{u^2 \sin^2 \theta}{\gamma_v^2}} \\
-  & = \frac{1}{1+\frac{\vect{v} \cdot \vect{u}}{c^2}} \sqrt{(v + u \cos \theta)^2 + (1-\beta_v^2) u^2 \sin^2 \theta} & & \text{substitute values of $K$ and $1/\gamma_v^2$} \\
+  & = \frac{1}{1+\frac{\vec{v} \cdot \vec{u}}{c^2}} \sqrt{(v + u \cos \theta)^2 + (1-\beta_v^2) u^2 \sin^2 \theta} & & \text{substitute values of $K$ and $1/\gamma_v^2$} \\
   & = \frac{1}{1+\frac{u \cos \theta}{c}} \sqrt{(c + u \cos \theta)^2} & & \text{$1-\beta_v^2 = 0$ when $v=c$} \\
   & = \frac{c}{c + u \cos \theta} (c + u \cos \theta) & & \text{algebra} \\
   & = c
 \end{align*}
 By Lemma~\ref{lem:magnitudeRelVecPlusMinus}, we must also get the same
 magnitude if we swap the order of arguments to $\oplus$, so
-$|\vect{v}+\vect{u}|=c$ if $|\vect{u}|=c$.
+$|\vec{v}+\vec{u}|=c$ if $|\vec{u}|=c$.
 \end{proof}
 
 
@@ -2726,35 +2703,35 @@ to correspond with a starting position for $O$.
 \begin{lemma}
 \label{lem:IntersectingSpreadingPulse}
 A spherically spreading ``pulse'' (e.g. a light pulse, or a brief
-sound wave) is emitted from a position $\vect{s}$ at time $t_0$,
+sound wave) is emitted from a position $\vec{s}$ at time $t_0$,
 propagating in all directions at speed $c$.
 
-An observer $O$ is moving at constant velocity $\vect{v}$ starting at
-position $\vect{s} + \vect{r}_1$ at time $t_1$, so its position is:
+An observer $O$ is moving at constant velocity $\vec{v}$ starting at
+position $\vec{s} + \vec{r}_1$ at time $t_1$, so its position is:
 \begin{equation}
-\vect{r}(t) = \vect{s} + \vect{r}_1 + \vect{v}(t - t_1)
+\vec{r}(t) = \vec{s} + \vec{r}_1 + \vec{v}(t - t_1)
 \end{equation}
-If $|\vect{v}| < c$, then there is exactly one time $t_r \geq t_0$
+If $|\vec{v}| < c$, then there is exactly one time $t_r \geq t_0$
 that $O$ encounters the pulse signal, given by:
 \begin{equation}
-t_r = t_0 + \frac{\gamma^2}{c^2} \left[ (\vect{r}_0 \cdot \vect{v}) + \sqrt{(\vect{r}_0 \cdot \vect{v})^2 + (1-\beta^2)c^2 r_0^2} \right]
+t_r = t_0 + \frac{\gamma^2}{c^2} \left[ (\vec{r}_0 \cdot \vec{v}) + \sqrt{(\vec{r}_0 \cdot \vec{v})^2 + (1-\beta^2)c^2 r_0^2} \right]
 \end{equation}
 where:
 \begin{align*}
-\vect{r}_0 = \vect{r}_1 + \vect{v}(t_0-t_1)
+\vec{r}_0 = \vec{r}_1 + \vec{v}(t_0-t_1)
 \end{align*}
 It is assumed that $O$'s constant velocity motion has been occurring
 since the earlier of times $t_0$ and $t_1$.
 \end{lemma}
 
 The proof of the above is straightforward, using time $(t-t_0)$
-instead of $t$.  Note that the equation for the position $\vect{r}(t)$
-in the Lemma becomes as follows when replace $\vect{r}_1$ as shown:
+instead of $t$.  Note that the equation for the position $\vec{r}(t)$
+in the Lemma becomes as follows when replace $\vec{r}_1$ as shown:
 \begin{align*}
-\vect{r}(t)
-  & = \vect{s} + \vect{r}_1 + \vect{v}(t - t_1) \\
-  & = \vect{s} + \vect{r}_0 - \vect{v}(t_0-t_1) + \vect{v}(t - t_1) & & \text{substitute $\vect{r}_1$ with $\vect{r}_0 - \vect{v}(t_0-t_1)$} \\
-  & = \vect{s} + \vect{r}_0 + \vect{v}(t - t_0) & & \text{algebra}
+\vec{r}(t)
+  & = \vec{s} + \vec{r}_1 + \vec{v}(t - t_1) \\
+  & = \vec{s} + \vec{r}_0 - \vec{v}(t_0-t_1) + \vec{v}(t - t_1) & & \text{substitute $\vec{r}_1$ with $\vec{r}_0 - \vec{v}(t_0-t_1)$} \\
+  & = \vec{s} + \vec{r}_0 + \vec{v}(t - t_0) & & \text{algebra}
 \end{align*}
 
 
@@ -2763,44 +2740,44 @@ in the Lemma becomes as follows when replace $\vect{r}_1$ as shown:
 \begin{lemma}
 \label{lem:IntersectingSpreadingPulse2}
 A spherically spreading ``pulse'' (e.g. a light pulse, or a brief
-sound wave) is emitted from location $\vect{s}$ at time $t=0$,
+sound wave) is emitted from location $\vec{s}$ at time $t=0$,
 propagating in all directions at speed $c$.
 
-An observer $O$ is moving at constant velocity $\vect{v}$ starting at
-position $\vect{s} + \vect{r}_0$ at $t=0$, so its position is:
+An observer $O$ is moving at constant velocity $\vec{v}$ starting at
+position $\vec{s} + \vec{r}_0$ at $t=0$, so its position is:
 \begin{equation}
-\vect{r}(t) = \vect{s} + \vect{r}_0 + \vect{v}t
+\vec{r}(t) = \vec{s} + \vec{r}_0 + \vec{v}t
 \end{equation}
-If $|\vect{v}| < c$, then there is exactly one time $t_r \geq 0$ that
+If $|\vec{v}| < c$, then there is exactly one time $t_r \geq 0$ that
 $O$ encounters the pulse signal, given by:
 \begin{equation}
-t_r = \frac{\gamma^2}{c^2} \left[ (\vect{r}_0 \cdot \vect{v}) + \sqrt{(\vect{r}_0 \cdot \vect{v})^2 + (1-\beta^2)c^2 r_0^2} \right]
+t_r = \frac{\gamma^2}{c^2} \left[ (\vec{r}_0 \cdot \vec{v}) + \sqrt{(\vec{r}_0 \cdot \vec{v})^2 + (1-\beta^2)c^2 r_0^2} \right]
 \end{equation}
 \end{lemma}
 
 \begin{proof}
 Any time $t$ when $O$ is at the wavefront of the pulse must be one
-where the distance from $O$ to $\vect{s}$ is equal to the distance
-that the pulse has traveled from $\vect{s}$:
+where the distance from $O$ to $\vec{s}$ is equal to the distance
+that the pulse has traveled from $\vec{s}$:
 
 \begin{align*}
-|\vect{r}(t) - \vect{s}| & = ct \\
-|\vect{r}_0 + \vect{v}t| & = ct & & \text{substitute value of $\vect{r}(t)$} \\
-(\vect{r}_0 + \vect{v}t) \cdot (\vect{r}_0 + \vect{v}t) & = c^2t^2 & & \text{square both sides} \\
-r_0^2 + 2(\vect{r}_0 \cdot \vect{v})t + v^2t^2 & = c^2t^2 & & \text{expand dot product} \\
-(v^2-c^2)t^2 + 2(\vect{r}_0 \cdot \vect{v})t + r_0^2 & = 0 & & \text{rearrange in preparation for quadratic equation on $t$}
+|\vec{r}(t) - \vec{s}| & = ct \\
+|\vec{r}_0 + \vec{v}t| & = ct & & \text{substitute value of $\vec{r}(t)$} \\
+(\vec{r}_0 + \vec{v}t) \cdot (\vec{r}_0 + \vec{v}t) & = c^2t^2 & & \text{square both sides} \\
+r_0^2 + 2(\vec{r}_0 \cdot \vec{v})t + v^2t^2 & = c^2t^2 & & \text{expand dot product} \\
+(v^2-c^2)t^2 + 2(\vec{r}_0 \cdot \vec{v})t + r_0^2 & = 0 & & \text{rearrange in preparation for quadratic equation on $t$}
 \end{align*}
 The discriminant $\Delta$ when applying the quadratic equation is:
 \begin{align*}
 \Delta
   & = b^2 - 4ac \\
-  & = 4(\vect{r}_0 \cdot \vect{v})^2 - 4(v^2 - c^2)r_0^2 \\
-  & = 4(\vect{r}_0 \cdot \vect{v})^2 - 4(\beta^2 c^2 - c^2)r_0^2 & & \text{$v=\beta c$} \\
-  & = 4 \left[ (\vect{r}_0 \cdot \vect{v})^2 + (1-\beta^2)c^2 r_0^2 \right] & & \text{algebra}
+  & = 4(\vec{r}_0 \cdot \vec{v})^2 - 4(v^2 - c^2)r_0^2 \\
+  & = 4(\vec{r}_0 \cdot \vec{v})^2 - 4(\beta^2 c^2 - c^2)r_0^2 & & \text{$v=\beta c$} \\
+  & = 4 \left[ (\vec{r}_0 \cdot \vec{v})^2 + (1-\beta^2)c^2 r_0^2 \right] & & \text{algebra}
 % All of the below is definitely correct, but it is inconvenient to
 % use the Lemma if you know vectors r_0 and v, but not the angle theta
 % between them.
-%  & = 4 \left[ r_0^2v^2 \cos^2 \theta - v^2r_0^2 + c^2r_0^2 \right] & & \text{algebra, and use $\vect{r}_0 \cdot \vect{v} = r_0 v\cos \theta$} \\
+%  & = 4 \left[ r_0^2v^2 \cos^2 \theta - v^2r_0^2 + c^2r_0^2 \right] & & \text{algebra, and use $\vec{r}_0 \cdot \vec{v} = r_0 v\cos \theta$} \\
 %  & = 4 r_0^2 \left[ v^2 \cos^2 \theta - v^2 + c^2 \right] & & \text{factor out $r_0^2$} \\
 %  & = 4 r_0^2 \left[ v^2 (\cos^2 \theta - 1) + c^2 \right] & & \text{algebra} \\
 %  & = 4 r_0^2 \left[ c^2 - v^2 \sin^2 \theta \right] & & \text{$(\cos^2 \theta - 1)=\sin^2 \theta$} \\
@@ -2809,12 +2786,12 @@ The discriminant $\Delta$ when applying the quadratic equation is:
 Substitute $\Delta$ into the full quadratic equation to solve for $t$:
 \begin{align*}
 t
-  & = \frac{-2(\vect{r}_0 \cdot \vect{v}) \pm \sqrt{4 \left[ (\vect{r}_0 \cdot \vect{v})^2 + (1-\beta^2)c^2 r_0^2 \right]}}{2(v^2 - c^2)} \\
-  & = -\frac{\gamma^2}{c^2} \left[ -(\vect{r}_0 \cdot \vect{v}) \pm \sqrt{(\vect{r}_0 \cdot \vect{v})^2 + (1-\beta^2)c^2 r_0^2} \right] & & \text{cancel 2, $1/(v^2-c^2) = -\gamma^2/c^2$} \\
-  & = \frac{\gamma^2}{c^2} \left[ (\vect{r}_0 \cdot \vect{v}) \mp \sqrt{(\vect{r}_0 \cdot \vect{v})^2 + (1-\beta^2)c^2 r_0^2} \right]
+  & = \frac{-2(\vec{r}_0 \cdot \vec{v}) \pm \sqrt{4 \left[ (\vec{r}_0 \cdot \vec{v})^2 + (1-\beta^2)c^2 r_0^2 \right]}}{2(v^2 - c^2)} \\
+  & = -\frac{\gamma^2}{c^2} \left[ -(\vec{r}_0 \cdot \vec{v}) \pm \sqrt{(\vec{r}_0 \cdot \vec{v})^2 + (1-\beta^2)c^2 r_0^2} \right] & & \text{cancel 2, $1/(v^2-c^2) = -\gamma^2/c^2$} \\
+  & = \frac{\gamma^2}{c^2} \left[ (\vec{r}_0 \cdot \vec{v}) \mp \sqrt{(\vec{r}_0 \cdot \vec{v})^2 + (1-\beta^2)c^2 r_0^2} \right]
 \end{align*}
 We want only a positive solution, since that is after the pulse is
-emitted.  $(\vect{r}_0 \cdot \vect{v})$ could be positive or negative,
+emitted.  $(\vec{r}_0 \cdot \vec{v})$ could be positive or negative,
 so only the $+$ alternative of $\mp$ will be positive in that
 situation.
 \end{proof}
@@ -2847,7 +2824,7 @@ figure on the right.
 Note that the internal angles at the corners change, with the ones on
 top and bottom getting smaller, and the ones on left and right getting
 larger.  The angles of the long sides relative to the velocity vector
-$\vect{v}$ are different for the length-constracted shape than when it
+$\vec{v}$ are different for the length-constracted shape than when it
 was at rest.  The height of each ``slice'' of the object remains the
 same -- only its width contracts.
 
@@ -2866,25 +2843,25 @@ change.
 \end{figure}
 
 If we represent the direction and length of the thin prism by a vector
-$\vect{d}$ when it is at rest, what is its corresponding vector
-$\vect{d}'$ according to an observer $E$ at rest, when the rod is
-moving with velocity $\vect{v}$ relative to $E$?
+$\vec{d}$ when it is at rest, what is its corresponding vector
+$\vec{d}'$ according to an observer $E$ at rest, when the rod is
+moving with velocity $\vec{v}$ relative to $E$?
 
-%Let $\vect{\hatvec{v}}$ be $\vect{v}/v$, the unit vector in the
-%direction of $\vect{v}$.
+%Let $\vec{\hatvec{v}}$ be $\vec{v}/v$, the unit vector in the
+%direction of $\vec{v}$.
 
 As described in
 Appendix~\ref{app:decomposeVectorIntoParallelPlusPerpendicular}, we
-can decompose $\vect{d}$ into components that are parallel and
-perpendicular to $\vect{v}$ such that:
+can decompose $\vec{d}$ into components that are parallel and
+perpendicular to $\vec{v}$ such that:
 \begin{equation*}
-\vect{d} = \vect{d}_{\parallel} + \vect{d}_{\perp}
+\vec{d} = \vec{d}_{\parallel} + \vec{d}_{\perp}
 \end{equation*}
-The vector $\vect{d}'$ that we seek is equal to $\vect{d}$ in its
+The vector $\vec{d}'$ that we seek is equal to $\vec{d}$ in its
 perpendicular component, but contracted in length by factor
 $1/\gamma_v$ in its parallel component.  Thus we have:
 \begin{equation*}
-\vect{d}' = \frac{1}{\gamma_v}\vect{d}_{\parallel} + \vect{d}_{\perp}
+\vec{d}' = \frac{1}{\gamma_v}\vec{d}_{\parallel} + \vec{d}_{\perp}
 \end{equation*}
 
 
@@ -2915,11 +2892,11 @@ visualize an early classical explanation of aberration.
 \end{figure}
 
 An outline of a telescope is shown moving from left to right with
-velocity $\vect{v}$.  A light beam arrives from a source at position
-1, from a direction that makes an angle $\theta$ with $\vect{v}$.  In
+velocity $\vec{v}$.  A light beam arrives from a source at position
+1, from a direction that makes an angle $\theta$ with $\vec{v}$.  In
 this explanation, we consider that the light is moving with velocity
 $c$ relative to an ether that is at rest relative to the source, and
-the telescope is moving with velocity $\vect{v}$ relative to the
+the telescope is moving with velocity $\vec{v}$ relative to the
 ether.
 
 In the leftmost image of the telescope, earliest in time, the light
@@ -2931,10 +2908,10 @@ the bottom end of the telescope.  The angle of the telescope has been
 chosen such that the light beam travels a path down the length of the
 telescope.  The circle labeled 2 shows the apparent position of the
 light from the source, at an angle $\phi$ away from the velocity
-vector $\vect{v}$.
+vector $\vec{v}$.
 
 Figure~\ref{fig:classical-aberration-analysis} has all of the same
-angles between $\vect{v}$, the light beam, and the telescope.  The
+angles between $\vec{v}$, the light beam, and the telescope.  The
 sides have been labeled with their lengths.
 \begin{figure}[ht]
 	\centering
@@ -2965,30 +2942,30 @@ correct.
 
 \begin{lemma}
 \label{lem:aberrationByRelVelAdd}
-Let $\vect{v}$ be the velocity of an observer relative to
+Let $\vec{v}$ be the velocity of an observer relative to
 the sender of a light beam.
-Let the vector $\vect{u}$ be the direction the light beam
-travels from the source to the observer, with $|\vect{u}|=c$.
+Let the vector $\vec{u}$ be the direction the light beam
+travels from the source to the observer, with $|\vec{u}|=c$.
 Then after aberration is taken into account, the direction which the
 light beam appears to the observer to arrive is
-$\vect{v} \oplus \vect{u}$,
-and $|\vect{v} \oplus \vect{u}| = c$.
+$\vec{v} \oplus \vec{u}$,
+and $|\vec{v} \oplus \vec{u}| = c$.
 \end{lemma}
 
 \begin{proof}
 According to Lemma~\ref{lem:angleBetweenVplusUandV}, the angle $\phi$
-between $\vect{v} \oplus \vect{u}$ and $\vect{v}$ satisfies:
+between $\vec{v} \oplus \vec{u}$ and $\vec{v}$ satisfies:
 \begin{equation}
 \tan \phi = \frac{\sin \theta}{\gamma(v/c + \cos \theta)}
 \end{equation}
-where $\theta$ is the angle between $\vect{v}$ and $\vect{u}$.
-Furthermore, $\vect{v} \oplus \vect{u}$ lies in the same plane as
-vectors $\vect{v}$ and $\vect{u}$, and so does the apparent direction
+where $\theta$ is the angle between $\vec{v}$ and $\vec{u}$.
+Furthermore, $\vec{v} \oplus \vec{u}$ lies in the same plane as
+vectors $\vec{v}$ and $\vec{u}$, and so does the apparent direction
 from which the light beam arrives according to earlier in this
 section.
 
-By Lemma~\ref{lem:magVplusC}, the magnitude of $\vect{v} \oplus
-\vect{u}$ is equal to $c$.
+By Lemma~\ref{lem:magVplusC}, the magnitude of $\vec{v} \oplus
+\vec{u}$ is equal to $c$.
 \end{proof}
 
 
@@ -2996,10 +2973,10 @@ By Lemma~\ref{lem:magVplusC}, the magnitude of $\vect{v} \oplus
 
 \begin{lemma}
 \label{lem:angleBetweenVplusUandV}
-Given non-0 vectors $\vect{v}$ and $\vect{u}$
+Given non-0 vectors $\vec{v}$ and $\vec{u}$
 with angle $\theta$ between them,
 the following equation is true for the angle $\phi$ between
-$\vect{v} \oplus \vect{u}$ and $\vect{v}$:
+$\vec{v} \oplus \vec{u}$ and $\vec{v}$:
 \begin{equation}
 \tan \phi = \frac{\sin \theta}{\gamma(v/u + \cos \theta)}
 \end{equation}
@@ -3007,25 +2984,25 @@ $\vect{v} \oplus \vect{u}$ and $\vect{v}$:
 
 \begin{proof}
 \begin{align*}
-\vect{v} \oplus \vect{u}
-  & = \frac{ \vect{v} + \vect{u}_{\parallel} }{K} + \frac{\vect{u}_{\perp}}{\gamma K} & & \text{Eqn.~\eqref{eqn:relVelocityAddComponents}}
+\vec{v} \oplus \vec{u}
+  & = \frac{ \vec{v} + \vec{u}_{\parallel} }{K} + \frac{\vec{u}_{\perp}}{\gamma K} & & \text{Eqn.~\eqref{eqn:relVelocityAddComponents}}
 \end{align*}
 where:
 \begin{align*}
 \gamma & = \frac{1}{\sqrt{1 - v^2/c^2}} \\
-K & = 1 + \frac{\vect{v} \cdot \vect{u}}{c^2}
+K & = 1 + \frac{\vec{v} \cdot \vec{u}}{c^2}
 \end{align*}
-The angle $\phi$ between $\vect{v} \oplus \vect{u}$ and $\vect{v}$
+The angle $\phi$ between $\vec{v} \oplus \vec{u}$ and $\vec{v}$
 satisfies the following equation, because this relationship is true
 for the dot product and angle between any two vectors:
 \begin{equation}
-\cos \phi = \frac{(\vect{v} \oplus \vect{u}) \cdot \vect{v}}{|\vect{v} \oplus \vect{u}| |\vect{v}|} \label{eqn:lemmavplusupart0}
+\cos \phi = \frac{(\vec{v} \oplus \vec{u}) \cdot \vec{v}}{|\vec{v} \oplus \vec{u}| |\vec{v}|} \label{eqn:lemmavplusupart0}
 \end{equation}
-Then an equation equal to $(\vect{v} \oplus \vect{u}) \cdot \vect{v}$:
+Then an equation equal to $(\vec{v} \oplus \vec{u}) \cdot \vec{v}$:
 \begin{align}
-(\vect{v} \oplus \vect{u}) \cdot \vect{v}
-  & = \frac{1}{K} \left[ (\vect{v} + \vect{u}_{\parallel}) \cdot \vect{v} + \frac{1}{\gamma} (\vect{u}_{\perp} \cdot \vect{v}) \right] & & \text{defn. of $\vect{v} \oplus \vect{u}$, algebra} \nonumber \\
-  & = \frac{1}{K} |\vect{v} + \vect{u}_{\parallel}| |\vect{v}| & & \text{$\vect{v}$ and $\vect{u}_{\parallel}$ are parallel} \nonumber \\
+(\vec{v} \oplus \vec{u}) \cdot \vec{v}
+  & = \frac{1}{K} \left[ (\vec{v} + \vec{u}_{\parallel}) \cdot \vec{v} + \frac{1}{\gamma} (\vec{u}_{\perp} \cdot \vec{v}) \right] & & \text{defn. of $\vec{v} \oplus \vec{u}$, algebra} \nonumber \\
+  & = \frac{1}{K} |\vec{v} + \vec{u}_{\parallel}| |\vec{v}| & & \text{$\vec{v}$ and $\vec{u}_{\parallel}$ are parallel} \nonumber \\
   & = \frac{v}{K} (v + u \cos \theta) \label{eqn:lemmavplusupart2}
 \end{align}
 Substituting Equations~\eqref{eqn:lemmavplusupart1}
@@ -3375,38 +3352,38 @@ symbols mentioned in that Lemma, with their values relevant for this
 situation:
 
 \begin{align*}
-\vect{v} & = \vect{v}_C & & \text{pulse receiver $C$'s velocity} \\
-\vect{s} & = \vect{x}_B(q_A(n)) = \vect{x}_0 + \vect{v}_B t_{0,A} + \gamma_B \vect{v}_B n T_B  & & \text{} \\
+\vec{v} & = \vec{v}_C & & \text{pulse receiver $C$'s velocity} \\
+\vec{s} & = \vec{x}_B(q_A(n)) = \vec{x}_0 + \vec{v}_B t_{0,A} + \gamma_B \vec{v}_B n T_B  & & \text{} \\
 t_0 & = q_A(n) = t_{0,A} + \gamma_B nT_B & & \text{} \\
-\vect{s} + \vect{r}_1 & = \vect{x}_0 & & \text{location of $C$ at time 0} \\
+\vec{s} + \vec{r}_1 & = \vec{x}_0 & & \text{location of $C$ at time 0} \\
 t_1 & = 0 \\
-\vect{r}_1 & = - \vect{v}_B t_{0,A} - \gamma_B \vect{v}_B n T_B & & \text{subtract $\vect{s}$ from $\vect{s}+\vect{r}_1$} \\
-\vect{r}_0
-  & = \vect{r}_1 + \vect{v}_C(t_0-t_1) \\
-  & = - \vect{v}_B t_{0,A} - \gamma_B \vect{v}_B n T_B + \vect{v}_C (t_{0,A} + \gamma_B nT_B) & & \text{substitute $\vect{r}_1$ and $t_0$ from above} \\
-  & = (\vect{v}_C - \vect{v}_B) (\gamma_B n T_B + t_{0,A}) & & \text{algebra}
+\vec{r}_1 & = - \vec{v}_B t_{0,A} - \gamma_B \vec{v}_B n T_B & & \text{subtract $\vec{s}$ from $\vec{s}+\vec{r}_1$} \\
+\vec{r}_0
+  & = \vec{r}_1 + \vec{v}_C(t_0-t_1) \\
+  & = - \vec{v}_B t_{0,A} - \gamma_B \vec{v}_B n T_B + \vec{v}_C (t_{0,A} + \gamma_B nT_B) & & \text{substitute $\vec{r}_1$ and $t_0$ from above} \\
+  & = (\vec{v}_C - \vec{v}_B) (\gamma_B n T_B + t_{0,A}) & & \text{algebra}
 \end{align*}
 Substitute those into the equation for $t_r$ from
 Lemma~\ref{lem:IntersectingSpreadingPulse} to get $e_{C}(n)$:
 \begin{align*}
-e_{C}(n) & = t_{0,A} + \gamma_B nT_B + \frac{\gamma_C^2}{c^2} \left[ (\vect{r}_0 \cdot \vect{v}_C) + \sqrt{(\vect{r}_0 \cdot \vect{v}_C)^2 + (1-\beta_C^2)c^2 r_0^2} \right] & & \text{substitute $t_0$ but not yet $\vect{r}_0$}
+e_{C}(n) & = t_{0,A} + \gamma_B nT_B + \frac{\gamma_C^2}{c^2} \left[ (\vec{r}_0 \cdot \vec{v}_C) + \sqrt{(\vec{r}_0 \cdot \vec{v}_C)^2 + (1-\beta_C^2)c^2 r_0^2} \right] & & \text{substitute $t_0$ but not yet $\vec{r}_0$}
 \end{align*}
 
 To begin the substitutions and simplification of this, start with the
-expression $\vect{r}_0 \cdot \vect{v}_C$:
+expression $\vec{r}_0 \cdot \vec{v}_C$:
 \begin{align*}
-\vect{r}_0 \cdot \vect{v}_C
-  & = (\vect{v}_C - \vect{v}_B) (\gamma_B n T_B + t_{0,A}) \cdot \vect{v}_C \\
-  & = (v_C^2 - \vect{v}_B \cdot \vect{v}_C) (\gamma_B nT_B + t_{0,A})
+\vec{r}_0 \cdot \vec{v}_C
+  & = (\vec{v}_C - \vec{v}_B) (\gamma_B n T_B + t_{0,A}) \cdot \vec{v}_C \\
+  & = (v_C^2 - \vec{v}_B \cdot \vec{v}_C) (\gamma_B nT_B + t_{0,A})
 \end{align*}
 Substituting into the formula for $e_C(n)$:
 \begin{align*}
-e_{C}(n) & = t_{0,A} + \gamma_B nT_B + \frac{\gamma_C^2}{c^2} \left[ (v_C^2 - \vect{v}_B \cdot \vect{v}_C) (\gamma_B nT_B + t_{0,A}) + \sqrt{F} \right]
+e_{C}(n) & = t_{0,A} + \gamma_B nT_B + \frac{\gamma_C^2}{c^2} \left[ (v_C^2 - \vec{v}_B \cdot \vec{v}_C) (\gamma_B nT_B + t_{0,A}) + \sqrt{F} \right]
 \end{align*}
 where:
 \begin{align*}
-F & = (v_C^2 - \vect{v}_B \cdot \vect{v}_C)^2 (\gamma_B nT_B + t_{0,A})^2 + (1-\beta_C^2)c^2 |\vect{v}_C - \vect{v}_B|^2 (\gamma_B nT_B + t_{0,A})^2 \\
-  & = (\gamma_B nT_B + t_{0,A})^2 \left[ (v_C^2 - \vect{v}_B \cdot \vect{v}_C)^2  + (1-\beta_C^2)c^2 |\vect{v}_C - \vect{v}_B|^2 \right] \\
+F & = (v_C^2 - \vec{v}_B \cdot \vec{v}_C)^2 (\gamma_B nT_B + t_{0,A})^2 + (1-\beta_C^2)c^2 |\vec{v}_C - \vec{v}_B|^2 (\gamma_B nT_B + t_{0,A})^2 \\
+  & = (\gamma_B nT_B + t_{0,A})^2 \left[ (v_C^2 - \vec{v}_B \cdot \vec{v}_C)^2  + (1-\beta_C^2)c^2 |\vec{v}_C - \vec{v}_B|^2 \right] \\
   & = (\gamma_B nT_B + t_{0,A})^2 G
 \end{align*}
 Note that the part given the name $G$ does not depend on $n$.
@@ -3414,21 +3391,21 @@ Substituting that back into the equation for $e_C(n)$ and doing a little
 bit more algebra we can get:
 \begin{align*}
 e_{C}(n)
-  & = t_{0,A} + \gamma_B nT_B + \frac{\gamma_C^2}{c^2} \left[ (v_C^2 - \vect{v}_B \cdot \vect{v}_C) (\gamma_B nT_B + t_{0,A}) + (\gamma_B nT_B + t_{0,A}) \sqrt{G} \right] \\
-  & = t_{0,A} + \gamma_B nT_B + \frac{\gamma_C^2}{c^2} (\gamma_B nT_B + t_{0,A}) \left[ (v_C^2 - \vect{v}_B \cdot \vect{v}_C) + \sqrt{G} \right]
+  & = t_{0,A} + \gamma_B nT_B + \frac{\gamma_C^2}{c^2} \left[ (v_C^2 - \vec{v}_B \cdot \vec{v}_C) (\gamma_B nT_B + t_{0,A}) + (\gamma_B nT_B + t_{0,A}) \sqrt{G} \right] \\
+  & = t_{0,A} + \gamma_B nT_B + \frac{\gamma_C^2}{c^2} (\gamma_B nT_B + t_{0,A}) \left[ (v_C^2 - \vec{v}_B \cdot \vec{v}_C) + \sqrt{G} \right]
 \end{align*}
 When calculating the difference between two consecutive pulses
 arriving to $C$, all terms independent of $n$ cancel out, and we are
 left with the following:
 \begin{align*}
 e_{C}(n+1) - e_{C}(n)
-  & = \gamma_B T_B + \frac{\gamma_C^2}{c^2} (\gamma_B T_B) \left[ (v_C^2 - \vect{v}_B \cdot \vect{v}_C) + \sqrt{G} \right]
+  & = \gamma_B T_B + \frac{\gamma_C^2}{c^2} (\gamma_B T_B) \left[ (v_C^2 - \vec{v}_B \cdot \vec{v}_C) + \sqrt{G} \right]
 \end{align*}
 On $C$'s clock, the period is $1/\gamma_C$ times the period on $A$'s
 clock, thus:
 \begin{align}
 \frac{T_C}{T_B}
-  & = \frac{\gamma_B}{\gamma_C} \left[ 1 + \frac{\gamma_C^2}{c^2} \left( (v_C^2 - \vect{v}_B \cdot \vect{v}_C) + \sqrt{(v_C^2 - \vect{v}_B \cdot \vect{v}_C)^2  + (1-\beta_C^2)c^2 |\vect{v}_C - \vect{v}_B|^2} \right) \right] \label{eqn:scen1c-TC}
+  & = \frac{\gamma_B}{\gamma_C} \left[ 1 + \frac{\gamma_C^2}{c^2} \left( (v_C^2 - \vec{v}_B \cdot \vec{v}_C) + \sqrt{(v_C^2 - \vec{v}_B \cdot \vec{v}_C)^2  + (1-\beta_C^2)c^2 |\vec{v}_C - \vec{v}_B|^2} \right) \right] \label{eqn:scen1c-TC}
 \end{align}
 
 
@@ -3443,33 +3420,33 @@ relationship to one another.
 First we will find a different way to write the expression under the
 radical from Equation~\eqref{eqn:scen1c-TC}:
 \begin{align}
-  & (v_C^2 - \vect{v}_B \cdot \vect{v}_C)^2  + (1-\beta_C^2)c^2 |\vect{v}_C - \vect{v}_B|^2 \nonumber \\
-  & = v_C^2 (v_C - \frac{\vect{v}_B \cdot \vect{v}_C}{v_C})^2  - v_C^2 |\vect{v}_C - \vect{v}_B|^2 + c^2 |\vect{v}_C - \vect{v}_B|^2 & & \text{algebra, $c \beta_C = v_C$} \nonumber \\
-  & = v_C^2 \left[ (v_C - \frac{\vect{v}_B \cdot \vect{v}_C}{v_C})^2  - |\vect{v}_C - \vect{v}_B|^2 \right] + c^2 |\vect{v}_C - \vect{v}_B|^2 & & \text{algebra} \nonumber \\
-  & = v_C^2 \left[ (v_C^2 - 2 v_B v_C \cos \theta + v_B^2 \cos^2 \theta)  - (v_C^2 - 2 v_C v_B \cos \theta + v_B^2) \right] + c^2 |\vect{v}_C - \vect{v}_B|^2 & & \text{algebra} \nonumber \\
-  & = v_C^2 \left[ v_B^2 \cos^2 \theta  - v_B^2 \right] + c^2 |\vect{v}_C - \vect{v}_B|^2 & & \text{cancel like terms} \nonumber \\
-  & = c^2 |\vect{v}_C - \vect{v}_B|^2 - v_C^2 v_B^2 \sin^2 \theta & & \text{$1-\sin^2 \theta = \cos^2 \theta$} \nonumber \\
-  & = c^2 \left[ |\vect{v}_C - \vect{v}_B|^2 - \frac{v_C^2 v_B^2 \sin^2 \theta}{c^2} \right] & & \text{algebra} \nonumber
+  & (v_C^2 - \vec{v}_B \cdot \vec{v}_C)^2  + (1-\beta_C^2)c^2 |\vec{v}_C - \vec{v}_B|^2 \nonumber \\
+  & = v_C^2 (v_C - \frac{\vec{v}_B \cdot \vec{v}_C}{v_C})^2  - v_C^2 |\vec{v}_C - \vec{v}_B|^2 + c^2 |\vec{v}_C - \vec{v}_B|^2 & & \text{algebra, $c \beta_C = v_C$} \nonumber \\
+  & = v_C^2 \left[ (v_C - \frac{\vec{v}_B \cdot \vec{v}_C}{v_C})^2  - |\vec{v}_C - \vec{v}_B|^2 \right] + c^2 |\vec{v}_C - \vec{v}_B|^2 & & \text{algebra} \nonumber \\
+  & = v_C^2 \left[ (v_C^2 - 2 v_B v_C \cos \theta + v_B^2 \cos^2 \theta)  - (v_C^2 - 2 v_C v_B \cos \theta + v_B^2) \right] + c^2 |\vec{v}_C - \vec{v}_B|^2 & & \text{algebra} \nonumber \\
+  & = v_C^2 \left[ v_B^2 \cos^2 \theta  - v_B^2 \right] + c^2 |\vec{v}_C - \vec{v}_B|^2 & & \text{cancel like terms} \nonumber \\
+  & = c^2 |\vec{v}_C - \vec{v}_B|^2 - v_C^2 v_B^2 \sin^2 \theta & & \text{$1-\sin^2 \theta = \cos^2 \theta$} \nonumber \\
+  & = c^2 \left[ |\vec{v}_C - \vec{v}_B|^2 - \frac{v_C^2 v_B^2 \sin^2 \theta}{c^2} \right] & & \text{algebra} \nonumber
 \end{align}
 In this section we will define:
 \begin{equation}
-F = \sqrt{ |\vect{v}_C - \vect{v}_B|^2 - \frac{v_C^2 v_B^2 \sin^2 \theta}{c^2} } \label{eqn:scen1c-F}
+F = \sqrt{ |\vec{v}_C - \vec{v}_B|^2 - \frac{v_C^2 v_B^2 \sin^2 \theta}{c^2} } \label{eqn:scen1c-F}
 \end{equation}
 So the above expression under the radical becomes $c^2 F^2$,
 and the entire Equation~\eqref{eqn:scen1c-TC} can be written:
 \begin{align}
 \frac{T_C}{T_B}
-  & = \frac{\gamma_B}{\gamma_C} \left[ 1 + \frac{\gamma_C^2}{c^2} \left( (v_C^2 - \vect{v}_B \cdot \vect{v}_C) + \sqrt{(v_C^2 - \vect{v}_B \cdot \vect{v}_C)^2  + (1-\beta_C^2)c^2 |\vect{v}_C - \vect{v}_B|^2} \right) \right] \nonumber \\
-  & = \frac{\gamma_B}{\gamma_C} \left[ 1 + \frac{\gamma_C^2}{c^2} \left( (v_C^2 - \vect{v}_B \cdot \vect{v}_C) + cF \right) \right] & & \text{substitute $F$} \nonumber \\
-  & = \frac{\gamma_B}{\gamma_C} \left[ 1 + \gamma_C^2 \left( \frac{v_C^2}{c^2} - \frac{\vect{v}_B \cdot \vect{v}_C}{c^2} + \frac{F}{c} \right) \right] & & \text{algebra} \nonumber \\
-  & = \frac{\gamma_B}{\gamma_C} \left[ 1 + \gamma_C^2 \left( (\beta_C^2 - 1) + (1 - \frac{\vect{v}_B \cdot \vect{v}_C}{c^2}) + \frac{F}{c} \right) \right] & & \text{algebra, $\beta_C=v_C/c$} \nonumber \\
-  & = \frac{\gamma_B}{\gamma_C} \left[ 1 + \gamma_C^2 (\beta_C^2 - 1) + \gamma_C^2 \left( (1 - \frac{\vect{v}_B \cdot \vect{v}_C}{c^2}) + \frac{F}{c} \right) \right] & & \text{algebra} \nonumber \\
-  & = \frac{\gamma_B}{\gamma_C} \left[ \gamma_C^2 \left( (1 - \frac{\vect{v}_B \cdot \vect{v}_C}{c^2}) + \frac{F}{c} \right) \right] & & \text{$\gamma_C^2 (1-\beta_C^2) = 1$} \nonumber \\
-  & = \gamma_B \gamma_C \left[ (1 - \frac{\vect{v}_B \cdot \vect{v}_C}{c^2}) + \frac{F}{c} \right] & & \text{algebra} \label{eqn:scen1c-TC2}
+  & = \frac{\gamma_B}{\gamma_C} \left[ 1 + \frac{\gamma_C^2}{c^2} \left( (v_C^2 - \vec{v}_B \cdot \vec{v}_C) + \sqrt{(v_C^2 - \vec{v}_B \cdot \vec{v}_C)^2  + (1-\beta_C^2)c^2 |\vec{v}_C - \vec{v}_B|^2} \right) \right] \nonumber \\
+  & = \frac{\gamma_B}{\gamma_C} \left[ 1 + \frac{\gamma_C^2}{c^2} \left( (v_C^2 - \vec{v}_B \cdot \vec{v}_C) + cF \right) \right] & & \text{substitute $F$} \nonumber \\
+  & = \frac{\gamma_B}{\gamma_C} \left[ 1 + \gamma_C^2 \left( \frac{v_C^2}{c^2} - \frac{\vec{v}_B \cdot \vec{v}_C}{c^2} + \frac{F}{c} \right) \right] & & \text{algebra} \nonumber \\
+  & = \frac{\gamma_B}{\gamma_C} \left[ 1 + \gamma_C^2 \left( (\beta_C^2 - 1) + (1 - \frac{\vec{v}_B \cdot \vec{v}_C}{c^2}) + \frac{F}{c} \right) \right] & & \text{algebra, $\beta_C=v_C/c$} \nonumber \\
+  & = \frac{\gamma_B}{\gamma_C} \left[ 1 + \gamma_C^2 (\beta_C^2 - 1) + \gamma_C^2 \left( (1 - \frac{\vec{v}_B \cdot \vec{v}_C}{c^2}) + \frac{F}{c} \right) \right] & & \text{algebra} \nonumber \\
+  & = \frac{\gamma_B}{\gamma_C} \left[ \gamma_C^2 \left( (1 - \frac{\vec{v}_B \cdot \vec{v}_C}{c^2}) + \frac{F}{c} \right) \right] & & \text{$\gamma_C^2 (1-\beta_C^2) = 1$} \nonumber \\
+  & = \gamma_B \gamma_C \left[ (1 - \frac{\vec{v}_B \cdot \vec{v}_C}{c^2}) + \frac{F}{c} \right] & & \text{algebra} \label{eqn:scen1c-TC2}
 \end{align}
 Define $K$ like that given in Lemma~\ref{lem:magnitudeRelVecMinus1}:
 \begin{equation}
-K = 1 - \frac{\vect{v}_B \cdot \vect{v}_C}{c^2} \nonumber
+K = 1 - \frac{\vec{v}_B \cdot \vec{v}_C}{c^2} \nonumber
 \end{equation}
 and we see that we can write Equation~\eqref{eqn:scen1c-TC2} as:
 \begin{equation}
@@ -3478,10 +3455,10 @@ and we see that we can write Equation~\eqref{eqn:scen1c-TC2} as:
 \end{equation}
 Also, we can write Equation~\eqref{eqn:lemmavminusupart3} as:
 \begin{equation}
-|\vect{v}_{rel}| = |\vect{v}_C \ominus \vect{v}_B| = \frac{F}{K} \label{eqn:scen1c-vreldefn}
+|\vec{v}_{rel}| = |\vec{v}_C \ominus \vec{v}_B| = \frac{F}{K} \label{eqn:scen1c-vreldefn}
 \end{equation}
 Let $\beta_{rel} = v_{rel}/c$.  Then the Doppler factor for this
-relative velocity $\vect{v}_{rel}$ is:
+relative velocity $\vec{v}_{rel}$ is:
 \begin{align}
 D_{rel}
   & = \sqrt{ \frac{1+\beta_{rel}}{1-\beta_{rel}} } \nonumber \\
@@ -3493,7 +3470,7 @@ D_{rel}
 Find a way to rewrite $(cK)^2-F^2$:
 \begin{align}
 (cK)^2 - F^2
-  & = \left( c (1 - \frac{\vect{v}_B \cdot \vect{v}_C}{c^2}) \right)^2 - \left( |\vect{v}_C - \vect{v}_B|^2 - \frac{v_C^2 v_B^2 \sin^2 \theta}{c^2} \right) & & \text{defn. of $K,F$} \nonumber \\
+  & = \left( c (1 - \frac{\vec{v}_B \cdot \vec{v}_C}{c^2}) \right)^2 - \left( |\vec{v}_C - \vec{v}_B|^2 - \frac{v_C^2 v_B^2 \sin^2 \theta}{c^2} \right) & & \text{defn. of $K,F$} \nonumber \\
   & = \left( c^2 - 2 v_B v_C \cos \theta + \frac{v_B^2 v_C^2 \cos^2 \theta}{c^2} \right) - (v_C^2 - 2 v_B v_C \cos \theta + v_B^2) + \frac{v_C^2 v_B^2 \sin^2 \theta}{c^2} & & \text{algebra} \nonumber \\
   & = c^2 + \frac{v_B^2 v_C^2}{c^2} - (v_B^2 + v_C^2) & & \text{algebra} \nonumber \\
   & = c^2 \left( 1 - \frac{v_B^2}{c^2} - \frac{v_C^2}{c^2} + \frac{v_B^2}{c^2} \frac{v_C^2}{c^2} \right) & & \text{algebra} \nonumber \\
@@ -3516,7 +3493,7 @@ Equation~\eqref{eqn:scen1c-TC4}.
 In addition to the proof above, I have written a simple
 program~\cite{FingerhutScenario1c-program} that demonstrates those
 equations give the same result for many randomly selected pairs of
-values for $\vect{v}_B$, $\vect{v}_C$, which is strong
+values for $\vec{v}_B$, $\vec{v}_C$, which is strong
 evidence that there are no mistakes in the proof.
 
 
@@ -3538,26 +3515,26 @@ $B$'s time when it receives the $n$-th pulse from $C$, as measured on
 $A$'s clock, is:
 \begin{align*}
 e_{B}(n)
-  & = t_{0,A} + \gamma_C nT_C + \frac{\gamma_B^2}{c^2} (\gamma_C nT_C + t_{0,A}) \left[ (v_B^2 - \vect{v}_C \cdot \vect{v}_B) + \sqrt{ (v_B^2 - \vect{v}_C \cdot \vect{v}_B)^2  + (1-\beta_B^2)c^2 |\vect{v}_B - \vect{v}_C|^2 } \right]
+  & = t_{0,A} + \gamma_C nT_C + \frac{\gamma_B^2}{c^2} (\gamma_C nT_C + t_{0,A}) \left[ (v_B^2 - \vec{v}_C \cdot \vec{v}_B) + \sqrt{ (v_B^2 - \vec{v}_C \cdot \vec{v}_B)^2  + (1-\beta_B^2)c^2 |\vec{v}_B - \vec{v}_C|^2 } \right]
 \end{align*}
 The period (measured on $A$'s clock) between $B$ receiving consecutive
 pulses is:
 \begin{align*}
 e_{B}(n+1) - e_{B}(n)
-  & = \gamma_C T_C \left[ 1 + \frac{\gamma_B^2}{c^2} \left( (v_B^2 - \vect{v}_C \cdot \vect{v}_B) + \sqrt{ (v_B^2 - \vect{v}_C \cdot \vect{v}_B)^2  + (1-\beta_B^2)c^2 |\vect{v}_B - \vect{v}_C|^2 } \right) \right]
+  & = \gamma_C T_C \left[ 1 + \frac{\gamma_B^2}{c^2} \left( (v_B^2 - \vec{v}_C \cdot \vec{v}_B) + \sqrt{ (v_B^2 - \vec{v}_C \cdot \vec{v}_B)^2  + (1-\beta_B^2)c^2 |\vec{v}_B - \vec{v}_C|^2 } \right) \right]
 \end{align*}
 Then we divide by $\gamma_B$ to calculate the period between $B$
 receiving pulses, as measured on $B$'s slower-running clock:
 \begin{align*}
 \frac{T_B}{T_C}
-  & = \frac{\gamma_C}{\gamma_B} \left[ 1 + \frac{\gamma_B^2}{c^2} \left( (v_B^2 - \vect{v}_C \cdot \vect{v}_B) + \sqrt{ (v_B^2 - \vect{v}_C \cdot \vect{v}_B)^2  + (1-\beta_B^2)c^2 |\vect{v}_B - \vect{v}_C|^2 } \right) \right]
+  & = \frac{\gamma_C}{\gamma_B} \left[ 1 + \frac{\gamma_B^2}{c^2} \left( (v_B^2 - \vec{v}_C \cdot \vec{v}_B) + \sqrt{ (v_B^2 - \vec{v}_C \cdot \vec{v}_B)^2  + (1-\beta_B^2)c^2 |\vec{v}_B - \vec{v}_C|^2 } \right) \right]
 \end{align*}
 By the same set of steps at the beginning of
 Appendix~\ref{app:scen1c-Bsending-relvel} that led to finding $F$ of
 Equation~\eqref{eqn:scen1c-F}, the expression under the radical above
 will give exactly the same formula for $F$.  Note that expression is
-symmetric in $\vect{v}_B, \vect{v}_C$, i.e. swapping the values of
-$\vect{v}_B$ and $\vect{v}_C$ will give the same value for $F$.
+symmetric in $\vec{v}_B, \vec{v}_C$, i.e. swapping the values of
+$\vec{v}_B$ and $\vec{v}_C$ will give the same value for $F$.
 Continuing, a similar sequence of steps as in
 Appendix~\ref{app:scen1c-Bsending-relvel} leads to:
 \begin{equation}
@@ -3565,11 +3542,11 @@ Appendix~\ref{app:scen1c-Bsending-relvel} leads to:
   = \gamma_B \gamma_C \left( K + \frac{F}{c} \right) \label{eqn:scen1c-TC5}
 \end{equation}
 where $K$ and $F$ are exactly the same as in that appendix.
-$K$ is also symmetric in $\vect{v}_B, \vect{v}_C$, as $F$ is.
+$K$ is also symmetric in $\vec{v}_B, \vec{v}_C$, as $F$ is.
 
 By Lemma~\ref{lem:magnitudeRelVecPlusMinus},
-$|\vect{v}_B \ominus \vect{v}_C|$ is also symmetric in
-$\vect{v}_B, \vect{v}_C$.
+$|\vec{v}_B \ominus \vec{v}_C|$ is also symmetric in
+$\vec{v}_B, \vec{v}_C$.
 So we get the same result for the period of pulses sent from $C$ to
 $B$ as we got for pulses from $B$ to $C$:
 \begin{equation}
@@ -3577,7 +3554,7 @@ $B$ as we got for pulses from $B$ to $C$:
   = D_{rel}
   = \sqrt{ \frac{1+\beta_{rel}}{1-\beta_{rel}} }
 \end{equation}
-where $\beta_{rel} = v_{rel}/c = |\vect{v}_B \ominus \vect{v}_C|/c$.
+where $\beta_{rel} = v_{rel}/c = |\vec{v}_B \ominus \vec{v}_C|/c$.
 
 
 \section{Details of Scenario 2b calculations}
@@ -3636,15 +3613,15 @@ s_3 & = x_{S,0} + \frac{Lv_S}{\gamma_R(v_S - v_R)} + \frac{L}{2\gamma_S} & & \te
 In the symbols used for Lemma~\ref{lem:IntersectingSpreadingPulse},
 here are the relevant details about event 2 and $A$:
 \begin{align*}
-\vect{v} & = (v_R, 0) & & \text{$A$ velocity same as $R$} \\
-\vect{s} & = (s_2,0) = (x_{S,0} + \frac{L}{\gamma_S} \left( \frac{v_S}{v_S - v_R} - \frac{1}{2} \right), 0) & & \text{event 2 pulse is from left end of $R$, Eqn.~\eqref{eqn:scen2b-event2xcoord}} \\
+\vec{v} & = (v_R, 0) & & \text{$A$ velocity same as $R$} \\
+\vec{s} & = (s_2,0) = (x_{S,0} + \frac{L}{\gamma_S} \left( \frac{v_S}{v_S - v_R} - \frac{1}{2} \right), 0) & & \text{event 2 pulse is from left end of $R$, Eqn.~\eqref{eqn:scen2b-event2xcoord}} \\
 t_0 & = q_2 = \frac{L}{\gamma_S(v_S - v_R)} & & \text{event 2 pulse time from Eqn.~\eqref{eqn:scen2b-event2time}} \\
-\vect{s} + \vect{r}_1 & = (x_{R,0}, D) = (x_{S,0} + \frac{L}{2} ( \frac{1}{\gamma_R} + \frac{1}{\gamma_S} ), D) & & \text{location of $A$ at time 0} \\
+\vec{s} + \vec{r}_1 & = (x_{R,0}, D) = (x_{S,0} + \frac{L}{2} ( \frac{1}{\gamma_R} + \frac{1}{\gamma_S} ), D) & & \text{location of $A$ at time 0} \\
 t_1 & = 0 \\
-\vect{r}_1 & = (\frac{L}{2\gamma_R} + \frac{L}{\gamma_S} - \frac{Lv_S}{\gamma_S(v_S-v_R)}, D) & & \text{subtract $\vect{s}$ from $\vect{s}+\vect{r}_1$} \\
-\vect{r}_0
-  & = \vect{r}_1 + \vect{v}_R(t_0-t_1) \\
-  & = (\frac{L}{2\gamma_R} + \frac{L}{\gamma_S} - \frac{Lv_S}{\gamma_S(v_S-v_R)} + \frac{Lv_R}{\gamma_S(v_S - v_R)}, D) & & \text{substitute $\vect{r}_1$ and $t_0$ from above} \\
+\vec{r}_1 & = (\frac{L}{2\gamma_R} + \frac{L}{\gamma_S} - \frac{Lv_S}{\gamma_S(v_S-v_R)}, D) & & \text{subtract $\vec{s}$ from $\vec{s}+\vec{r}_1$} \\
+\vec{r}_0
+  & = \vec{r}_1 + \vec{v}_R(t_0-t_1) \\
+  & = (\frac{L}{2\gamma_R} + \frac{L}{\gamma_S} - \frac{Lv_S}{\gamma_S(v_S-v_R)} + \frac{Lv_R}{\gamma_S(v_S - v_R)}, D) & & \text{substitute $\vec{r}_1$ and $t_0$ from above} \\
 %  & = (\frac{L}{2\gamma_R} + \frac{L}{\gamma_S} - \frac{L(v_S-v_R)}{\gamma_S(v_S-v_R)}, D) & & \text{algebra} \\
   & = (\frac{L}{2\gamma_R} + \frac{L}{\gamma_S} - \frac{L}{\gamma_S}, D) & & \text{algebra} \\
   & = (\frac{L}{2\gamma_R}, D) & & \text{algebra}
@@ -3661,15 +3638,15 @@ e_{2,A} & = \frac{L}{\gamma_S(v_S - v_R)} + \frac{\gamma_R^2}{c^2} \left[ \frac{
 In the symbols used for Lemma~\ref{lem:IntersectingSpreadingPulse},
 here are the relevant details about event 3 and $A$:
 \begin{align*}
-\vect{v} & = (v_R, 0) & & \text{$A$ velocity same as $R$} \\
-\vect{s} & = (s_3,0) = (x_{S,0} + \frac{Lv_S}{\gamma_R(v_S - v_R)} + \frac{L}{2\gamma_S}, 0) & & \text{event 3 pulse is from right end of $R$, Eqn.~\eqref{eqn:scen2b-event3xcoord}} \\
+\vec{v} & = (v_R, 0) & & \text{$A$ velocity same as $R$} \\
+\vec{s} & = (s_3,0) = (x_{S,0} + \frac{Lv_S}{\gamma_R(v_S - v_R)} + \frac{L}{2\gamma_S}, 0) & & \text{event 3 pulse is from right end of $R$, Eqn.~\eqref{eqn:scen2b-event3xcoord}} \\
 t_0 & = q_3 = \frac{L}{\gamma_R(v_S - v_R)} & & \text{event 3 pulse time from Eqn.~\eqref{eqn:scen2b-event3time}} \\
-\vect{s} + \vect{r}_1 & = (x_{R,0}, D) = (x_{S,0} + \frac{L}{2} ( \frac{1}{\gamma_R} + \frac{1}{\gamma_S} ), D) & & \text{location of $A$ at time 0} \\
+\vec{s} + \vec{r}_1 & = (x_{R,0}, D) = (x_{S,0} + \frac{L}{2} ( \frac{1}{\gamma_R} + \frac{1}{\gamma_S} ), D) & & \text{location of $A$ at time 0} \\
 t_1 & = 0 \\
-\vect{r}_1 & = (\frac{L}{2\gamma_R} - \frac{Lv_S}{\gamma_R(v_S - v_R)}, D) & & \text{subtract $\vect{s}$ from $\vect{s}+\vect{r}_1$} \\
-\vect{r}_0
-  & = \vect{r}_1 + \vect{v}_R(t_0-t_1) \\
-  & = (\frac{L}{2\gamma_R} - \frac{Lv_S}{\gamma_R(v_S - v_R)} + \frac{Lv_R}{\gamma_R(v_S - v_R)}, D) & & \text{substitute $\vect{r}_1$ and $t_0$ from above} \\
+\vec{r}_1 & = (\frac{L}{2\gamma_R} - \frac{Lv_S}{\gamma_R(v_S - v_R)}, D) & & \text{subtract $\vec{s}$ from $\vec{s}+\vec{r}_1$} \\
+\vec{r}_0
+  & = \vec{r}_1 + \vec{v}_R(t_0-t_1) \\
+  & = (\frac{L}{2\gamma_R} - \frac{Lv_S}{\gamma_R(v_S - v_R)} + \frac{Lv_R}{\gamma_R(v_S - v_R)}, D) & & \text{substitute $\vec{r}_1$ and $t_0$ from above} \\
   & = (\frac{L}{2\gamma_R} - \frac{L}{\gamma_R}, D) & & \text{algebra} \\
   & = (-\frac{L}{2\gamma_R}, D) & & \text{algebra}
 \end{align*}
@@ -3712,15 +3689,15 @@ be when $R$ and $A$ are at rest.
 In the symbols used for Lemma~\ref{lem:IntersectingSpreadingPulse},
 here are the relevant details about event 2 and $B$:
 \begin{align*}
-\vect{v} & = (v_S, 0) & & \text{$B$ velocity same as $S$} \\
-\vect{s} & = (s_2,0) = (x_{S,0} + \frac{L}{\gamma_S} \left( \frac{v_S}{v_S - v_R} - \frac{1}{2} \right), 0) & & \text{event 2 pulse is from left end of $R$, Eqn.~\eqref{eqn:scen2b-event2xcoord}} \\
+\vec{v} & = (v_S, 0) & & \text{$B$ velocity same as $S$} \\
+\vec{s} & = (s_2,0) = (x_{S,0} + \frac{L}{\gamma_S} \left( \frac{v_S}{v_S - v_R} - \frac{1}{2} \right), 0) & & \text{event 2 pulse is from left end of $R$, Eqn.~\eqref{eqn:scen2b-event2xcoord}} \\
 t_0 & = q_2 = \frac{L}{\gamma_S(v_S - v_R)} & & \text{event 2 pulse time from Eqn.~\eqref{eqn:scen2b-event2time}} \\
-\vect{s} + \vect{r}_1 & = (x_{S,0}, D) & & \text{location of $B$ at time 0} \\
+\vec{s} + \vec{r}_1 & = (x_{S,0}, D) & & \text{location of $B$ at time 0} \\
 t_1 & = 0 \\
-\vect{r}_1 & = (-\frac{L}{\gamma_S} \left( \frac{v_S}{v_S - v_R} - \frac{1}{2} \right), D) & & \text{subtract $\vect{s}$ from $\vect{s}+\vect{r}_1$} \\
-\vect{r}_0
-  & = \vect{r}_1 + \vect{v}_S(t_0-t_1) \\
-  & = (-\frac{L}{\gamma_S} \left( \frac{v_S}{v_S - v_R} - \frac{1}{2} \right) + \frac{Lv_S}{\gamma_S(v_S - v_R)}, D) & & \text{substitute $\vect{r}_1$ and $t_0$ from above} \\
+\vec{r}_1 & = (-\frac{L}{\gamma_S} \left( \frac{v_S}{v_S - v_R} - \frac{1}{2} \right), D) & & \text{subtract $\vec{s}$ from $\vec{s}+\vec{r}_1$} \\
+\vec{r}_0
+  & = \vec{r}_1 + \vec{v}_S(t_0-t_1) \\
+  & = (-\frac{L}{\gamma_S} \left( \frac{v_S}{v_S - v_R} - \frac{1}{2} \right) + \frac{Lv_S}{\gamma_S(v_S - v_R)}, D) & & \text{substitute $\vec{r}_1$ and $t_0$ from above} \\
   & = (\frac{L}{2\gamma_S}, D) & & \text{algebra}
 \end{align*}
 Substitute those into the equation for $t_r$ from
@@ -3735,15 +3712,15 @@ e_{2,B} & = \frac{L}{\gamma_S(v_S - v_R)} + \frac{\gamma_S^2}{c^2} \left[ \frac{
 In the symbols used for Lemma~\ref{lem:IntersectingSpreadingPulse},
 here are the relevant details about event 2 and $B$:
 \begin{align*}
-\vect{v} & = (v_S, 0) & & \text{$B$ velocity same as $S$} \\
-\vect{s} & = (s_3,0) = (x_{S,0} + \frac{Lv_S}{\gamma_R(v_S - v_R)} + \frac{L}{2\gamma_S}, 0) & & \text{event 3 pulse is from right end of $R$, Eqn.~\eqref{eqn:scen2b-event3xcoord}} \\
+\vec{v} & = (v_S, 0) & & \text{$B$ velocity same as $S$} \\
+\vec{s} & = (s_3,0) = (x_{S,0} + \frac{Lv_S}{\gamma_R(v_S - v_R)} + \frac{L}{2\gamma_S}, 0) & & \text{event 3 pulse is from right end of $R$, Eqn.~\eqref{eqn:scen2b-event3xcoord}} \\
 t_0 & = q_3 = \frac{L}{\gamma_R(v_S - v_R)} & & \text{event 3 pulse time from Eqn.~\eqref{eqn:scen2b-event3time}} \\
-\vect{s} + \vect{r}_1 & = (x_{S,0}, D) & & \text{location of $B$ at time 0} \\
+\vec{s} + \vec{r}_1 & = (x_{S,0}, D) & & \text{location of $B$ at time 0} \\
 t_1 & = 0 \\
-\vect{r}_1 & = (-\frac{Lv_S}{\gamma_R(v_S - v_R)} - \frac{L}{2\gamma_S}, D) & & \text{subtract $\vect{s}$ from $\vect{s}+\vect{r}_1$} \\
-\vect{r}_0
-  & = \vect{r}_1 + \vect{v}_S(t_0-t_1) \\
-  & = (-\frac{Lv_S}{\gamma_R(v_S - v_R)} - \frac{L}{2\gamma_S} + \frac{Lv_S}{\gamma_R(v_S - v_R)}, D) & & \text{substitute $\vect{r}_1$ and $t_0$ from above} \\
+\vec{r}_1 & = (-\frac{Lv_S}{\gamma_R(v_S - v_R)} - \frac{L}{2\gamma_S}, D) & & \text{subtract $\vec{s}$ from $\vec{s}+\vec{r}_1$} \\
+\vec{r}_0
+  & = \vec{r}_1 + \vec{v}_S(t_0-t_1) \\
+  & = (-\frac{Lv_S}{\gamma_R(v_S - v_R)} - \frac{L}{2\gamma_S} + \frac{Lv_S}{\gamma_R(v_S - v_R)}, D) & & \text{substitute $\vec{r}_1$ and $t_0$ from above} \\
   & = (-\frac{L}{2\gamma_S}, D) & & \text{algebra}
 \end{align*}
 Substitute those into the equation for $t_r$ from
@@ -3776,9 +3753,9 @@ different $x$ position than $B$ does.  $E$'s initial $x$ coordinate is
 $x_{S,0} + Z$, where $Z$ is any real number.
 
 \begin{align}
-\vect{v} & = \vect{v}_S \\
-\vect{t_1} & = 0 & & \text{lemma lets us pick any time $t_1$ convenient for us} \\
-\vect{s} + \vect{r}_1 & = (x_{S,0} + Z, D) & & \text{$E$ starts at offset $Z$ from $B$'s starting position}
+\vec{v} & = \vec{v}_S \\
+\vec{t_1} & = 0 & & \text{lemma lets us pick any time $t_1$ convenient for us} \\
+\vec{s} + \vec{r}_1 & = (x_{S,0} + Z, D) & & \text{$E$ starts at offset $Z$ from $B$'s starting position}
 \end{align}
 
 
@@ -3788,9 +3765,9 @@ The expression $Z + \frac{L}{2\gamma_S}$ appears often enough that we
 will use the symbol $Z_{+}$ to denote it.
 
 \begin{align}
-\vect{r}_1 & = (Z - q_2v_S + \frac{L}{2\gamma_S}, D) \nonumber \\
-\vect{r}_0 & = \vect{r}_1 + \vect{v}_S (t_0 - t_1) = (Z_{+}, D) & & \text{$t_0=q_2, t_1=0$} \nonumber \\
-\vect{r}_0 \cdot \vect{v}_S & = Z_{+}v_S \\
+\vec{r}_1 & = (Z - q_2v_S + \frac{L}{2\gamma_S}, D) \nonumber \\
+\vec{r}_0 & = \vec{r}_1 + \vec{v}_S (t_0 - t_1) = (Z_{+}, D) & & \text{$t_0=q_2, t_1=0$} \nonumber \\
+\vec{r}_0 \cdot \vec{v}_S & = Z_{+}v_S \\
 r_0^2 & = Z_{+}^2 + D^2 \nonumber \\
 e_{2,E} & = q_2 + \frac{\gamma_S^2}{c^2} \left[ Z_{+}v_S + \sqrt{ Z_{+}^2v_S^2 + (1-\beta_S^2)c^2(Z_{+}^2 + D^2) } \right] \nonumber
 \end{align}
@@ -3802,9 +3779,9 @@ The expression $Z - \frac{L}{2\gamma_S}$ appears often enough that we
 will use the symbol $Z_{-}$ to denote it.
 
 \begin{align}
-\vect{r}_1 & = (Z - q_3v_S - \frac{L}{2\gamma_S}, D) \nonumber \\
-\vect{r}_0 & = \vect{r}_1 + \vect{v}_S (t_0 - t_1) = (Z_{-}, D) & & \text{$t_0=q_3, t_1=0$} \nonumber \\
-\vect{r}_0 \cdot \vect{v}_S & = Z_{-}v_S \\
+\vec{r}_1 & = (Z - q_3v_S - \frac{L}{2\gamma_S}, D) \nonumber \\
+\vec{r}_0 & = \vec{r}_1 + \vec{v}_S (t_0 - t_1) = (Z_{-}, D) & & \text{$t_0=q_3, t_1=0$} \nonumber \\
+\vec{r}_0 \cdot \vec{v}_S & = Z_{-}v_S \\
 r_0^2 & = Z_{-}^2 + D^2 \nonumber \\
 e_{3,E} & = q_3 + \frac{\gamma_S^2}{c^2} \left[ Z_{-}v_S + \sqrt{ Z_{-}^2v_S^2 + (1-\beta_S^2)c^2(Z_{-}^2 + D^2) } \right] \nonumber
 \end{align}
@@ -3919,9 +3896,9 @@ Lemma~\ref{lem:IntersectingSpreadingPulse} to determine the times when
 the light pulses from both events will reach each observer.
 It is useful to define these vectors:
 \begin{align}
-\vect{R} & = (w_R, h, 0) & & \text{offset from center of $R$ to its top right end} \\
-\vect{S} & = (w_S, h, 0) & & \text{offset from center of $S$ to its top right end} \\
-\vect{D} & = (0, 0, D) & & \text{offset from center of $R$ ($S$) to observer $A$ ($B$)}
+\vec{R} & = (w_R, h, 0) & & \text{offset from center of $R$ to its top right end} \\
+\vec{S} & = (w_S, h, 0) & & \text{offset from center of $S$ to its top right end} \\
+\vec{D} & = (0, 0, D) & & \text{offset from center of $R$ ($S$) to observer $A$ ($B$)}
 \end{align}
 
 Here are the details of each event, given using the symbols of that
@@ -3932,7 +3909,7 @@ lemma.
 
 \begin{align}
 t_0 & = 0 \\
-\vect{s} & = x_R(t_0) - \vect{R} = -\vect{R} & & \text{$-\vect{R}$ is offset from $R$'s center to event 1}
+\vec{s} & = x_R(t_0) - \vec{R} = -\vec{R} & & \text{$-\vec{R}$ is offset from $R$'s center to event 1}
 \end{align}
 
 
@@ -3949,11 +3926,11 @@ q_2 & = \frac{2(w_R - w_S)}{v_S - v_R} \label{eqn:scen3b-event2time}
 
 \begin{align}
 t_0 & = q_2 = \frac{2(w_R - w_S)}{v_S - v_R} \\
-\vect{s} & = x_R(q_2) + \vect{R} = \vect{f} + \vect{R} & & \text{$+\vect{R}$ is offset from $R$'s center to event 2}
+\vec{s} & = x_R(q_2) + \vec{R} = \vec{f} + \vec{R} & & \text{$+\vec{R}$ is offset from $R$'s center to event 2}
 \end{align}
 where:
 \begin{align}
-\vect{f} & = q_2 \vect{v}_R
+\vec{f} & = q_2 \vec{v}_R
 \end{align}
 
 Here are the details of each observer, given using the symbols of the
@@ -3963,31 +3940,31 @@ lemma.
 \paragraph{Observer $A$:}
 
 \begin{align}
-\vect{v} & = \vect{v}_R \\
-\vect{t_1} & = 0 & & \text{lemma lets us pick any time $t_1$ convenient for us} \\
-\vect{s} + \vect{r}_1 & = \vect{D} & & \text{at that time we know $A$ is above the origin}
+\vec{v} & = \vec{v}_R \\
+\vec{t_1} & = 0 & & \text{lemma lets us pick any time $t_1$ convenient for us} \\
+\vec{s} + \vec{r}_1 & = \vec{D} & & \text{at that time we know $A$ is above the origin}
 \end{align}
 
 
 \paragraph{Observer $B$:}
 
 \begin{align}
-\vect{v} & = \vect{v}_S \\
-\vect{t_1} & = 0 & & \text{lemma lets us pick any time $t_1$ convenient for us} \\
-\vect{s} + \vect{r}_1 & = x_{S,0}\ihat + \vect{D} = (w_S - w_R)\ihat + \vect{D} & & \text{$B$ is above $S$'s center}
+\vec{v} & = \vec{v}_S \\
+\vec{t_1} & = 0 & & \text{lemma lets us pick any time $t_1$ convenient for us} \\
+\vec{s} + \vec{r}_1 & = x_{S,0}\ihat + \vec{D} = (w_S - w_R)\ihat + \vec{D} & & \text{$B$ is above $S$'s center}
 \end{align}
 
 
 \paragraph{Observer $D$:}
 
-Note that we want $\vect{v}_D$ to be related to $\vect{v}_R$ and
-$\vect{v}_S$ such that $D$'s rapidity (see
+Note that we want $\vec{v}_D$ to be related to $\vec{v}_R$ and
+$\vec{v}_S$ such that $D$'s rapidity (see
 Appendix~\ref{app:1drelVelocityUsingHyperbolicFns} ) is the average of
 the rapidity of $R$ and $S$.
 \begin{align}
-\vect{v} & = \vect{v}_D = \beta_D c = \frac{\beta_R\gamma_R + \beta_S\gamma_S}{\gamma_R + \gamma_S} c & & \text{Lemma~\ref{lem:halfRapidityDifference} with $\eta_1 = \tanh^{-1}\beta_R$ and $\eta_2 = -\tanh^{-1}\beta_S$} \\
-\vect{t_1} & = 0 & & \text{lemma lets us pick any time $t_1$ convenient for us} \\
-\vect{s} + \vect{r}_1 & = -k\ihat + \vect{D} & & \text{$k$ to be determined later}
+\vec{v} & = \vec{v}_D = \beta_D c = \frac{\beta_R\gamma_R + \beta_S\gamma_S}{\gamma_R + \gamma_S} c & & \text{Lemma~\ref{lem:halfRapidityDifference} with $\eta_1 = \tanh^{-1}\beta_R$ and $\eta_2 = -\tanh^{-1}\beta_S$} \\
+\vec{t_1} & = 0 & & \text{lemma lets us pick any time $t_1$ convenient for us} \\
+\vec{s} + \vec{r}_1 & = -k\ihat + \vec{D} & & \text{$k$ to be determined later}
 \end{align}
 
 Now all that is left is applying
@@ -3998,10 +3975,10 @@ observer of interest to us, and some algebra to simplify.
 \paragraph{Event 1, Observer $A$:}
 
 \begin{align*}
-\vect{r}_1 & = \vect{D} - (-\vect{R}) = \vect{R} + \vect{D} \\
-\vect{r}_0 & = \vect{r}_1 + \vect{v}_R (t_0 - t_1) = \vect{r}_1 \\
-\vect{r}_0 \cdot \vect{v}_R & = w_Rv_R \\
-r_0^2 & = R^2 + D^2 & & \text{$\vect{R} \cdot \vect{D} = 0$} \\
+\vec{r}_1 & = \vec{D} - (-\vec{R}) = \vec{R} + \vec{D} \\
+\vec{r}_0 & = \vec{r}_1 + \vec{v}_R (t_0 - t_1) = \vec{r}_1 \\
+\vec{r}_0 \cdot \vec{v}_R & = w_Rv_R \\
+r_0^2 & = R^2 + D^2 & & \text{$\vec{R} \cdot \vec{D} = 0$} \\
 e_{1,A} & = \frac{\gamma_R^2}{c^2} \left[ w_Rv_R + \sqrt{ (w_Rv_R)^2 + (1-\beta_R^2)c^2r_0^2 } \right]
 \end{align*}
 
@@ -4009,13 +3986,13 @@ e_{1,A} & = \frac{\gamma_R^2}{c^2} \left[ w_Rv_R + \sqrt{ (w_Rv_R)^2 + (1-\beta_
 \paragraph{Event 2, Observer $A$:}
 
 \begin{align*}
-\vect{r}_1 & = \vect{D} - (\vect{f}+\vect{R}) = \vect{D} - \vect{f} - \vect{R} \\
-\vect{r}_0
-  & = \vect{r}_1 + \vect{v}_R (t_0 - t_1) \\
-  & = (\vect{D} - \vect{f} - \vect{R}) + \vect{v}_R q_2 \\
-  & = \vect{D} - \vect{R} & & \text{$\vect{f}$ and $\vect{v}_R q_2$ are equal and cancel} \\
-\vect{r}_0 \cdot \vect{v}_R & = -w_Rv_R & & \text{$\vect{D} \cdot \vect{v}_R = 0$} \\
-r_0^2 & = R^2 + D^2 & & \text{$\vect{R} \cdot \vect{D} = 0$} \\
+\vec{r}_1 & = \vec{D} - (\vec{f}+\vec{R}) = \vec{D} - \vec{f} - \vec{R} \\
+\vec{r}_0
+  & = \vec{r}_1 + \vec{v}_R (t_0 - t_1) \\
+  & = (\vec{D} - \vec{f} - \vec{R}) + \vec{v}_R q_2 \\
+  & = \vec{D} - \vec{R} & & \text{$\vec{f}$ and $\vec{v}_R q_2$ are equal and cancel} \\
+\vec{r}_0 \cdot \vec{v}_R & = -w_Rv_R & & \text{$\vec{D} \cdot \vec{v}_R = 0$} \\
+r_0^2 & = R^2 + D^2 & & \text{$\vec{R} \cdot \vec{D} = 0$} \\
 e_{2,A} & = q_2 + \frac{\gamma_R^2}{c^2} \left[ -w_Rv_R + \sqrt{ (w_Rv_R)^2 + (1-\beta_R^2)c^2r_0^2 } \right]
 \end{align*}
 
@@ -4035,10 +4012,10 @@ e_{2,A} - e_{1,A}
 \paragraph{Event 1, Observer $B$:}
 
 \begin{align*}
-\vect{r}_1 & = (w_S - w_R)\ihat + \vect{D} - (-\vect{R}) = (w_S - w_R)\ihat + \vect{R} + \vect{D} \\
-\vect{r}_0 & = \vect{r}_1 + \vect{v}_R (t_0 - t_1) = \vect{r}_1 \\
-\vect{r}_0 \cdot \vect{v}_S & = (w_S - w_R)v_S + w_Rv_S = w_Sv_S \\
-r_0^2 & = ((w_S-w_R)\ihat + \vect{R})^2 + D^2 & & \text{$\vect{R} \cdot \vect{D} = 0$} \\
+\vec{r}_1 & = (w_S - w_R)\ihat + \vec{D} - (-\vec{R}) = (w_S - w_R)\ihat + \vec{R} + \vec{D} \\
+\vec{r}_0 & = \vec{r}_1 + \vec{v}_R (t_0 - t_1) = \vec{r}_1 \\
+\vec{r}_0 \cdot \vec{v}_S & = (w_S - w_R)v_S + w_Rv_S = w_Sv_S \\
+r_0^2 & = ((w_S-w_R)\ihat + \vec{R})^2 + D^2 & & \text{$\vec{R} \cdot \vec{D} = 0$} \\
 e_{1,B} & = \frac{\gamma_S^2}{c^2} \left[ w_Sv_S + \sqrt{ (w_Sv_S)^2 + (1-\beta_S^2)c^2r_0^2 } \right]
 \end{align*}
 
@@ -4046,20 +4023,20 @@ e_{1,B} & = \frac{\gamma_S^2}{c^2} \left[ w_Sv_S + \sqrt{ (w_Sv_S)^2 + (1-\beta_
 \paragraph{Event 2, Observer $B$:}
 
 \begin{align*}
-\vect{r}_1 & = (w_S - w_R)\ihat + \vect{D} - (\vect{f} + \vect{R}) = (w_S - w_R)\ihat - \vect{f} - \vect{R} + \vect{D} \\
-\vect{r}_0
-  & = \vect{r}_1 + \vect{v}_R (t_0 - t_1) \\
-  & = (w_S - w_R)\ihat - \vect{f} - \vect{R} + \vect{D} + \vect{v}_S q_2 \\
-  & = (w_S - w_R)\ihat + q_2 (\vect{v}_S - \vect{v}_R) - \vect{R} + \vect{D} & & \text{$\vect{f} = q_2 \vect{v}_R$} \\
-  & = (w_S - w_R)\ihat + \frac{2(w_R - w_S)}{v_S - v_R} (\vect{v}_S - \vect{v}_R) - \vect{R} + \vect{D} & & \text{defn. of $q_2$} \\
-  & = (w_S - w_R)\ihat + 2(w_R - w_S) \ihat - \vect{R} + \vect{D} & & \text{algebra} \\
-  & = (w_R - w_S) \ihat - \vect{R} + \vect{D} & & \text{algebra} \\
-\vect{r}_0 \cdot \vect{v}_S
+\vec{r}_1 & = (w_S - w_R)\ihat + \vec{D} - (\vec{f} + \vec{R}) = (w_S - w_R)\ihat - \vec{f} - \vec{R} + \vec{D} \\
+\vec{r}_0
+  & = \vec{r}_1 + \vec{v}_R (t_0 - t_1) \\
+  & = (w_S - w_R)\ihat - \vec{f} - \vec{R} + \vec{D} + \vec{v}_S q_2 \\
+  & = (w_S - w_R)\ihat + q_2 (\vec{v}_S - \vec{v}_R) - \vec{R} + \vec{D} & & \text{$\vec{f} = q_2 \vec{v}_R$} \\
+  & = (w_S - w_R)\ihat + \frac{2(w_R - w_S)}{v_S - v_R} (\vec{v}_S - \vec{v}_R) - \vec{R} + \vec{D} & & \text{defn. of $q_2$} \\
+  & = (w_S - w_R)\ihat + 2(w_R - w_S) \ihat - \vec{R} + \vec{D} & & \text{algebra} \\
+  & = (w_R - w_S) \ihat - \vec{R} + \vec{D} & & \text{algebra} \\
+\vec{r}_0 \cdot \vec{v}_S
   & = (w_R - w_S)v_S - w_Rv_S \\
   & = - w_Sv_S \\
 r_0^2
-  & = (-(w_S-w_R)\ihat - \vect{R})^2 + D^2 & & \text{$\vect{R} \cdot \vect{D} = 0$} \\
-  & = ((w_S-w_R)\ihat + \vect{R})^2 + D^2 & & \text{same as for Event 1, Observer $B$ above} \\
+  & = (-(w_S-w_R)\ihat - \vec{R})^2 + D^2 & & \text{$\vec{R} \cdot \vec{D} = 0$} \\
+  & = ((w_S-w_R)\ihat + \vec{R})^2 + D^2 & & \text{same as for Event 1, Observer $B$ above} \\
 e_{2,B} & = q_2 + \frac{\gamma_S^2}{c^2} \left[ -w_Sv_S + \sqrt{ (w_Sv_S)^2 + (1-\beta_S^2)c^2r_0^2 } \right]
 \end{align*}
 
@@ -4079,10 +4056,10 @@ e_{2,B} - e_{1,B}
 \paragraph{Event 1, Observer $D$:}
 
 \begin{align}
-\vect{r}_1 & = -k\ihat + \vect{D} - (-\vect{R}) = \vect{R} - k\ihat + \vect{D} \nonumber \\
-\vect{r}_0 & = \vect{r}_1 + \vect{v}_R (t_0 - t_1) = \vect{r}_1 & & \text{$t_0=t_1=0$} \nonumber \\
-\vect{r}_0 \cdot \vect{v}_D & = w_Rv_D - kv_D \label{eqn:scen3b-event1d-r0v} \\
-r_0^2 & = (w_R-k)^2 + h^2 + D^2 & & \text{$\vect{R} \cdot \vect{D} = 0$} \nonumber \\
+\vec{r}_1 & = -k\ihat + \vec{D} - (-\vec{R}) = \vec{R} - k\ihat + \vec{D} \nonumber \\
+\vec{r}_0 & = \vec{r}_1 + \vec{v}_R (t_0 - t_1) = \vec{r}_1 & & \text{$t_0=t_1=0$} \nonumber \\
+\vec{r}_0 \cdot \vec{v}_D & = w_Rv_D - kv_D \label{eqn:scen3b-event1d-r0v} \\
+r_0^2 & = (w_R-k)^2 + h^2 + D^2 & & \text{$\vec{R} \cdot \vec{D} = 0$} \nonumber \\
 e_{1,D} & = \frac{\gamma_D^2}{c^2} \left[ (w_R-k)v_D + \sqrt{ ((w_R-k)v_D)^2 + (1-\beta_D^2)c^2r_0^2 } \right] \nonumber
 \end{align}
 
@@ -4090,15 +4067,15 @@ e_{1,D} & = \frac{\gamma_D^2}{c^2} \left[ (w_R-k)v_D + \sqrt{ ((w_R-k)v_D)^2 + (
 \paragraph{Event 2, Observer $D$:}
 
 \begin{align}
-\vect{r}_1 & = -k\ihat + \vect{D} - (\vect{f} + \vect{R}) = -\vect{R} - k\ihat - \vect{f} + \vect{D} \nonumber \\
-\vect{r}_0
-  & = \vect{r}_1 + \vect{v}_D (t_0 - t_1) \nonumber \\
-  & = \vect{r}_1 + q_2 \vect{v}_D & & \text{$t_0 - t_1 = q_2$} \nonumber \\
-  & = - \vect{R} - k\ihat - q_2\vect{v}_R + \vect{D} + q_2 \vect{v}_D & & \text{$\vect{f} = q_2 \vect{v}_R$} \nonumber \\
-  & = - \vect{R} - k\ihat + q_2 (\vect{v}_D - \vect{v}_R) + \vect{D} & & \text{algebra} \nonumber \\
-\vect{r}_0 \cdot \vect{v}_D & = - w_Rv_D - kv_D + q_2(v_D-v_R)v_D \label{eqn:scen3b-event2d-r0v} \\
+\vec{r}_1 & = -k\ihat + \vec{D} - (\vec{f} + \vec{R}) = -\vec{R} - k\ihat - \vec{f} + \vec{D} \nonumber \\
+\vec{r}_0
+  & = \vec{r}_1 + \vec{v}_D (t_0 - t_1) \nonumber \\
+  & = \vec{r}_1 + q_2 \vec{v}_D & & \text{$t_0 - t_1 = q_2$} \nonumber \\
+  & = - \vec{R} - k\ihat - q_2\vec{v}_R + \vec{D} + q_2 \vec{v}_D & & \text{$\vec{f} = q_2 \vec{v}_R$} \nonumber \\
+  & = - \vec{R} - k\ihat + q_2 (\vec{v}_D - \vec{v}_R) + \vec{D} & & \text{algebra} \nonumber \\
+\vec{r}_0 \cdot \vec{v}_D & = - w_Rv_D - kv_D + q_2(v_D-v_R)v_D \label{eqn:scen3b-event2d-r0v} \\
 r_0^2
-  & = (-w_R - k + q_2(v_D-v_R))^2 + h^2 + D^2 & & \text{$\vect{R} \cdot \vect{D} = 0$} \nonumber
+  & = (-w_R - k + q_2(v_D-v_R))^2 + h^2 + D^2 & & \text{$\vec{R} \cdot \vec{D} = 0$} \nonumber
 \end{align}
 
 In order for the terms under the radicals to cancel out when we
@@ -4511,26 +4488,26 @@ y' & = y & & \text{Eqn.~\eqref{eqn:1d-lorentz-transform-y-prime}} \\
 z' & = z & & \text{Eqn.~\eqref{eqn:1d-lorentz-transform-z-prime}}
 \end{align*}
 Now frame $S'$ moves relative to frame $S$ with
-an arbitrary 3-D velocity $\vect{v}$, and events in $S$ are at arbitrary
-3-D position $\vect{x}$, and those in $S'$ at position $\vect{x}'$.
+an arbitrary 3-D velocity $\vec{v}$, and events in $S$ are at arbitrary
+3-D position $\vec{x}$, and those in $S'$ at position $\vec{x}'$.
 
 According to ChatGPT, we use these physical facts, which follow from
 isotropy and the 1-D transformation result:
 \begin{itemize}
 \item The boost only mixes time and the spatial component that is
-  \emph{parallel} to the velocity $\vect{v}$, the same way as the 1-D
+  \emph{parallel} to the velocity $\vec{v}$, the same way as the 1-D
   boost.
 \item Perpendicular components are unchanged, i.e. no contraction or
   shift.
 \end{itemize}
 Thus we require that the 1-D relations hold for the direction parallel
-to $\vect{v}$:
+to $\vec{v}$:
 \begin{align}
-t' & = \gamma (t - \frac{\vect{v} \cdot \vect{x}}{c^2}) & & \text{3-D generalization of Eqn.~\eqref{eqn:1d-lorentz-transform-t-prime}} \label{eqn:3d-lorentz-transform-t-prime} \\
-\vect{x}'_{\parallel} & = \gamma (\vect{x}_{\parallel} - \vect{v}t) & & \text{3-D generalization of Eqn.~\eqref{eqn:1d-lorentz-transform-x-prime}} \label{eqn:3d-lorentz-transform-x-prime-parallel} \\
-\vect{x}'_{\perp} & = \vect{x}_{\perp} & & \text{3-D generalization of Eqns.~\eqref{eqn:1d-lorentz-transform-y-prime} and~\eqref{eqn:1d-lorentz-transform-z-prime}} \label{eqn:3d-lorentz-transform-x-prime-perp}
+t' & = \gamma (t - \frac{\vec{v} \cdot \vec{x}}{c^2}) & & \text{3-D generalization of Eqn.~\eqref{eqn:1d-lorentz-transform-t-prime}} \label{eqn:3d-lorentz-transform-t-prime} \\
+\vec{x}'_{\parallel} & = \gamma (\vec{x}_{\parallel} - \vec{v}t) & & \text{3-D generalization of Eqn.~\eqref{eqn:1d-lorentz-transform-x-prime}} \label{eqn:3d-lorentz-transform-x-prime-parallel} \\
+\vec{x}'_{\perp} & = \vec{x}_{\perp} & & \text{3-D generalization of Eqns.~\eqref{eqn:1d-lorentz-transform-y-prime} and~\eqref{eqn:1d-lorentz-transform-z-prime}} \label{eqn:3d-lorentz-transform-x-prime-perp}
 \end{align}
-where equations for $\vect{x}_{\parallel}$ and $\vect{x}_{\perp}$ can
+where equations for $\vec{x}_{\parallel}$ and $\vec{x}_{\perp}$ can
 be found in
 Appendix~\ref{app:decomposeVectorIntoParallelPlusPerpendicular}.
 
@@ -4540,81 +4517,81 @@ Appendix~\ref{app:decomposeVectorIntoParallelPlusPerpendicular}.
 
 The previous section shows the transformation equations from frame $S$
 to $S'$.  By reciprocity, the transformation equations from frame $S'$
-back to $S$ are the same, except with velocity $-\vect{v}$ instead of
-$\vect{v}$.  We show them explicitly here for ease of reference:
+back to $S$ are the same, except with velocity $-\vec{v}$ instead of
+$\vec{v}$.  We show them explicitly here for ease of reference:
 \begin{align*}
-t & = \gamma (t' + \frac{\vect{v} \cdot \vect{x}'}{c^2}) \\
-\vect{x}_{\parallel} & = \gamma (\vect{x}'_{\parallel} + \vect{v}t') \\
-\vect{x}_{\perp} & = \vect{x}'_{\perp}
+t & = \gamma (t' + \frac{\vec{v} \cdot \vec{x}'}{c^2}) \\
+\vec{x}_{\parallel} & = \gamma (\vec{x}'_{\parallel} + \vec{v}t') \\
+\vec{x}_{\perp} & = \vec{x}'_{\perp}
 \end{align*}
 
-Frame $S'$ is moving at velocity $\vect{v}$ relative to frame $S$.
-In frame $S'$ an object moves at constant velocity $\vect{u}'$.
-What velocity $\vect{u}$ does the object move relative to
+Frame $S'$ is moving at velocity $\vec{v}$ relative to frame $S$.
+In frame $S'$ an object moves at constant velocity $\vec{u}'$.
+What velocity $\vec{u}$ does the object move relative to
 an observer at rest in $S$?
 
 In $S'$, the object's equation of motion is
-$\vect{x}' = \vect{u}' t'$.
+$\vec{x}' = \vec{u}' t'$.
 Use transformation equations above to find $t$ and $x$ for the object:
 \begin{align*}
 t
-  & = \gamma (t' + \frac{\vect{v} \cdot \vect{x}'}{c^2}) \\
-  & = \gamma (t' + \frac{\vect{v} \cdot (\vect{u}' t')}{c^2}) & & \text{substitute $\vect{x}' = \vect{u}' t'$} \\
-  & = \gamma t' (1 + \frac{\vect{v} \cdot \vect{u}'}{c^2}) & & \text{algebra}
+  & = \gamma (t' + \frac{\vec{v} \cdot \vec{x}'}{c^2}) \\
+  & = \gamma (t' + \frac{\vec{v} \cdot (\vec{u}' t')}{c^2}) & & \text{substitute $\vec{x}' = \vec{u}' t'$} \\
+  & = \gamma t' (1 + \frac{\vec{v} \cdot \vec{u}'}{c^2}) & & \text{algebra}
 \end{align*}
 \begin{align*}
-\vect{u}_{\parallel}
-  & = \frac{\vect{x}_{\parallel}}{t} \\
-  & = \frac{\gamma}{t} (\vect{x}'_{\parallel} + \vect{v}t') \\
-  & = \frac{\gamma}{t} ((\vect{u}'_{\parallel} t') + \vect{v}t') & & \text{substitute $\vect{x}'_{\parallel} = \vect{u}'_{\parallel} t'$} \\
-  & = \frac{\gamma t'}{t} (\vect{u}'_{\parallel} + \vect{v}) & & \text{algebra} \\
-  & = \left( \frac{\gamma t'}{\gamma t'} \right) \frac{\vect{u}'_{\parallel} + \vect{v}}{1 + \frac{\vect{v} \cdot \vect{u}'}{c^2}} & & \text{substitute $t$, derived above} \\
-  & = \frac{\vect{u}'_{\parallel} + \vect{v}}{1 + \frac{\vect{v} \cdot \vect{u}'}{c^2}} & & \text{algebra}
+\vec{u}_{\parallel}
+  & = \frac{\vec{x}_{\parallel}}{t} \\
+  & = \frac{\gamma}{t} (\vec{x}'_{\parallel} + \vec{v}t') \\
+  & = \frac{\gamma}{t} ((\vec{u}'_{\parallel} t') + \vec{v}t') & & \text{substitute $\vec{x}'_{\parallel} = \vec{u}'_{\parallel} t'$} \\
+  & = \frac{\gamma t'}{t} (\vec{u}'_{\parallel} + \vec{v}) & & \text{algebra} \\
+  & = \left( \frac{\gamma t'}{\gamma t'} \right) \frac{\vec{u}'_{\parallel} + \vec{v}}{1 + \frac{\vec{v} \cdot \vec{u}'}{c^2}} & & \text{substitute $t$, derived above} \\
+  & = \frac{\vec{u}'_{\parallel} + \vec{v}}{1 + \frac{\vec{v} \cdot \vec{u}'}{c^2}} & & \text{algebra}
 \end{align*}
 \begin{align*}
-\vect{u}_{\perp}
-  & = \frac{\vect{x}_{\perp}}{t} \\
-  & = \frac{1}{t} \vect{x}'_{\perp} \\
-  & = \frac{1}{t} \vect{u}'_{\perp} t' & & \text{substitute $\vect{x}'_{\perp} = \vect{u}'_{\perp} t'$} \\
-  & = \frac{\vect{u}'_{\perp} t'}{\gamma t' (1 + \frac{\vect{v} \cdot \vect{u}'}{c^2})} & & \text{substitute $t$, derived above} \\
-  & = \frac{\vect{u}'_{\perp}}{\gamma (1 + \frac{\vect{v} \cdot \vect{u}'}{c^2})} & & \text{cancel $t'$}
+\vec{u}_{\perp}
+  & = \frac{\vec{x}_{\perp}}{t} \\
+  & = \frac{1}{t} \vec{x}'_{\perp} \\
+  & = \frac{1}{t} \vec{u}'_{\perp} t' & & \text{substitute $\vec{x}'_{\perp} = \vec{u}'_{\perp} t'$} \\
+  & = \frac{\vec{u}'_{\perp} t'}{\gamma t' (1 + \frac{\vec{v} \cdot \vec{u}'}{c^2})} & & \text{substitute $t$, derived above} \\
+  & = \frac{\vec{u}'_{\perp}}{\gamma (1 + \frac{\vec{v} \cdot \vec{u}'}{c^2})} & & \text{cancel $t'$}
 \end{align*}
 
 
 \subsection{Derive relativistic velocity subtraction formulas from Lorentz transformations}
 \label{app:3d-derive-relativistic-velocity-subtraction-eqns}
 
-Frame $S'$ is moving at velocity $\vect{v}$ relative to frame $S$.
-In frame $S$ an object moves at constant velocity $\vect{u}$.
-What velocity $\vect{u}'$ does the object move relative to
+Frame $S'$ is moving at velocity $\vec{v}$ relative to frame $S$.
+In frame $S$ an object moves at constant velocity $\vec{u}$.
+What velocity $\vec{u}'$ does the object move relative to
 an observer at rest in $S'$?
 
-In $S$, the object's equation of motion is $\vect{x} = \vect{u} t$.
+In $S$, the object's equation of motion is $\vec{x} = \vec{u} t$.
 Use transformation equations
 in Appendix~\ref{app:3d-lorentz-transformations}
 to find $t'$ and $x'$ for the object:
 \begin{align*}
 t'
-  & = \gamma (t - \frac{\vect{v} \cdot \vect{x}}{c^2}) & & \text{Eqn.~\eqref{eqn:3d-lorentz-transform-t-prime}} \\
-  & = \gamma (t - \frac{\vect{v} \cdot (\vect{u} t)}{c^2}) & & \text{substitute $\vect{x} = \vect{u} t$} \\
-  & = \gamma t (1 - \frac{\vect{v} \cdot \vect{u}}{c^2}) & & \text{algebra}
+  & = \gamma (t - \frac{\vec{v} \cdot \vec{x}}{c^2}) & & \text{Eqn.~\eqref{eqn:3d-lorentz-transform-t-prime}} \\
+  & = \gamma (t - \frac{\vec{v} \cdot (\vec{u} t)}{c^2}) & & \text{substitute $\vec{x} = \vec{u} t$} \\
+  & = \gamma t (1 - \frac{\vec{v} \cdot \vec{u}}{c^2}) & & \text{algebra}
 \end{align*}
 \begin{align*}
-\vect{u}'_{\parallel}
-  & = \frac{\vect{x}'_{\parallel}}{t'} \\
-  & = \frac{\gamma}{t'} (\vect{x}_{\parallel} - \vect{v}t) & & \text{Eqn.~\eqref{eqn:3d-lorentz-transform-x-prime-parallel}} \\
-  & = \frac{\gamma}{t'} ((\vect{u}_{\parallel} t) - \vect{v}t) & & \text{substitute $\vect{x}_{\parallel} = \vect{u}_{\parallel} t$} \\
-  & = \frac{\gamma t}{t'} (\vect{u}_{\parallel} - \vect{v}) & & \text{algebra} \\
-  & = \left( \frac{\gamma t}{\gamma t} \right) \frac{\vect{u}_{\parallel} - \vect{v}}{1 - \frac{\vect{v} \cdot \vect{u}}{c^2}} & & \text{substitute $t'$, derived above} \\
-  & = \frac{\vect{u}_{\parallel} - \vect{v}}{1 - \frac{\vect{v} \cdot \vect{u}}{c^2}} & & \text{algebra}
+\vec{u}'_{\parallel}
+  & = \frac{\vec{x}'_{\parallel}}{t'} \\
+  & = \frac{\gamma}{t'} (\vec{x}_{\parallel} - \vec{v}t) & & \text{Eqn.~\eqref{eqn:3d-lorentz-transform-x-prime-parallel}} \\
+  & = \frac{\gamma}{t'} ((\vec{u}_{\parallel} t) - \vec{v}t) & & \text{substitute $\vec{x}_{\parallel} = \vec{u}_{\parallel} t$} \\
+  & = \frac{\gamma t}{t'} (\vec{u}_{\parallel} - \vec{v}) & & \text{algebra} \\
+  & = \left( \frac{\gamma t}{\gamma t} \right) \frac{\vec{u}_{\parallel} - \vec{v}}{1 - \frac{\vec{v} \cdot \vec{u}}{c^2}} & & \text{substitute $t'$, derived above} \\
+  & = \frac{\vec{u}_{\parallel} - \vec{v}}{1 - \frac{\vec{v} \cdot \vec{u}}{c^2}} & & \text{algebra}
 \end{align*}
 \begin{align*}
-\vect{u}'_{\perp}
-  & = \frac{\vect{x}'_{\perp}}{t'} \\
-  & = \frac{1}{t'} \vect{x}_{\perp} & & \text{Eqn~\eqref{eqn:3d-lorentz-transform-x-prime-perp}} \\
-  & = \frac{1}{t'} \vect{u}_{\perp} t & & \text{substitute $\vect{x}_{\perp} = \vect{u}_{\perp} t$} \\
-  & = \frac{\vect{u}_{\perp} t}{\gamma t (1 - \frac{\vect{v} \cdot \vect{u}}{c^2})} & & \text{substitute $t'$, derived above} \\
-  & = \frac{\vect{u}_{\perp}}{\gamma (1 - \frac{\vect{v} \cdot \vect{u}}{c^2})} & & \text{cancel $t$}
+\vec{u}'_{\perp}
+  & = \frac{\vec{x}'_{\perp}}{t'} \\
+  & = \frac{1}{t'} \vec{x}_{\perp} & & \text{Eqn~\eqref{eqn:3d-lorentz-transform-x-prime-perp}} \\
+  & = \frac{1}{t'} \vec{u}_{\perp} t & & \text{substitute $\vec{x}_{\perp} = \vec{u}_{\perp} t$} \\
+  & = \frac{\vec{u}_{\perp} t}{\gamma t (1 - \frac{\vec{v} \cdot \vec{u}}{c^2})} & & \text{substitute $t'$, derived above} \\
+  & = \frac{\vec{u}_{\perp}}{\gamma (1 - \frac{\vec{v} \cdot \vec{u}}{c^2})} & & \text{cancel $t$}
 \end{align*}
 
 
@@ -4706,27 +4683,27 @@ c_{one-way}(\hatvec{n}) = c
 \end{equation}
 i.e. isotropic one-way speed.
 
-(b) Linear/first-order anisotropy.  Pick a constant vector $\vect{k}$
-with $|\vect{k}| < 1$ and set
+(b) Linear/first-order anisotropy.  Pick a constant vector $\vec{k}$
+with $|\vec{k}| < 1$ and set
 \begin{equation}
-s(\hatvec{n}) = \vect{k} \cdot \hatvec{n}, \epsilon(\hatvec{n}) = \frac{1}{2} (1 + \vect{k} \cdot \hatvec{n})
+s(\hatvec{n}) = \vec{k} \cdot \hatvec{n}, \epsilon(\hatvec{n}) = \frac{1}{2} (1 + \vec{k} \cdot \hatvec{n})
 \end{equation}
 Then
 \begin{equation}
-c_{one-way}(\hatvec{n}) = \frac{c}{1 + \vect{k} \cdot \hatvec{n}}
+c_{one-way}(\hatvec{n}) = \frac{c}{1 + \vec{k} \cdot \hatvec{n}}
 \end{equation}
 and automatically
-$c_{one-way}(-\hatvec{n}) = c / (1 - \vect{k} \cdot \hatvec{n})$.
+$c_{one-way}(-\hatvec{n}) = c / (1 - \vec{k} \cdot \hatvec{n})$.
 This is a simple, commonly used model for anisotropic synchronization.
 
 (c) Arbitrary direction dependence. Any odd function $s(\hatvec{n})$
-with $|\vect{s}| < 1$ gives a valid synchronization
+with $|\vec{s}| < 1$ gives a valid synchronization
 and thus a well-defined one-way speed field $c/(1+s(\hatvec{n}))$.
 
 4) Relation to Lorentz/LET pictures
 
 \begin{itemize}
-\item Einstein synchronization is the special case $\vect{s} \equiv
+\item Einstein synchronization is the special case $\vec{s} \equiv
   0$.
 \item In LET (or any preferred-frame theory) one can choose the
   synchronization tied to the preferred frame; that choice corresponds
@@ -4773,7 +4750,7 @@ Einstein choice: \verb|k -> {0,0,0}| gives \verb|cOneWay[n_] == c|.
 
 7) Short worked example
 
-If you pick $\vect{k} = \alpha \hatvec{e}_x$ with small $|\alpha|$, then
+If you pick $\vec{k} = \alpha \hatvec{e}_x$ with small $|\alpha|$, then
 \begin{equation}
 c_{one-way}(\hatvec{n}) = \frac{c}{1 + \alpha \cos \theta} \approx c(1 - \alpha \cos \theta + ...)
 \end{equation}
@@ -4825,7 +4802,7 @@ oscillations in general.
 
 Below I explain why, give the precise restrictions, and show when
 simple models (like the linear
-$s(\hatvec{n}) = \vect{k} \cdot \hatvec{n}$)
+$s(\hatvec{n}) = \vec{k} \cdot \hatvec{n}$)
 are the only globally consistent position-independent choices.
 
 1) Minimal obvious requirement
@@ -4866,24 +4843,24 @@ Concretely, to first order in small $dl$ one gets a relation of the
 schematic form
 \begin{equation}
 \frac{dl[1+s(\hatvec{n})]}{c}
-  = \frac{dl}{c} + \frac{1}{c} \vect{n} \cdot (\del \Phi(x)) dl
+  = \frac{dl}{c} + \frac{1}{c} \vec{n} \cdot (\del \Phi(x)) dl
 \end{equation}
 so (dropping the trivial 1)
 \begin{equation}
-s(\hatvec{n}) \approx \vect{n} \cdot (\del \Phi (x))
+s(\hatvec{n}) \approx \vec{n} \cdot (\del \Phi (x))
 \end{equation}
 Thus locally the directional dependence of $s$ must equal the
 directional projection of a spatial gradient.  That implies:
 \begin{itemize}
 \item For a position-independent (homogeneous) synchronization (same
   everywhere), $s(\hatvec{n})$ must be the projection of a constant
-  vector $\vect{k}$:
+  vector $\vec{k}$:
 \begin{equation}
-s(\hatvec{n}) = \vect{k} \cdot \hatvec{n}, |\vect{k}| < 1
+s(\hatvec{n}) = \vec{k} \cdot \hatvec{n}, |\vec{k}| < 1
 \end{equation}
   This is the familiar linear model giving
-  $c_{one-way}(\hatvec{n}) = c/(1 + \vect{k} \cdot \hatvec{n})$.
-\item If $s(\hatvec{n})$ cannot be written (locally) as $\vect{n}
+  $c_{one-way}(\hatvec{n}) = c/(1 + \vec{k} \cdot \hatvec{n})$.
+\item If $s(\hatvec{n})$ cannot be written (locally) as $\vec{n}
   \cdot (\text{some gradient})$, then there is no single-valued global
   scalar $\Phi(x)$ producing that directional dependence.  The
   would-be time coordinate would become \emph{path-dependent}, i.e. the
@@ -4933,19 +4910,19 @@ constraint.
 5) Examples and special cases
 
 \begin{itemize}
-\item Allowed homogeneous family: $s(\hatvec{n}) = \vect{k} \cdot
+\item Allowed homogeneous family: $s(\hatvec{n}) = \vec{k} \cdot
   \hatvec{n}$.  This is globally consistent: choose
-  $\Phi(x) = \vect{k} \cdot \vect{x}$, then $T = t - \Phi(x)$ yields
+  $\Phi(x) = \vec{k} \cdot \vec{x}$, then $T = t - \Phi(x)$ yields
   the desired one-way speeds everywhere.  This is the standard
-  Reichenbach/Lorentz-style anisotropy with constant vector $\vect{k}$
+  Reichenbach/Lorentz-style anisotropy with constant vector $\vec{k}$
   (e.g. an ``ether wind'' model).
 \item Position-dependent but integrable:
-  $s(\hatvec{n}, \vect{x}) = \vect{K}(\vect{x}) \cdot \hatvec{n}$
-  with $\vect{K}(\vect{x}) = \del \Phi(\vect{x})$.  Works if
-  $\vect{K}$ is curl-free (i.e. a gradient) and smooth.
+  $s(\hatvec{n}, \vec{x}) = \vec{K}(\vec{x}) \cdot \hatvec{n}$
+  with $\vec{K}(\vec{x}) = \del \Phi(\vec{x})$.  Works if
+  $\vec{K}$ is curl-free (i.e. a gradient) and smooth.
 \item Forbidden pathological case: $s(\hatvec{n})$ that oscillates
   rapidly within a small angular patch and cannot be represented as
-  $\vect{k} \cdot \hatvec{n}$ (or as $\del \Phi \cdot \hatvec{n}$
+  $\vec{k} \cdot \hatvec{n}$ (or as $\del \Phi \cdot \hatvec{n}$
   locally).  This cannot come from any scalar desynchronization and so
   is not a valid global synchronization.
 \end{itemize}
@@ -4953,7 +4930,7 @@ constraint.
 6) Intuition: why only 'projection-of-a-vector' patterns survive
 
 A synchronization choice is really a choice of how much one shifts
-clocks as a function of spatial position: $\Phi(\vect{x})$.  The
+clocks as a function of spatial position: $\Phi(\vec{x})$.  The
 directional asymmetry seen in one-way light speed must be the
 directional derivative of that shift -- i.e. a projection of $\del
 \Phi$ onto the direction $\hatvec{n}$.  That's why the simplest and
@@ -4969,11 +4946,11 @@ single-valued $\Phi$.
   $|s(\hatvec{n})| < 1$.
 \item Additional (crucial) condition for a global,
   position-independent synchronization: there must exist a constant
-  vector $\vect{k}$ with $|\vect{k}| < 1$ such that
-  $s(\hatvec{n}) = \vect{k} \cdot \hatvec{n}$.  For position-dependent
+  vector $\vec{k}$ with $|\vec{k}| < 1$ such that
+  $s(\hatvec{n}) = \vec{k} \cdot \hatvec{n}$.  For position-dependent
   but globally consistent synchrony,
-  $s(\hatvec{n}, \vect{x}) = \vect{K}(\vect{x}) \cdot \hatvec{n}$
-  with $\vect{K} = \del \Phi$.
+  $s(\hatvec{n}, \vec{x}) = \vec{K}(\vec{x}) \cdot \hatvec{n}$
+  with $\vec{K} = \del \Phi$.
 \item Therefore: a wildly oscillatory $s(\hatvec{n})$ on a small
   angular arc is not allowed unless it can be produced as the
   directional projection of some scalar field's gradient; generic
@@ -4987,7 +4964,7 @@ If you like, I can:
 \item Give an explicit counterexample demonstrating path-dependence
   when $s(\hatvec{n})$ is chosen non-integrably, or
 \item Produce a visualization comparing the allowed linear model
-  $s = \vect{k} \cdot \hatvec{n}$ with a pathological oscillatory
+  $s = \vec{k} \cdot \hatvec{n}$ with a pathological oscillatory
   $s(\hatvec{n})$.
 \end{itemize}
 
