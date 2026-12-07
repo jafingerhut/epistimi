@@ -26,13 +26,6 @@ jobs:
           # Compiles main.tex as UTF-8 into the 'out' folder, using MathJax for crisp equations
           command: 'cd scratchpad && pdflatex scratchpad && bibtex scratchpad && make4ht -u scratchpad.tex "mathjax,svg,toc"'
 
-# mostlysynchronized has no figures in a fig directory (yet).
-#      - name: mostlysynchronized - Convert PDF figures to SVG
-#        run: |
-#          sudo apt-get update && sudo apt-get install -y pdf2svg
-#          cd mostlysynchronized
-#          for f in fig/*.pdf; do pdf2svg "$f" "${f%.pdf}.svg"; done
-
       - name: mostlysynchronized - Compile LaTeX to HTML
         uses: docker://ghcr.io/michal-h21/make4ht-action:latest
         env:
