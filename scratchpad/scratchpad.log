@@ -1706,83 +1706,83 @@ ne 2202.
 
 
 LaTeX Warning: Reference `eqn:relplusminus2' on page 53 undefined on input line
- 2230.
+ 2228.
 
 [53]
 
 LaTeX Warning: Reference `eqn:lemmavplusupart3' on page 54 undefined on input l
-ine 2345.
+ine 2343.
 
 [54]
 
 LaTeX Warning: Reference `eqn:lemmavplusupart3' on page 55 undefined on input l
-ine 2381.
+ine 2379.
 
 
 LaTeX Warning: Reference `eqn:lemmavminusupart3' on page 55 undefined on input 
-line 2385.
+line 2383.
 
 [55]
 
 LaTeX Warning: Reference `defn:DopplerFactor' on page 56 undefined on input lin
-e 2422.
+e 2420.
 
 
-LaTeX Warning: Reference `defn:reladd2' on page 56 undefined on input line 2461
+LaTeX Warning: Reference `defn:reladd2' on page 56 undefined on input line 2459
 .
 
 
-LaTeX Warning: Reference `defn:relsub2' on page 56 undefined on input line 2461
+LaTeX Warning: Reference `defn:relsub2' on page 56 undefined on input line 2459
 .
 
 
 LaTeX Warning: Reference `defn:DopplerFactor' on page 56 undefined on input lin
-e 2461.
+e 2459.
 
 [56] [57]
 
-LaTeX Warning: Reference `defn:reladd2' on page 58 undefined on input line 2554
+LaTeX Warning: Reference `defn:reladd2' on page 58 undefined on input line 2552
 .
 
 
 LaTeX Warning: Reference `defn:DopplerFactor' on page 58 undefined on input lin
-e 2556.
+e 2554.
 
 
-LaTeX Warning: Reference `defn:reladd2' on page 58 undefined on input line 2580
+LaTeX Warning: Reference `defn:reladd2' on page 58 undefined on input line 2578
 .
 
 
-LaTeX Warning: Reference `defn:relsub2' on page 58 undefined on input line 2599
+LaTeX Warning: Reference `defn:relsub2' on page 58 undefined on input line 2597
 .
 
 [58]
 
 LaTeX Warning: Reference `cor:1dRelVelSubSameAsAddingInverse' on page 59 undefi
-ned on input line 2606.
+ned on input line 2604.
 
 
 LaTeX Warning: Reference `defn:DopplerFactor' on page 59 undefined on input lin
-e 2609.
+e 2607.
 
 
-LaTeX Warning: Reference `defn:relsub2' on page 59 undefined on input line 2621
+LaTeX Warning: Reference `defn:relsub2' on page 59 undefined on input line 2619
 .
 
 
 LaTeX Warning: Reference `defn:DopplerFactor' on page 59 undefined on input lin
-e 2625.
+e 2623.
 
 
 LaTeX Warning: Reference `cor:1dRelVelSubSameAsAddingInverse' on page 59 undefi
-ned on input line 2632.
+ned on input line 2630.
 
 [59] [60] [61] [62
 
 ]
-l.2811 --- TeX4ht warning --- File `"fig/length-contraction-rectangle-at-angle-
+l.2809 --- TeX4ht warning --- File `"fig/length-contraction-rectangle-at-angle-
 cropped.xbb"' not found ---
-l.2811 --- TeX4ht warning --- Cannot determine size of graphic in "fig/length-c
+l.2809 --- TeX4ht warning --- Cannot determine size of graphic in "fig/length-c
 ontraction-rectangle-at-angle-cropped.xbb" (no BoundingBox) ---
 [63
 
@@ -1791,9 +1791,9 @@ ontraction-rectangle-at-angle-cropped.xbb" (no BoundingBox) ---
 ] [65
 
 ]
-l.2842 --- TeX4ht warning --- File `"fig/length-contraction-rod-at-angle-croppe
+l.2840 --- TeX4ht warning --- File `"fig/length-contraction-rod-at-angle-croppe
 d.xbb"' not found ---
-l.2842 --- TeX4ht warning --- Cannot determine size of graphic in "fig/length-c
+l.2840 --- TeX4ht warning --- Cannot determine size of graphic in "fig/length-c
 ontraction-rod-at-angle-cropped.xbb" (no BoundingBox) ---
 [66
 
@@ -1802,9 +1802,9 @@ ontraction-rod-at-angle-cropped.xbb" (no BoundingBox) ---
 ] [68
 
 ]
-l.2891 --- TeX4ht warning --- File `"fig/classical-aberration-cropped.xbb"' not
+l.2889 --- TeX4ht warning --- File `"fig/classical-aberration-cropped.xbb"' not
  found ---
-l.2891 --- TeX4ht warning --- Cannot determine size of graphic in "fig/classica
+l.2889 --- TeX4ht warning --- Cannot determine size of graphic in "fig/classica
 l-aberration-cropped.xbb" (no BoundingBox) ---
 [69
 
@@ -1813,9 +1813,9 @@ l-aberration-cropped.xbb" (no BoundingBox) ---
 ] [71
 
 ]
-l.2920 --- TeX4ht warning --- File `"fig/classical-aberration-analysis.xbb"' no
+l.2918 --- TeX4ht warning --- File `"fig/classical-aberration-analysis.xbb"' no
 t found ---
-l.2920 --- TeX4ht warning --- Cannot determine size of graphic in "fig/classica
+l.2918 --- TeX4ht warning --- Cannot determine size of graphic in "fig/classica
 l-aberration-analysis.xbb" (no BoundingBox) ---
 [72
 
@@ -1824,43 +1824,43 @@ l-aberration-analysis.xbb" (no BoundingBox) ---
 ] [74] [75] [76] [77]
 
 LaTeX Warning: Reference `eqn:lemmavminusupart3' on page 78 undefined on input 
-line 3419.
+line 3417.
 
 
 LaTeX Warning: Reference `eqn:lemmavminusupart3' on page 78 undefined on input 
-line 3458.
+line 3456.
 
 [78] [79]
 
 LaTeX Warning: Reference `eqn:pulsesenddiff' on page 80 undefined on input line
- 3685.
+ 3683.
 
 [80] [81] [82] [83]
 
 LaTeX Warning: Reference `eqn:defntprime' on page 84 undefined on input line 42
-17.
+15.
 
 
 LaTeX Warning: Reference `eqn:defnqprime' on page 84 undefined on input line 42
-18.
+16.
 
 [84]
 
-LaTeX Warning: Reference `eqn:lt6' on page 85 undefined on input line 4353.
+LaTeX Warning: Reference `eqn:lt6' on page 85 undefined on input line 4351.
 
 
-LaTeX Warning: Reference `eqn:lt6' on page 85 undefined on input line 4364.
+LaTeX Warning: Reference `eqn:lt6' on page 85 undefined on input line 4362.
 
 [85]
 
-LaTeX Warning: Reference `eqn:lt6' on page 86 undefined on input line 4387.
+LaTeX Warning: Reference `eqn:lt6' on page 86 undefined on input line 4385.
 
 
-LaTeX Warning: Reference `eqn:lt17' on page 86 undefined on input line 4423.
+LaTeX Warning: Reference `eqn:lt17' on page 86 undefined on input line 4421.
 
 
 LaTeX Warning: Reference `eqn:1d-lorentz-transform-x-prime' on page 86 undefine
-d on input line 4426.
+d on input line 4424.
 
 [86] [87] [88] [89] [90] [91] [92] [93] [94] [95
 
@@ -1885,4 +1885,4 @@ Here is how much of TeX's memory you used:
  1141 hyphenation exceptions out of 8191
  124i,13n,149p,1119b,1069s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on scratchpad.dvi (95 pages, 685680 bytes).
+Output written on scratchpad.dvi (95 pages, 685496 bytes).
