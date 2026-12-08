@@ -79,6 +79,30 @@ def add(vB, u):
     return factor * (u + (((gamma_B-1) * vB_dot_u / normvB2) + gamma_B) * vB)
 
 
+def parallel_and_perpendicular_components(u, v):
+    """Return parallel (u_par) and perpendicular (u_perp) components
+    of vector u relative to another vector v.  They sum to u, and
+    u_perp is perpendicular to v, i.e. u_perp cross v = 0."""
+    u_dot_v = np.dot(u, v)
+    normv2 = np.dot(v, v)
+    u_parallel = (u_dot_v / normv2) * v
+    u_perpendicular = u - u_parallel
+    return {'parallel': u_parallel,
+            'perpendicular': u_perpendicular}
+
+
+def rod_lorentz_contracted(r_meters, v_meters_per_sec):
+    """Given a thin rod with direction and length given by vector r,
+    and a relative velocity v to an observer, return a vector with the
+    Lorentz length contraction of the rod moving at velocity v taken
+    into account."""
+    components = parallel_and_perpendicular_components(r_meters,
+                                                       v_meters_per_sec)
+    gamma = gamma_msec(v_meters_per_sec)
+    r_prime = (components['parallel'] / gamma) + components['perpendicular']
+    return r_prime
+
+
 # Calculate and return vA \ominus vB
 # This is done by calculating the parallel and perpendicular
 # comoponents of the relativistic velocity difference, then adding
