@@ -8,7 +8,7 @@
 \doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-7000}{QQ2-1-7}{ChaptGPT's reponse:}}{4}\relax 
 \doTocEntry\tocsubsection{2.2}{\csname a:TocLink\endcsname{1}{x1-80002.2}{QQ2-1-8}{Synchronize two clocks by observing them from a point that is equidistant from them and far away}}{7}\relax 
 \doTocEntry\toclof{1}{\csname a:TocLink\endcsname{1}{x1-8001r1}{}{\ignorespaces Two point charges at rest}}{figure}\relax 
-\doTocEntry\tocsubsection{2.3}{\csname a:TocLink\endcsname{1}{x1-90002.3}{QQ2-1-10}{Slow clock-transport synchronization, aka Eddington synchronization}}{11}\relax 
+\doTocEntry\tocsubsection{2.3}{\csname a:TocLink\endcsname{1}{x1-90002.3}{QQ2-1-10}{Slow clock-transport synchronization, aka Eddington synchronization}}{10}\relax 
 \doTocEntry\tocsubsection{2.4}{\csname a:TocLink\endcsname{1}{x1-100002.4}{QQ2-1-11}{Roemer's observations of Jupiter's moons}}{11}\relax 
 \doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-11000}{QQ2-1-12}{A question I asked ChatGPT on this topic:}}{11}\relax 
 \doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-12000}{QQ2-1-13}{ChaptGPT's reponse:}}{11}\relax 
@@ -18,7 +18,7 @@
 \doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-16000}{QQ2-1-17}{I followed up with this prompt:}}{14}\relax 
 \doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-17000}{QQ2-1-18}{ChaptGPT's reponse:}}{14}\relax 
 \doTocEntry\tocsubsection{A.2}{\csname a:TocLink\endcsname{1}{x1-18000A.2}{QQ2-1-19}{If we reject Einstein's clock synchronization postulate, does it become possible to measure one way speed of light?}}{15}\relax 
-\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-19000}{QQ2-1-20}{I followed up a bit further about rejecting Einstein's postulate:}}{16}\relax 
+\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-19000}{QQ2-1-20}{I followed up a bit further about rejecting Einstein's postulate:}}{15}\relax 
 \doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-20000}{QQ2-1-21}{ChaptGPT's reponse:}}{16}\relax 
 \doTocEntry\tocsubsection{A.3}{\csname a:TocLink\endcsname{1}{x1-21000A.3}{QQ2-1-22}{Experimental setups that attempt to measure the one way speed of light, and why they fail, even from LET perspective}}{17}\relax 
 \doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-22000}{QQ2-1-23}{My next prompt:}}{17}\relax 
@@ -39,4 +39,7 @@
 \doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-37000}{QQ2-1-38}{ChaptGPT's reponse:}}{29}\relax 
 \doTocEntry\tocsection{B}{\csname a:TocLink\endcsname{1}{x1-38000B}{QQ2-1-39}{Details of analysis of attempted clock synchronization by observing them from a point that is equidistant from them and far away}}{31}\relax 
 \doTocEntry\tocsubsection{B.1}{\csname a:TocLink\endcsname{1}{x1-39000B.1}{QQ2-1-40}{Propagation time of light pulse from $A$ to $C$, in $E$'s frame}}{32}\relax 
+\doTocEntry\tocsubsection{B.2}{\csname a:TocLink\endcsname{1}{x1-40000B.2}{QQ2-1-41}{Propagation time of light pulse from $B$ to $C$, in $E$'s frame}}{32}\relax 
+\doTocEntry\tocsubsection{B.3}{\csname a:TocLink\endcsname{1}{x1-41000B.3}{QQ2-1-42}{Propagation time of light pulse from $A$ to $B$, in $E$'s frame}}{33}\relax 
+\doTocEntry\tocsubsection{B.4}{\csname a:TocLink\endcsname{1}{x1-42000B.4}{QQ2-1-43}{Propagation time of light pulse from $B$ to $A$, in $E$'s frame}}{33}\relax 
 \par 

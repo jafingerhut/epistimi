@@ -35,3 +35,6 @@
 \contentsline {paragraph}{ChaptGPT's reponse:}{18}{section*.22}%
 \contentsline {section}{\numberline {B}Details of analysis of attempted clock synchronization by observing them from a point that is equidistant from them and far away}{21}{appendix.B}%
 \contentsline {subsection}{\numberline {B.1}Propagation time of light pulse from $A$ to $C$, in $E$'s frame}{21}{subsection.B.1}%
+\contentsline {subsection}{\numberline {B.2}Propagation time of light pulse from $B$ to $C$, in $E$'s frame}{22}{subsection.B.2}%
+\contentsline {subsection}{\numberline {B.3}Propagation time of light pulse from $A$ to $B$, in $E$'s frame}{22}{subsection.B.3}%
+\contentsline {subsection}{\numberline {B.4}Propagation time of light pulse from $B$ to $A$, in $E$'s frame}{23}{subsection.B.4}%

@@ -28,4 +28,4 @@ fromscratch:
 	@cat $(DOC).filteredlog3
 
 clean:
-	rm -rf *.bbl *.dvi *.log *.bak *.aux *.blg *.idx *.ps *.eps *.toc *.out *.snm *.nav *.xml *.bcf *.spl *.synctex.gz *~
+	rm -rf *.bbl *.dvi *.log *.bak *.aux *.blg *.idx *.ps *.eps *.toc *.out *.snm *.nav *.xml *.bcf *.spl *.synctex.gz *.filteredlog* *~
