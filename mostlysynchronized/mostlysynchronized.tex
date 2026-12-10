@@ -310,10 +310,109 @@ that I found interesting, but are relevant for other methods besides
 this one, hence putting them in an appendix.
 
 
-\subsection{Synchronize two clocks at $A$ and $B$ by observing them from $C$ on the perpendicular bisector of $AB$, far away}
+\subsection{Synchronize two clocks by observing them from a point that is equidistant from them and far away}
+\label{sec:sync-clocks-by-equidistant-observer}
 
 J{\'a}nossy~\cite{Janossy1971} mentions this method in Chapter I,
-Section B.1. in the last paragraph of numbered item 18.
+Section B.1. in the last paragraph of numbered item 18.  I have not
+read enough of that book to know whether he ever mentions it again,
+but according to what I have learned and written in this section, it
+appears that it cannot help to determine ``true time'' synchronization
+assuming Lorentz Ether Theory, unless you already have knowledge of
+one's motion relative to the ether.
+
+Let $A$, $B$, and $C$ be at rest relative to each other.  $A$ and $B$
+are a distance $d$ from each other.  Call the midpoint between them
+$M$.  $C$ is on the perpendicular bisector between $A$ and $B$, a
+distance $D$ from $M$.  See the left part of
+Figure~\ref{fig:length-contraction-two-rods-at-angle}.
+\begin{figure}[ht]
+	\centering
+	\includegraphics[height=2.5in]{length-contraction-two-rods-at-angle}
+	\caption{Two point charges at rest}
+	\label{fig:length-contraction-two-rods-at-angle}
+\end{figure}
+
+The distances $AC$ and $BC$ are equal, regardless of the choice of
+length $D$.  The hope here is that by making $D$ much longer than $d$,
+the direction of light propagation from $A$ to $C$, and from $B$ to
+$C$, are effectively the same, and thus regardless of one's motion
+relative to the ether in LET, the light propagation times will be
+equal.
+
+If those propagation times are equal, we can place an observer at $C$,
+and have $A$ and $B$ emit pulses at what they hope are the same time.
+If the signals arrive at $C$ at different times, $C$ tells $A$ and/or
+$B$ to adjust their clocks closer together by an amount that $C$
+measured as the difference in arrival times.  Repeat the process as
+needed until $C$ receives the pulses at the same time.  Then declare
+that $A$ and $B$'s clocks are synchronized.
+
+However, if we assume LET, but $A$, $B$, and $C$ have no knowledge of
+their motion relative to the ether, what does this procedure actually
+achieve?
+
+All calculations are done from the perspective of an observer $E$ at
+rest (relative to itself according to special relativity, or at rest
+relative to the ether in LET).  $A$, $B$, $C$ remain at rest relative
+to each other, but together they all move at an arbitrary
+3-dimensional velocity $\vec{v}$ relative to $E$.  The primary
+assumption of the analysis is that light propagates isotropically at
+speed $c$ relative to $E$.
+
+The details of the analysis are in
+Appendix~\ref{app:sync-clocks-by-equidistant-observer-details}.
+The given values are:
+\begin{itemize}
+  \item $d'$, the vector from $A$ to $B$, whose magnitude is the
+    distance between them, measured in $A$'s frame.
+  \item $D'$, the vector from $M$ to $C$, measured in $A$'s frame.
+    $D'$ is perpendicular to $d'$.
+  \item $\vec{v}$ is the velocity of $A$, $B$, and $C$ relative to
+    $E$, measured in $E$'s frame.
+\end{itemize}
+The results are these propagation times, with the unprimed ones being
+measured in $E$'s frame, and the primed ones measured in $A$'s frame:
+$t_{AC}$, $t_{BC}$, $t_{AB}$, $t_{BA}$.  $t_{ij}$ is the propagation
+time from $i$ to $j$.
+
+\begin{align*}
+t'_{AC} - t'_{BC} & = (\beta \cos \theta) \frac{d}{c} \\
+t'_{AB}          & = (1 + \beta \cos \theta) \frac{d}{c} \\
+t'_{BA}          & = (1 - \beta \cos \theta) \frac{d}{c} \\
+t'_{AB} + t'_{BA} & = 2 \frac{d}{c}
+\end{align*}
+where $\beta = v/c$ and $\theta$ is the angle between $\vec{v}$ and
+$\vec{d}'$, i.e. $\cos \theta = \frac{\vec{v} \cdot \vec{d}'}{vd'}$.
+
+Note an interesting fact about these results: $t'_{AC} - t'_{BC}$ does
+not depend upon the distance $D$ at all.  While it is true that as $D$
+increases, the directions of the lines $AC$ and $BC$ become more
+nearly the same, but this is offset by the increase in distance that
+the light signals must propagate to reach $C$, resulting in the same
+propagation time \emph{difference}, regardless of $D$.
+
+If we set up the system of $A$, $B$, and $C$ and follow the procedure
+described above to synchronize the clocks at $A$ and $B$ -- adjusting
+them until the light pulses reach $C$ simultaneously -- the result
+depends upon the unknown velocity $\vec{v}$.
+
+The resulting synchronization can vary anywhere between these extremes:
+\begin{itemize}
+  \item $\theta = 0$, where $t'_{AC} - t'_{BC} = \beta \frac{d}{c}$,
+    which is arbitrarily close to $\frac{d}{c}$ as $\beta$ approaches
+    1.
+  \item $\theta = 180^{\circ}$, where $t'_{AC} - t'_{BC} = - \beta
+    \frac{d}{c}$, which is arbitrarily close to $-\frac{d}{c}$ as
+    $\beta$ approaches 1.
+\end{itemize}
+and right in between those extremes are cases where $\theta = 0$,
+i.e. $\vec{v}$ is perpendicular to $\vec{d}'$, and
+$t'_{AC} - t'_{BC} = 0$.
+
+This is exactly the same range of possible synchronization results
+that are possible according to Reichenbach's alternative
+synchronization conventions.
 
 
 \subsection{Slow clock-transport synchronization, aka Eddington synchronization}
@@ -1756,5 +1855,101 @@ slowly moving object can be used to establish a synchronization
 convention independently of light.  That is closely related to the
 concept of slow clock transport and to whether it provides an
 independent justification for Einstein synchronization.
+
+
+\section{Details of analysis of attempted clock synchronization by observing them from a point that is equidistant from them and far away}
+\label{app:sync-clocks-by-equidistant-observer-details}
+
+In order to do the analysis of light propagation times between points
+$A$, $B$, and $C$, in the frame of $E$, we must determine their
+relative positions as meaured by $E$.  With velocity $\vec{v}$ in an
+arbitrary direction relative to them, I find it helpful to imagine
+that $A$ and $B$ are connected by a thin rod of length $d$, and the
+midpoint of this rod, $M$, is connected to $C$ via another thin rod of
+length $D$.
+
+For the configuration of $A$, $B$, and $C$ in the left part of
+Figure~\ref{fig:length-contraction-two-rods-at-angle}, the right part
+of that same figure shows how length contraction by a factor of
+$\gamma_v=2$ changes the shape, according to $E$, when $v = 0.866c$ in
+a direction that lies in the plane of $A$, $B$, and $C$, but makes an
+angle of $30^{\circ}$ with the vector $vec{d}'$ from $A$ to $B$.
+
+For general 3-dimensional vectors $\vec{d}'$, $\vec{D}'$, and
+$\vec{v}$, we can determine $\vec{d}$ by the equations below.
+See~\cite{FingerhutScratchpad2026}, the appendix titled ``Length
+contraction''.
+\begin{align}
+\vec{d} & = \frac{1}{\gamma_v}\vec{d}'_{\parallel} + \vec{d}'_{\perp} \label{eqn:unprimeddintermsofprimed} \\
+\vec{D} & = \frac{1}{\gamma_v}\vec{D}'_{\parallel} + \vec{D}'_{\perp} \label{eqn:unprimedDintermsofprimed}
+\end{align}
+Note that $\vec{d}'$ and $\vec{D}'$ are restricted to be perpendicular
+to each other, i.e. $\vec{d}' \cdot \vec{D}' = 0$.
+
+To determine all of the light propagation times, we use the first
+Lemma of~\cite{FingerhutScratchpad2026} from an Appendix sub-section
+titled ``When a moving observer intersects with a spherically
+spreading pulse''.
+
+\subsection{Propagation time of light pulse from $A$ to $C$, in $E$'s frame}
+
+Here are the chosen event positions and times for using the Lemma:
+\begin{itemize}
+\item Time $t_0 = 0$ for $A$ emitting a light pulse at position
+  $\vec{s}$.
+\item Time $t_1 = 0$ for observer $C$ being at position
+  $\vec{s}+\vec{r}_1 = \vec{s}+(\vec{d}/2+\vec{D})$
+\item $\vec{r}_0 = \vec{r}_1$ because $t_1 = t_0$.
+\end{itemize}
+
+The time the pulse is received by $C$ is given by this equation, from
+the Lemma:
+\begin{equation}
+t_r = t_0 + \frac{\gamma_v^2}{c^2} \left[ (\vec{r}_0 \cdot \vec{v}) + \sqrt{(\vec{r}_0 \cdot \vec{v})^2 + (1-\beta^2)c^2 r_0^2} \right] \label{eqn:answerBeforeSimplifying}
+\end{equation}
+
+First we will simplify some subexpressions, starting with
+$\vec{r}_0 \cdot \vec{v}$:
+\begin{align*}
+\vec{r}_0 \cdot \vec{v}
+  & = (\vec{d}/2+\vec{D}) \cdot \vec{v} & & \text{substitute $\vec{r}_0$ value from above} \\
+  & = (\frac{1}{2\gamma_v}\vec{d}'_{\parallel} + \vec{d}'_{\perp}/2 + \frac{1}{\gamma_v}\vec{D}'_{\parallel} + \vec{D}'_{\perp}) \cdot \vec{v} & & \text{Eqns.~\eqref{eqn:unprimeddintermsofprimed} and~\eqref{eqn:unprimedDintermsofprimed}} \\
+  & = \frac{1}{2\gamma_v}d'_{\parallel}v + \frac{1}{\gamma_v}D'_{\parallel} v & & \text{$\vec{d}'_{\perp} \cdot \vec{v} = 0$, $\vec{d}'_{\parallel} \cdot \vec{v} = d'_{\parallel} v$, similarly for $\vec{D}'$} \\
+  & = \frac{1}{\gamma_v} (d'_{\parallel}/2 + D'_{\parallel}) v & & \text{algebra}
+% TODO: \label{eqn:r0dotvSimplified}
+\end{align*}
+
+Next we will simplify $\vec{r}_0^2$:
+\begin{align*}
+  & \vec{r}_0^2 \\
+  & = (\vec{d}/2+\vec{D}) \cdot (\vec{d}/2+\vec{D}) \\
+  & = \left( \frac{1}{2\gamma_v}\vec{d}'_{\parallel} + \vec{d}'_{\perp}/2 + \frac{1}{\gamma_v}\vec{D}'_{\parallel} + \vec{D}'_{\perp} \right) \cdot ( \text{same expression} ) & & \text{Eqns.~\eqref{eqn:unprimeddintermsofprimed} and~\eqref{eqn:unprimedDintermsofprimed}} \\
+  & = \left( \frac{1}{2\gamma_v}d'_{\parallel} + \frac{1}{\gamma_v}D'_{\parallel} \right)^2 + \left( \frac{1}{2}d'_{\perp} + D'_{\perp} \right)^2 & & \text{group $\parallel$ parts together, also $\perp$, all $\vec{x}'_{\parallel} \cdot \vec{y}'_{\perp}$ are 0} \\
+  & = \frac{1}{\gamma_v^2} \left( \frac{1}{2}d'_{\parallel} + D'_{\parallel} \right)^2 + \left( \frac{1}{2}d'_{\perp} + D'_{\perp} \right)^2 & & \text{algebra}
+\end{align*}
+
+Now to simplify the expression under the radical in
+Eqn.~TODO:
+% \eqref{eqn:answerBeforeSimplifying}:
+\begin{align*}
+  & (\vec{r}_0 \cdot \vec{v})^2 + (1-\beta^2)c^2 r_0^2 \\
+  & = \left( \frac{1}{\gamma_v} (d'_{\parallel}/2 + D'_{\parallel}) v \right)^2 + (1-\beta^2)c^2 \left[ \frac{1}{\gamma_v^2} \left( \frac{1}{2}d'_{\parallel} + D'_{\parallel} \right)^2 + \left( \frac{1}{2}d'_{\perp} + D'_{\perp} \right)^2 \right] & & \text{substitution} \\
+  & = \left[ \frac{1}{\gamma_v^2} v^2 + (1-\beta^2)c^2 \frac{1}{\gamma_v^2} \right] \left( \frac{1}{2}d'_{\parallel} + D'_{\parallel} \right)^2 + (1-\beta^2)c^2 \left( \frac{1}{2}d'_{\perp} + D'_{\perp} \right)^2 & & \text{algebra} \\
+  & = \frac{1}{\gamma_v^2} \left[ v^2 + c^2 - v^2 \right] \left( \frac{1}{2}d'_{\parallel} + D'_{\parallel} \right)^2 + \frac{1}{\gamma_v^2} c^2 \left( \frac{1}{2}d'_{\perp} + D'_{\perp} \right)^2 & & \text{$\beta=vc$, $\gamma_v^2 = 1/(1-\beta^2)$} \\
+  & = \frac{c^2}{\gamma_v^2} \left[ \left( \frac{1}{2}d'_{\parallel} + D'_{\parallel} \right)^2 + \left( \frac{1}{2}d'_{\perp} + D'_{\perp} \right)^2 \right] & & \text{algebra} \\
+  & = \frac{c^2}{\gamma_v^2} \left| \frac{1}{2}\vec{d}' + \vec{D}' \right|^2 & & \text{defn. of vector magnitude} \label{eqn:underRadicalSimplified}
+\end{align*}
+The last step holds because $\vec{d}'$ and $\vec{D}'$ are
+perpendicular to each other.
+
+Now to substitute Eqn.~\eqref{eqn:underRadicalSimplified}
+and~\eqref{eqn:r0dotvSimplified}
+into~\eqref{eqn:answerBeforeSimplifying}:
+\begin{align*}
+t_{AC}
+  & = t_r \\
+  & = \frac{\gamma_v^2}{c^2} \left[ \frac{1}{\gamma_v} (d'_{\parallel}/2 + D'_{\parallel}) v + \frac{c}{\gamma_v} \left| \frac{1}{2}\vec{d}' + \vec{D}' \right| \right] \\
+  & = \frac{\gamma_v}{c} \left[ (d'_{\parallel}/2 + D'_{\parallel}) \beta + \left| \frac{1}{2}\vec{d}' + \vec{D}' \right| \right] & & \text{algebra, $\beta=v/c$}
+\end{align*}
 
 \end{document}

@@ -1,4 +1,4 @@
-\begin{thebibliography}{6}
+\begin{thebibliography}{7}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -10,6 +10,12 @@ Arthur~Stanley Eddington.
 \newblock \emph{The Mathematical Theory of Relativity}.
 \newblock Cambridge: Cambridge University Press, 2nd edition, 1923.
 \newblock URL \url{https://www.gutenberg.org/ebooks/59248}.
+
+\bibitem[Fingerhut(2026)]{FingerhutScratchpad2026}
+J.~Andrew Fingerhut.
+\newblock {Andy's science scratchpad}, 2026.
+\newblock URL
+  \url{https://jafingerhut.github.io/epistimi/scratchpad/scratchpad.html}.
 
 \bibitem[Geng et~al.(2018)Geng, Liu, Yin, Naik, Prabhakar, Rosenblum, and
   Vahdat]{GLYN2018}

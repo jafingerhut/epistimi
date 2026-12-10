@@ -3,49 +3,51 @@ Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: mostlysynchronized.aux
 The style file: mplainnat.bst
 Database file #1: refs.bib
+Warning--entry type for "FingerhutScratchpad2026" isn't style-file defined
+--line 197 of file refs.bib
 Warning--entry type for "OneWaySpeedOfLight" isn't style-file defined
---line 211 of file refs.bib
+--line 219 of file refs.bib
 Warning--entry type for "NetworkTimeProtocol" isn't style-file defined
---line 231 of file refs.bib
-You've used 6 entries,
+--line 239 of file refs.bib
+You've used 7 entries,
             2876 wiz_defined-function locations,
-            661 strings with 6377 characters,
-and the built_in function-call counts, 2342 in all, are:
-= -- 210
-> -- 100
-< -- 4
-+ -- 37
-- -- 31
-* -- 162
-:= -- 342
-add.period$ -- 23
-call.type$ -- 6
-change.case$ -- 30
-chr.to.int$ -- 6
-cite$ -- 12
-duplicate$ -- 127
-empty$ -- 229
-format.name$ -- 35
-if$ -- 514
+            667 strings with 6539 characters,
+and the built_in function-call counts, 2639 in all, are:
+= -- 236
+> -- 110
+< -- 5
++ -- 41
+- -- 34
+* -- 177
+:= -- 387
+add.period$ -- 26
+call.type$ -- 7
+change.case$ -- 34
+chr.to.int$ -- 7
+cite$ -- 14
+duplicate$ -- 142
+empty$ -- 261
+format.name$ -- 39
+if$ -- 578
 int.to.chr$ -- 1
 int.to.str$ -- 1
 missing$ -- 6
-newline$ -- 41
-num.names$ -- 18
-pop$ -- 78
+newline$ -- 46
+num.names$ -- 22
+pop$ -- 90
 preamble$ -- 1
-purify$ -- 24
+purify$ -- 27
 quote$ -- 0
-skip$ -- 90
+skip$ -- 104
 stack$ -- 0
-substring$ -- 36
-swap$ -- 14
+substring$ -- 38
+swap$ -- 15
 text.length$ -- 1
 text.prefix$ -- 0
 top$ -- 0
-type$ -- 56
+type$ -- 67
 warning$ -- 0
-while$ -- 16
+while$ -- 19
 width$ -- 0
-write$ -- 91
-(There were 2 warnings)
+write$ -- 103
+(There were 3 warnings)
