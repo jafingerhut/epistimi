@@ -14,10 +14,12 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: scratchpad - Convert PDF figures to SVG
+      - name: scratchpad and mostlysynchronized - Convert PDF figures to SVG
         run: |
           sudo apt-get update && sudo apt-get install -y pdf2svg
           cd scratchpad
+          for f in fig/*.pdf; do pdf2svg "$f" "${f%.pdf}.svg"; done
+          cd ../mostlysynchronized
           for f in fig/*.pdf; do pdf2svg "$f" "${f%.pdf}.svg"; done
 
       - name: scratchpad - Compile LaTeX to HTML
