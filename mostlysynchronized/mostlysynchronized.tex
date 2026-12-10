@@ -371,16 +371,15 @@ The given values are:
   \item $\vec{v}$ is the velocity of $A$, $B$, and $C$ relative to
     $E$, measured in $E$'s frame.
 \end{itemize}
-The results are these propagation times, with the unprimed ones being
-measured in $E$'s frame, and the primed ones measured in $A$'s frame:
-$t_{AC}$, $t_{BC}$, $t_{AB}$, $t_{BA}$.  $t_{ij}$ is the propagation
-time from $i$ to $j$.
-
+The results are propagation times $t'_{AC}, t'_{BC}$ (primes
+indicating that the times are measured in $A$'s frame) that satisfy
+the equation below.  $t_{ij}$ is the propagation time from $i$ to $j$.
 \begin{align*}
-t'_{AC} - t'_{BC} & = (\beta \cos \theta) \frac{d}{c} \\
-t'_{AB}          & = (1 + \beta \cos \theta) \frac{d}{c} \\
-t'_{BA}          & = (1 - \beta \cos \theta) \frac{d}{c} \\
-t'_{AB} + t'_{BA} & = 2 \frac{d}{c}
+t'_{AC} - t'_{BC} & = (\beta \cos \theta) \frac{d}{c}
+  %\\
+%t'_{AB}          & = (1 + \beta \cos \theta) \frac{d}{c} \\
+%t'_{BA}          & = (1 - \beta \cos \theta) \frac{d}{c} \\
+%t'_{AB} + t'_{BA} & = 2 \frac{d}{c}
 \end{align*}
 where $\beta = v/c$ and $\theta$ is the angle between $\vec{v}$ and
 $\vec{d}'$, i.e. $\cos \theta = \frac{\vec{v} \cdot \vec{d}'}{vd'}$.
@@ -1916,7 +1915,7 @@ $\vec{r}_0 \cdot \vec{v}$:
   & = (\vec{d}/2+\vec{D}) \cdot \vec{v} & & \text{substitute $\vec{r}_0$ value from above} \nonumber \\
   & = (\frac{1}{2\gamma_v}\vec{d}'_{\parallel} + \vec{d}'_{\perp}/2 + \frac{1}{\gamma_v}\vec{D}'_{\parallel} + \vec{D}'_{\perp}) \cdot \vec{v} & & \text{Eqns.~\eqref{eqn:unprimeddintermsofprimed} and~\eqref{eqn:unprimedDintermsofprimed}} \nonumber \\
   & = \frac{1}{2\gamma_v}d'_{\parallel}v + \frac{1}{\gamma_v}D'_{\parallel} v & & \text{$\vec{d}'_{\perp} \cdot \vec{v} = 0$, $\vec{d}'_{\parallel} \cdot \vec{v} = d'_{\parallel} v$, similarly for $\vec{D}'$} \nonumber \\
-  & = \frac{1}{\gamma_v} (d'_{\parallel}/2 + D'_{\parallel}) v & & \text{algebra} \label{eqn:r0dotvSimplified}
+  & = \frac{1}{\gamma_v} (d'_{\parallel}/2 + D'_{\parallel}) v & & \text{algebra} \label{eqn:r0dotvSimplified1}
 \end{align}
 
 Next we will simplify $\vec{r}_0^2$:
@@ -1934,7 +1933,7 @@ Eqn.~\eqref{eqn:answerBeforeSimplifying}:
   & (\vec{r}_0 \cdot \vec{v})^2 + (1-\beta^2)c^2 r_0^2 \nonumber \\
   & = \left( \frac{1}{\gamma_v} (d'_{\parallel}/2 + D'_{\parallel}) v \right)^2 + (1-\beta^2)c^2 \left[ \frac{1}{\gamma_v^2} \left( \frac{1}{2}d'_{\parallel} + D'_{\parallel} \right)^2 + \left( \frac{1}{2}d'_{\perp} + D'_{\perp} \right)^2 \right] & & \text{substitution} \nonumber \\
   & = \left[ \frac{1}{\gamma_v^2} v^2 + (1-\beta^2)c^2 \frac{1}{\gamma_v^2} \right] \left( \frac{1}{2}d'_{\parallel} + D'_{\parallel} \right)^2 + (1-\beta^2)c^2 \left( \frac{1}{2}d'_{\perp} + D'_{\perp} \right)^2 & & \text{algebra} \nonumber \\
-  & = \frac{1}{\gamma_v^2} \left[ v^2 + c^2 - v^2 \right] \left( \frac{1}{2}d'_{\parallel} + D'_{\parallel} \right)^2 + \frac{1}{\gamma_v^2} c^2 \left( \frac{1}{2}d'_{\perp} + D'_{\perp} \right)^2 & & \text{$\beta=vc$, $\gamma_v^2 = 1/(1-\beta^2)$} \nonumber \\
+  & = \frac{1}{\gamma_v^2} \left[ v^2 + c^2 - v^2 \right] \left( \frac{1}{2}d'_{\parallel} + D'_{\parallel} \right)^2 + \frac{1}{\gamma_v^2} c^2 \left( \frac{1}{2}d'_{\perp} + D'_{\perp} \right)^2 & & \text{$\beta=v/c$, $\gamma_v^2 = 1/(1-\beta^2)$} \nonumber \\
   & = \frac{c^2}{\gamma_v^2} \left[ \left( \frac{1}{2}d'_{\parallel} + D'_{\parallel} \right)^2 + \left( \frac{1}{2}d'_{\perp} + D'_{\perp} \right)^2 \right] & & \text{algebra} \nonumber \\
   & = \frac{c^2}{\gamma_v^2} \left| \frac{1}{2}\vec{d}' + \vec{D}' \right|^2 & & \text{defn. of vector magnitude} \label{eqn:underRadicalSimplified}
 \end{align}
@@ -1942,7 +1941,7 @@ The last step holds because $\vec{d}'$ and $\vec{D}'$ are
 perpendicular to each other.
 
 Now to substitute Eqn.~\eqref{eqn:underRadicalSimplified}
-and~\eqref{eqn:r0dotvSimplified}
+and~\eqref{eqn:r0dotvSimplified1}
 into~\eqref{eqn:answerBeforeSimplifying}:
 \begin{align}
 t_{AC}
@@ -1977,7 +1976,7 @@ t_{AC} - t_{BC}
   & = \gamma_v \beta \cos \theta \frac{d'}{c} & & \text{algebra}
 \end{align*}
 The last step is because $d'_{\parallel} = \cos \theta d'$, where
-$\theta$ is the angle between $vec{d}'$ and $vec{v}$.
+$\theta$ is the angle between $\vec{d}'$ and $\vec{v}$.
 
 The clocks of $A$, $B$, and $C$ run $1/\gamma_v$ times as fast as
 $E$'s clock, so their measurement of the propagation times are those
@@ -1986,6 +1985,82 @@ given above multiplied by $1/\gamma_v$.
 t'_{AC} - t'_{BC}
   & = \beta \cos \theta \frac{d'}{c}
 \end{align*}
+
+
+\subsection{Propagation time of light pulse from $A$ to $B$, in $E$'s frame}
+
+This calculation is not necessary to analyze this scenario for its
+puposes attempting to synchronize clocks at $A$ and $B$.  I have
+included it mainly because it is quick to do, and answers the question
+of the one-way and round trip light propagation times between $A$ and
+$B$ when they are moving at some arbitrary velocity relative to the
+ether in LET.
+
+Here are the chosen event positions and times for using the Lemma:
+\begin{itemize}
+\item Time $t_0 = 0$ for $A$ emitting a light pulse at position
+  $\vec{s}$.
+\item Time $t_1 = 0$ for observer $B$ being at position
+  $\vec{s}+\vec{r}_1 = \vec{s}+\vec{d}$
+\item $\vec{r}_0 = \vec{r}_1$ because $t_1 = t_0$.
+\end{itemize}
+
+\begin{align}
+\vec{r}_0 \cdot \vec{v}
+  & = \vec{d} \cdot \vec{v} & & \text{substitute $\vec{r}_0$ value from above} \nonumber \\
+  & = (\frac{1}{\gamma_v}\vec{d}'_{\parallel} + \vec{d}'_{\perp}) \cdot \vec{v} & & \text{Eqn.~\eqref{eqn:unprimeddintermsofprimed}} \nonumber \\
+  & = \frac{1}{\gamma_v}d'_{\parallel}v & & \text{$\vec{d}'_{\perp} \cdot \vec{v} = 0$, $\vec{d}'_{\parallel} \cdot \vec{v} = d'_{\parallel} v$} \label{eqn:r0dotvSimplified2}
+\end{align}
+
+\begin{align*}
+  & \vec{r}_0^2 \\
+  & = \left( \frac{1}{\gamma_v}\vec{d}'_{\parallel} + \vec{d}'_{\perp} \right) \cdot \left( \frac{1}{\gamma_v}\vec{d}'_{\parallel} + \vec{d}'_{\perp} \right) & & \text{Eqn.~\eqref{eqn:unprimeddintermsofprimed}} \\
+  & = \frac{1}{\gamma_v^2}{d'_{\parallel}}^2 + {d'_{\perp}}^2 & & \text{multiply it out}
+\end{align*}
+
+Now to simplify the expression under the radical in
+Eqn.~\eqref{eqn:answerBeforeSimplifying}:
+\begin{align*}
+  & = (\vec{r}_0 \cdot \vec{v})^2 + (1-\beta^2)c^2 r_0^2 & & \text{substitution} \\
+  & = \left( \frac{1}{\gamma_v}d'_{\parallel}v \right)^2 + (1-\beta^2)c^2 \left( \frac{1}{\gamma_v^2}{d'_{\parallel}}^2 + {d'_{\perp}}^2 \right) & & \text{algebra} \\
+  & = \frac{1}{\gamma_v^2}{d'_{\parallel}}^2 ( v^2 + c^2 - v^2 ) + (1-\beta^2)c^2 {d'_{\perp}}^2 & & \text{$\beta=v/c$} \\
+  & = \frac{c^2}{\gamma_v^2}{d'_{\parallel}}^2 + \frac{c^2}{\gamma_v^2} {d'_{\perp}}^2 & & \text{$\gamma_v^2 = 1/(1-\beta^2)$} \\
+  & = \frac{c^2}{\gamma_v^2} ( {d'_{\parallel}}^2 + {d'_{\perp}}^2 ) & & \text{algebra} \\
+  & = \frac{c^2}{\gamma_v^2} {d}'^2 & & \text{definition of vector magnitude}
+\end{align*}
+
+Substituting all of the partial results above into 
+into~\eqref{eqn:answerBeforeSimplifying}:
+\begin{align}
+t_{AB}
+  & = t_r \nonumber \\
+  & = \frac{\gamma_v^2}{c^2} \left[ \frac{1}{\gamma_v} d'_{\parallel} v + \frac{c}{\gamma_v} {d}' \right] \nonumber \\
+  & = \frac{\gamma_v}{c} \left[ d'_{\parallel} \beta + {d}' \right] & & \text{$\beta=v/c$} \nonumber \\
+  & = \frac{\gamma_v}{c} \left[ \beta (\cos \theta) d' + {d}' \right] & & \text{${d}'_{\parallel} = (\cos \theta) d'$ where $\theta$ is angle between $\vec{d}'$ and $\vec{v}$} \nonumber \\
+  & = \gamma_v (1 + \beta \cos \theta) \frac{d'}{c} & & \text{algebra}
+\end{align}
+
+The above propagation time is measured in $E$'s frame.  In $A$'s
+frame, where clocks run at a rate $1/\gamma_v$ that of clocks in $E$'s
+frame, it is:
+\begin{equation}
+t'_{AB} = (1 + \beta \cos \theta) \frac{d'}{c}
+\end{equation}
+
+
+\subsection{Propagation time of light pulse from $B$ to $A$, in $E$'s frame}
+
+The analysis is nearly identical to that of the previous section.  The
+main difference is that the relative position of $A$ to the light
+pulse source $B$ is $-\vec{d}$ instead of $\vec{d}$.  This leads to
+the final result:
+\begin{equation}
+t'_{BA} = (1 - \beta \cos \theta) \frac{d'}{c}
+\end{equation}
+and:
+\begin{equation}
+t'_{AB} + t'_{BA} = 2 \frac{d'}{c}
+\end{equation}
 
 
 \end{document}
