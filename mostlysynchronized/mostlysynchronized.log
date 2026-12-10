@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Debian) (preloaded format=latex 2026.5.9)  10 DEC 2026 17:12
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Debian) (preloaded format=latex 2026.5.9)  10 DEC 2026 17:28
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1390,7 +1390,6 @@ l.331 --- TeX4ht warning --- File `"fig/length-contraction-two-rods-at-angle.xb
 b"' not found ---
 l.331 --- TeX4ht warning --- Cannot determine size of graphic in "fig/length-co
 ntraction-two-rods-at-angle.xbb" (no BoundingBox) ---
-l. 331 --- needs --- fig/length-contraction-two-rods-at-angle-.svg ---
 [9
 
 ] [10
@@ -1405,12 +1404,12 @@ L3 programming layer <2026-01-19>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 27640 strings out of 467526
- 489790 string characters out of 5421688
+ 27629 strings out of 467526
+ 489334 string characters out of 5421688
  999581 words of memory out of 5000000
- 55708 multiletter control sequences out of 15000+600000
+ 55700 multiletter control sequences out of 15000+600000
  638229 words of font info for 83 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  124i,10n,149p,1024b,970s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on mostlysynchronized.dvi (34 pages, 234484 bytes).
+Output written on mostlysynchronized.dvi (34 pages, 234396 bytes).

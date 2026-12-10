@@ -195,8 +195,7 @@ Css: .hline hr, .cline hr{border:none;border-top:1px solid black;}
 Css: .hline {border-top: 1px solid black;}
 Css: .hline + .vspace:last-child{display:none;}
 Css: div.array {text-align:center;}
-l. 331 --- needs --- "pdf2svg "fig/length-contraction-two-rods-at-angle.pdf" "fig/length-contraction-two-rods-at-angle-.svg" " ---
-File: fig/length-contraction-two-rods-at-angle-.svg
+File: fig/length-contraction-two-rods-at-angle.svg
 Css: #TBL-4-1{border-left: 1px solid black;}
 Css: #TBL-4-1{border-right:1px solid black;}
 Css: #TBL-4-2{border-right:1px solid black;}
