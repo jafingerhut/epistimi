@@ -25,15 +25,11 @@ start_time = time.monotonic()
 notification_msg = ""
 
 # Initial two vectors
-# Initial position of the movable point.
-x1, y1 = 0.0, 0.3
-x2, y2 = 0.5, 0.0
-
 v =      np.array([0.0, 0.5, 0.0])
 uprime = np.array([0.3, 0.0, 0.0])
 
+# Initial calculated vectors
 v_plus_uprime = v + uprime
-
 v_oplus_uprime = rv3.add(rv3.c * v, rv3.c * uprime) / rv3.c
 
 movable_points = models.ColumnDataSource(data=dict(
@@ -158,21 +154,23 @@ drag_count = 0
 drag_move_print_period = 20
 
 
+def vector_description_str(arrow, name, color_str):
+    mag = rv3.magnitude(np.array([arrow.x_end, arrow.y_end, 0.0]))
+    tmp = f"({color_str})"
+    s = f"{name:<6} {tmp:<7} mag {mag:.6f} c  ({arrow.x_end:.6f}, {arrow.y_end:.6f})<br>"
+    return s
+
+
 def update_info():
     """Recalculate the figure's properties."""
 
-    v_mag = rv3.magnitude(np.array([v_arrow.x_end, v_arrow.y_end, 0.0]))
-    uprime_mag = rv3.magnitude(np.array([uprime_arrow.x_end, uprime_arrow.y_end, 0.0]))
-    v_plus_uprime_mag = rv3.magnitude(np.array([v_plus_uprime_arrow.x_end, v_plus_uprime_arrow.y_end, 0.0]))
-    v_oplus_uprime_mag = rv3.magnitude(np.array([v_oplus_uprime_arrow.x_end, v_oplus_uprime_arrow.y_end, 0.0]))
-    
-    info.text = (
-        f"   v  (blue)  mag {v_mag:.6f} c  ({v_arrow.x_end:.6f}, {v_arrow.y_end:.6f})<br>"
-        f"   u' (red)   mag {uprime_mag:.6f} c  ({uprime_arrow.x_end:.6f}, {uprime_arrow.y_end:.6f})<br>"
-        f"v+u'  (green) mag {v_plus_uprime_mag:.6f} c  ({v_plus_uprime_arrow.x_end:.6f}, {v_plus_uprime_arrow.y_end:.6f})<br>"
-        f"v++u' (brown) mag {v_oplus_uprime_mag:.6f} c  ({v_oplus_uprime_arrow.x_end:.6f}, {v_oplus_uprime_arrow.y_end:.6f})<br>"
-        f"{notification_msg}"
-    )
+    s = ""
+    s += vector_description_str(v_arrow, "v", "blue")
+    s += vector_description_str(uprime_arrow, "u'", "red")
+    s += vector_description_str(v_plus_uprime_arrow, "v+u'", "green")
+    s += vector_description_str(v_oplus_uprime_arrow, "v++u'", "brown")
+    s += notification_msg
+    info.text = s
 
 
 def constrain_position(x, y):
@@ -184,6 +182,7 @@ def constrain_position(x, y):
         x *= R / r
         y *= R / r
     return x, y
+
 
 def update_label(idx, x, y):
     xs = list(movable_labels.data["x"])
