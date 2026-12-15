@@ -32,27 +32,37 @@ uprime = np.array([0.3, 0.0, 0.0])
 v_plus_uprime = v + uprime
 v_oplus_uprime = rv3.add(rv3.c * v, rv3.c * uprime) / rv3.c
 
+all_labels = ["v", "u'", "v+u'", "v++u'"]
+
 movable_points = models.ColumnDataSource(data=dict(
     x=[v[0], uprime[0]],
     y=[v[1], uprime[1]],
     label=["v", "u'"],
 ))
 
-idx_to_point = [v, uprime]
-idx_to_point_name = ["v", "uprime"]
-
 movable_labels = models.ColumnDataSource(data=dict(
     x=[v[0], uprime[0], v_plus_uprime[0], v_oplus_uprime[0]],
     y=[v[1], uprime[1], v_plus_uprime[1], v_oplus_uprime[1]],
-    label=["v", "u'", "v+u'", "v++u'"],
+    label=all_labels,
 ))
+
+# Use dicts below to convert between name and index values, so we can
+# use names instead of magic index constants in the code.  Better
+# human understanding.
+idx_to_name = {}
+for idx, name in enumerate(all_labels):
+    idx_to_name[idx] = name
+
+name_to_idx = {}
+for k, val in idx_to_name.items():
+    name_to_idx[val] = k
 
 # Create the figure.
 p = plotting.figure(
     width=650,
     height=650,
-    x_range=(-1.5, 1.5),
-    y_range=(-1.5, 1.5),
+    x_range=(-1.2, 1.2),
+    y_range=(-1.2, 1.2),
     tools="",
     toolbar_location=None,
     title="Click and drag any red point",
@@ -77,9 +87,7 @@ color_name_to_colorcode = {
 circles_static = models.ColumnDataSource(dict(x=[0.0], y=[0.0], sizes=[1.0]))
 color = color_name_to_colorcode["grey"]
 speed_c_circle = models.Circle(x="x", y="y", radius="sizes", line_color=color,
-                               #fill_color="transparent"
-                               fill_color=None
-                               )
+                               fill_color=None)
 p.add_glyph(circles_static, speed_c_circle)
 
 # Create the vector arrows
@@ -93,7 +101,6 @@ v_arrow = \
                  x_end=v[0], y_end=v[1])
 arrows.append(v_arrow)
 
-#color = palettes.Muted9[2]
 color = color_name_to_colorcode["red"]
 uprime_nh = models.NormalHead(fill_color=color, fill_alpha=0.5,
                               line_color=color)
@@ -102,7 +109,6 @@ uprime_arrow = \
                  x_end=uprime[0], y_end=uprime[1])
 arrows.append(uprime_arrow)
 
-#color = palettes.Muted9[3]
 color = color_name_to_colorcode["green"]
 v_plus_uprime_nh = models.NormalHead(fill_color=color, fill_alpha=0.5,
                                      line_color=color)
@@ -112,7 +118,6 @@ v_plus_uprime_arrow = \
                  x_end=v_plus_uprime[0], y_end=v_plus_uprime[1])
 arrows.append(v_plus_uprime_arrow)
 
-#color = palettes.Muted9[4]
 color = color_name_to_colorcode["brown"]
 v_oplus_uprime_nh = models.NormalHead(fill_color=color, fill_alpha=0.5,
                                      line_color=color)
@@ -173,7 +178,7 @@ def update_info():
     info.text = s
 
 
-def constrain_position(x, y):
+def constrain_position(idx, x, y):
     # R is the maximum distance from the origin that the returned
     # point is allowed to be.
     R = 0.99999999999
@@ -192,25 +197,15 @@ def update_label(idx, x, y):
     movable_labels.data = dict(
         x=xs,
         y=ys,
-        label=["v", "u'", "v+u'", "v++u'"],
+        label=all_labels,
     )
+
 
 def update_arrow_and_label(idx, x, y):
     arrows[idx].x_end = x
     arrows[idx].y_end = y
     update_label(idx, x, y)
 
-def update_v_plus_uprime(x, y):
-    v_plus_uprime_arrow.x_end = x
-    v_plus_uprime_arrow.y_end = y
-    # TODO: Use a name instead of magic constant 2
-    update_label(2, x, y)
-
-def update_v_oplus_uprime(x, y):
-    v_oplus_uprime_arrow.x_end = x
-    v_oplus_uprime_arrow.y_end = y
-    # TODO: Use a name instead of magic constant 3
-    update_label(3, x, y)
 
 # Things to be kept consistent with each other as updates are made:
 
@@ -230,7 +225,7 @@ def update_figure(idx, x, y):
     xs = list(movable_points.data["x"])
     ys = list(movable_points.data["y"])
 
-    x, y = constrain_position(x, y)
+    x, y = constrain_position(idx, x, y)
 
     # Move the selected point.
     xs[idx] = x
@@ -238,17 +233,16 @@ def update_figure(idx, x, y):
     update_arrow_and_label(idx, x, y)
 
     # Recalculate the other points that should change.
-    update_v_plus_uprime(xs[0]+xs[1], ys[0]+ys[1])
+    update_arrow_and_label(name_to_idx["v+u'"], xs[0]+xs[1], ys[0]+ys[1])
 
     v = rv3.c * np.array([xs[0], ys[0], 0.0])
     uprime = rv3.c * np.array([xs[1], ys[1], 0.0])
     relsum = rv3.add(v, uprime) / rv3.c
-    update_v_oplus_uprime(relsum[0], relsum[1])
+    update_arrow_and_label(name_to_idx["v++u'"], relsum[0], relsum[1])
 
     movable_points.data = dict(
         x=xs,
         y=ys,
-        label=["v", "u'"],
     )
 
     update_info()
