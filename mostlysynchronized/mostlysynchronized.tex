@@ -418,14 +418,101 @@ synchronization convention.
 
 \begin{itemize}
 
-\item
-  \url{https://plato.stanford.edu/archives/fall2018/entries/spacetime-convensimul/transport-clocks.html}~\cite{fall2018-transport-of-clocks}
+\item Stanford Encyclopedia of Philosophy article on Transport of
+  Clocks~\cite{2024summer-transport-of-clocks}
 
 \item Eddington's book~\cite{Eddington1923} - Searching in the PDF
   copy I found for ``slow'' finds several mentions of slow chronometer
   movement in pages 14 through 26, and later again on page 94.
 
 \end{itemize}
+
+TODO: Add this reference somewhere:
+\url{https://en.wikipedia.org/wiki/Tests_of_special_relativity}
+
+
+\subsubsection{ChatGPT conversation about significance of slow clock transport}
+
+My question:
+
+What is the significance of slow clock transport in discussions of
+special relativity?  That is, why do some scientists find it
+interesting to consider, and what do they think they have learned from
+it?
+
+ChatGPT response:
+
+Slow clock transport is interesting because carrying a clock and
+exchanging light signals give the same synchronization in an inertial
+frame.  You can set distant clocks by moving a clock between them
+without timing a light signal on the way.  Special relativity predicts
+that, as you make the transport slower, the resulting clock settings
+approach those obtained by Einstein’s light-signal procedure.  The
+debate is over what that agreement tells us about distant simultaneity
+and the one-way speed of light~\cite{2024summer-transport-of-clocks}.
+
+\paragraph{Why the two methods agree}
+
+Put clocks at $A$ and $B$, a fixed distance $L$ apart in an inertial
+frame.  Set a portable clock to agree with the clock at $A$, carry it
+to $B$ at speed $w$, and use its reading on arrival to set the clock
+at $B$.  To compare this with Einstein synchronization, do the
+calculation in Einstein coordinates.  The trip takes coordinate time
+$L/w$, and the portable clock accumulates proper time
+$(L/w)\sqrt{1-w^2/c^2}$.  Its lag relative to an Einstein-synchronized
+clock at $B$ is therefore
+\begin{equation}
+\frac{L}{w} \left( 1-\sqrt{1-\frac{w^2}{c^2}} \right) \sim \frac{Lw}{2c^2} \qquad (w \to 0)
+\end{equation}
+
+The trip gets longer as $1/w$, while the fractional rate difference
+shrinks as $w^2$.  The accumulated lag therefore goes to zero.  If you
+compare two slow transports at different speeds, their arrival
+readings relative to the same clock at $B$ differ by approximately
+$L(w_2-w_1)/(2c^2)$, with the faster clock lagging more.  Any fixed
+offset in the reading of the clock at $B$ cancels from that
+comparison.
+
+\paragraph{What researchers took from it}
+
+\begin{itemize}
+
+\item \emph{Einstein synchronization has a physical rationale.}  Ellis
+  and Bowman argued that the agreement gives a reason to prefer
+  standard synchrony.  A procedure that uses local clock comparisons
+  at departure and arrival recovers the same clock settings as the
+  light-signal midpoint rule.  Eddington recognized the same agreement
+  and still regarded the choice of how to compare times at distant
+  places as conventional.
+
+\item \emph{A one-way speed can be measured relative to the clock
+  settings produced by the procedure.}  Suppose you choose a different
+  time coordinate $t'=t+\kappa x/c$, with $t$ the Einstein time and
+  $|\kappa|<1$.  Across the trip from $A$ to $B$, the new coordinate
+  interval adds $\kappa L/c$, even in the limit of arbitrarily slow
+  transport.  The portable clock’s reading is the same physical
+  reading under either description.  What changes is the time assigned
+  to the distant arrival event.  This illustrates why Winnie and
+  others held that slow transport selects a definite synchronization
+  procedure while leaving room for other coordinate conventions.
+
+\item \emph{The agreement can test clock dynamics.}  Mansouri and Sexl
+  treated slow transport and light-signal synchronization as two
+  procedures whose agreement could be checked experimentally.  In
+  their test-theory framework, the agreement is tied to the
+  special-relativistic time-dilation law.  A theory with different
+  clock dynamics could predict a discrepancy.  A Lorentz ether theory
+  constructed to be kinematically equivalent to SR predicts the same
+  agreement, even while assigning a separate absolute simultaneity to
+  the ether frame~\cite{MansouriSexl1977part1}.
+
+\end{itemize}
+
+So in the SR–Lorentz ether comparison, the experiment probes \emph{how
+clocks and light behave relative to one another}.  Both empirically
+equivalent accounts predict that slow transport within a moving
+laboratory reproduces that laboratory’s Einstein synchronization.
+
 
 
 \subsection{Roemer's observations of Jupiter's moons}
@@ -2061,6 +2148,26 @@ and:
 \begin{equation}
 t'_{AB} + t'_{BA} = 2 \frac{d'}{c}
 \end{equation}
+
+
+\section{Details of one kind of analysis of slow clock transport}
+\label{app:sync-clocks-by-slow-clock-transport}
+
+The exercise I have chosen to analyze is motivated by a desire to
+understand what is called slow clock transport, where a clock is moved
+at a low speed from a point $A$ to another point $B$.  This is easy to
+analyze when $A$, $B$ are at rest and one makes the analysis under the
+assumptions of special relativity, or LET when $A$, $B$ are at rest
+relative to the ether, so we do this first.
+
+As I have done in several other cases, I also like to know what the
+analysis looks like when $A$, $B$ are moving at some arbitrary
+velocity $\vec{v} < c$ relative to an observer $E$, where $E$ is at
+rest relative to ether in LET (or special relativity, but all
+calculations done from $E$'s frame).
+
+
+\subsection{Propagation time of light pulse from $B$ to $A$, in $E$'s frame}
 
 
 \end{document}

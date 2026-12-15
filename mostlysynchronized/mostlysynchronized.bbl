@@ -1,4 +1,4 @@
-\begin{thebibliography}{7}
+\begin{thebibliography}{8}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -28,18 +28,28 @@ Yilong Geng, Shiyu Liu, Zi~Yin, Ashish Naik, Balaji Prabhakar, Mendel
   Association.
 \newblock URL \url{https://www.usenix.org/conference/nsdi18/presentation/geng}.
 
-\bibitem[Janis(2018)]{fall2018-transport-of-clocks}
+\bibitem[Janis(2024)]{2024summer-transport-of-clocks}
 Allen Janis.
 \newblock {Transport of Clocks, supplement to Conventionality of Simultaneity}.
 \newblock In Edward~N. Zalta, editor, \emph{The {Stanford} Encyclopedia of
-  Philosophy}. Metaphysics Research Lab, Stanford University, {F}all 2018
-  edition, 2018.
+  Philosophy}. Metaphysics Research Lab, Stanford University, {S}ummer 2024
+  edition, 2024.
 
 \bibitem[J{\'a}nossy(1971)]{Janossy1971}
 Lajos J{\'a}nossy.
 \newblock \emph{Theory of relativity based on physical reality}.
 \newblock Akademiai Kiad{\'o}, 1971.
 \newblock {ASIN:} B0006CBQ7I.
+
+\bibitem[Mansouri and Sexl(1977)]{MansouriSexl1977part1}
+Reza Mansouri and Roman~U. Sexl.
+\newblock A test theory of special relativity: I. simultaneity and clock
+  synchronization.
+\newblock \emph{General Relativity and Gravitation}, 8\penalty0 (7):\penalty0
+  497--513, 1977.
+\newblock \href{https://doi.org/10.1007/BF00762634}{\ttfamily\path{
+  doi:10.1007/BF00762634}}.
+\newblock URL \url{https://doi.org/10.1007/BF00762634}.
 
 \bibitem[Veritasium()]{OneWaySpeedOfLight}
 Veritasium.

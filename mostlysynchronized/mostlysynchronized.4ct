@@ -1,6 +1,6 @@
 \expandafter\ifx\csname doTocEntry\endcsname\relax \expandafter\endinput\fi 
 \doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{1}{x1-1000}{QQ2-1-1}{Contents}}{3}\relax 
-\doTocEntry\tocsection{1}{\csname a:TocLink\endcsname{1}{x1-20001}{QQ2-1-2}{Introduction}}{3}\relax 
+\doTocEntry\tocsection{1}{\csname a:TocLink\endcsname{1}{x1-20001}{QQ2-1-2}{Introduction}}{4}\relax 
 \doTocEntry\tocsection{2}{\csname a:TocLink\endcsname{1}{x1-30002}{QQ2-1-3}{Methods that seem like they might be able to allow light-precise clock sychronization}}{4}\relax 
 \doTocEntry\tocsubsection{2.1}{\csname a:TocLink\endcsname{1}{x1-40002.1}{QQ2-1-4}{Synchronize stationary clocks with known distance between them by constant-speed traveler}}{4}\relax 
 \doTocEntry\tocsubsubsection{2.1.1}{\csname a:TocLink\endcsname{1}{x1-50002.1.1}{QQ2-1-5}{First ChatGPT prompt and response}}{4}\relax 
@@ -9,37 +9,42 @@
 \doTocEntry\tocsubsection{2.2}{\csname a:TocLink\endcsname{1}{x1-80002.2}{QQ2-1-8}{Synchronize two clocks by observing them from a point that is equidistant from them and far away}}{7}\relax 
 \doTocEntry\toclof{1}{\csname a:TocLink\endcsname{1}{x1-8001r1}{}{\ignorespaces (left) $C$ equidistant from $A$, $B$ as measured at rest in their frame, (right) relative positions as measured from $E$'s frame}}{figure}\relax 
 \doTocEntry\tocsubsection{2.3}{\csname a:TocLink\endcsname{1}{x1-90002.3}{QQ2-1-10}{Slow clock-transport synchronization, aka Eddington synchronization}}{10}\relax 
-\doTocEntry\tocsubsection{2.4}{\csname a:TocLink\endcsname{1}{x1-100002.4}{QQ2-1-11}{Roemer's observations of Jupiter's moons}}{11}\relax 
-\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-11000}{QQ2-1-12}{A question I asked ChatGPT on this topic:}}{11}\relax 
-\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-12000}{QQ2-1-13}{ChaptGPT's reponse:}}{11}\relax 
-\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{1}{x1-13000}{QQ2-1-14}{References}}{13}\relax 
-\doTocEntry\tocsection{A}{\csname a:TocLink\endcsname{1}{x1-14000A}{QQ2-1-15}{Q\&A with ChatGPT I found interesting}}{14}\relax 
-\doTocEntry\tocsubsection{A.1}{\csname a:TocLink\endcsname{1}{x1-15000A.1}{QQ2-1-16}{Does Einstein's clock synchronization postulate make it impossible to measure one way speed of light?}}{14}\relax 
-\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-16000}{QQ2-1-17}{I followed up with this prompt:}}{14}\relax 
-\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-17000}{QQ2-1-18}{ChaptGPT's reponse:}}{14}\relax 
-\doTocEntry\tocsubsection{A.2}{\csname a:TocLink\endcsname{1}{x1-18000A.2}{QQ2-1-19}{If we reject Einstein's clock synchronization postulate, does it become possible to measure one way speed of light?}}{15}\relax 
-\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-19000}{QQ2-1-20}{I followed up a bit further about rejecting Einstein's postulate:}}{15}\relax 
-\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-20000}{QQ2-1-21}{ChaptGPT's reponse:}}{16}\relax 
-\doTocEntry\tocsubsection{A.3}{\csname a:TocLink\endcsname{1}{x1-21000A.3}{QQ2-1-22}{Experimental setups that attempt to measure the one way speed of light, and why they fail, even from LET perspective}}{17}\relax 
-\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-22000}{QQ2-1-23}{My next prompt:}}{17}\relax 
+\doTocEntry\tocsubsubsection{2.3.1}{\csname a:TocLink\endcsname{1}{x1-100002.3.1}{QQ2-1-11}{ChatGPT conversation about significance of slow clock transport}}{11}\relax 
+\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-11000}{QQ2-1-12}{Why the two methods agree}}{11}\relax 
+\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-12000}{QQ2-1-13}{What researchers took from it}}{11}\relax 
+\doTocEntry\tocsubsection{2.4}{\csname a:TocLink\endcsname{1}{x1-130002.4}{QQ2-1-14}{Roemer's observations of Jupiter's moons}}{12}\relax 
+\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-14000}{QQ2-1-15}{A question I asked ChatGPT on this topic:}}{12}\relax 
+\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-15000}{QQ2-1-16}{ChaptGPT's reponse:}}{12}\relax 
+\doTocEntry\toclikesection{}{\csname a:TocLink\endcsname{1}{x1-16000}{QQ2-1-17}{References}}{14}\relax 
+\doTocEntry\tocsection{A}{\csname a:TocLink\endcsname{1}{x1-17000A}{QQ2-1-18}{Q\&A with ChatGPT I found interesting}}{15}\relax 
+\doTocEntry\tocsubsection{A.1}{\csname a:TocLink\endcsname{1}{x1-18000A.1}{QQ2-1-19}{Does Einstein's clock synchronization postulate make it impossible to measure one way speed of light?}}{15}\relax 
+\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-19000}{QQ2-1-20}{I followed up with this prompt:}}{15}\relax 
+\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-20000}{QQ2-1-21}{ChaptGPT's reponse:}}{15}\relax 
+\doTocEntry\tocsubsection{A.2}{\csname a:TocLink\endcsname{1}{x1-21000A.2}{QQ2-1-22}{If we reject Einstein's clock synchronization postulate, does it become possible to measure one way speed of light?}}{17}\relax 
+\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-22000}{QQ2-1-23}{I followed up a bit further about rejecting Einstein's postulate:}}{17}\relax 
 \doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-23000}{QQ2-1-24}{ChaptGPT's reponse:}}{17}\relax 
-\doTocEntry\tocsubsection{A.4}{\csname a:TocLink\endcsname{1}{x1-24000A.4}{QQ2-1-25}{What would anisotropic speeds of light in Lorentz Ether Theory look like?}}{20}\relax 
-\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-25000}{QQ2-1-26}{The discussion above and my own investigations led me to ask this:}}{20}\relax 
-\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-26000}{QQ2-1-27}{ChaptGPT's reponse:}}{20}\relax 
-\doTocEntry\tocsubsection{A.5}{\csname a:TocLink\endcsname{1}{x1-27000A.5}{QQ2-1-28}{Correcting something in ChatGPT's previous answer}}{23}\relax 
-\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-28000}{QQ2-1-29}{I checked the calculation in the previous answer for $dx'/dt'$, and found it is always exactly $c$, which seemed not to be what it was intended to show, which was a speed other than $c$:}}{23}\relax 
-\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-29000}{QQ2-1-30}{ChaptGPT's reponse:}}{23}\relax 
-\doTocEntry\tocsubsection{A.6}{\csname a:TocLink\endcsname{1}{x1-30000A.6}{QQ2-1-31}{Is Einstein's clock synchronization postulate baked into the Lorentz transform?}}{25}\relax 
-\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-31000}{QQ2-1-32}{I decided to follow up on the statement from ChatGPT above with this prompt:}}{25}\relax 
+\doTocEntry\tocsubsection{A.3}{\csname a:TocLink\endcsname{1}{x1-24000A.3}{QQ2-1-25}{Experimental setups that attempt to measure the one way speed of light, and why they fail, even from LET perspective}}{18}\relax 
+\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-25000}{QQ2-1-26}{My next prompt:}}{18}\relax 
+\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-26000}{QQ2-1-27}{ChaptGPT's reponse:}}{19}\relax 
+\doTocEntry\tocsubsection{A.4}{\csname a:TocLink\endcsname{1}{x1-27000A.4}{QQ2-1-28}{What would anisotropic speeds of light in Lorentz Ether Theory look like?}}{21}\relax 
+\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-28000}{QQ2-1-29}{The discussion above and my own investigations led me to ask this:}}{21}\relax 
+\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-29000}{QQ2-1-30}{ChaptGPT's reponse:}}{22}\relax 
+\doTocEntry\tocsubsection{A.5}{\csname a:TocLink\endcsname{1}{x1-30000A.5}{QQ2-1-31}{Correcting something in ChatGPT's previous answer}}{24}\relax 
+\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-31000}{QQ2-1-32}{I checked the calculation in the previous answer for $dx'/dt'$, and found it is always exactly $c$, which seemed not to be what it was intended to show, which was a speed other than $c$:}}{24}\relax 
 \doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-32000}{QQ2-1-33}{ChaptGPT's reponse:}}{25}\relax 
-\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-33000}{QQ2-1-34}{Take advantage of the offer made by ChatGPT:}}{27}\relax 
-\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-34000}{QQ2-1-35}{ChaptGPT's reponse:}}{27}\relax 
-\doTocEntry\tocsubsection{A.7}{\csname a:TocLink\endcsname{1}{x1-35000A.7}{QQ2-1-36}{Can we measure the one-way speed of physical objects in the absence of an agreed-upon time synchronization convention?}}{29}\relax 
-\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-36000}{QQ2-1-37}{My question:}}{29}\relax 
-\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-37000}{QQ2-1-38}{ChaptGPT's reponse:}}{29}\relax 
-\doTocEntry\tocsection{B}{\csname a:TocLink\endcsname{1}{x1-38000B}{QQ2-1-39}{Details of analysis of attempted clock synchronization by observing them from a point that is equidistant from them and far away}}{31}\relax 
-\doTocEntry\tocsubsection{B.1}{\csname a:TocLink\endcsname{1}{x1-39000B.1}{QQ2-1-40}{Propagation time of light pulse from $A$ to $C$, in $E$'s frame}}{32}\relax 
-\doTocEntry\tocsubsection{B.2}{\csname a:TocLink\endcsname{1}{x1-40000B.2}{QQ2-1-41}{Propagation time of light pulse from $B$ to $C$, in $E$'s frame}}{32}\relax 
-\doTocEntry\tocsubsection{B.3}{\csname a:TocLink\endcsname{1}{x1-41000B.3}{QQ2-1-42}{Propagation time of light pulse from $A$ to $B$, in $E$'s frame}}{33}\relax 
-\doTocEntry\tocsubsection{B.4}{\csname a:TocLink\endcsname{1}{x1-42000B.4}{QQ2-1-43}{Propagation time of light pulse from $B$ to $A$, in $E$'s frame}}{33}\relax 
+\doTocEntry\tocsubsection{A.6}{\csname a:TocLink\endcsname{1}{x1-33000A.6}{QQ2-1-34}{Is Einstein's clock synchronization postulate baked into the Lorentz transform?}}{26}\relax 
+\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-34000}{QQ2-1-35}{I decided to follow up on the statement from ChatGPT above with this prompt:}}{27}\relax 
+\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-35000}{QQ2-1-36}{ChaptGPT's reponse:}}{27}\relax 
+\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-36000}{QQ2-1-37}{Take advantage of the offer made by ChatGPT:}}{28}\relax 
+\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-37000}{QQ2-1-38}{ChaptGPT's reponse:}}{28}\relax 
+\doTocEntry\tocsubsection{A.7}{\csname a:TocLink\endcsname{1}{x1-38000A.7}{QQ2-1-39}{Can we measure the one-way speed of physical objects in the absence of an agreed-upon time synchronization convention?}}{30}\relax 
+\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-39000}{QQ2-1-40}{My question:}}{30}\relax 
+\doTocEntry\tocparagraph{}{\csname a:TocLink\endcsname{1}{x1-40000}{QQ2-1-41}{ChaptGPT's reponse:}}{31}\relax 
+\doTocEntry\tocsection{B}{\csname a:TocLink\endcsname{1}{x1-41000B}{QQ2-1-42}{Details of analysis of attempted clock synchronization by observing them from a point that is equidistant from them and far away}}{33}\relax 
+\doTocEntry\tocsubsection{B.1}{\csname a:TocLink\endcsname{1}{x1-42000B.1}{QQ2-1-43}{Propagation time of light pulse from $A$ to $C$, in $E$'s frame}}{33}\relax 
+\doTocEntry\tocsubsection{B.2}{\csname a:TocLink\endcsname{1}{x1-43000B.2}{QQ2-1-44}{Propagation time of light pulse from $B$ to $C$, in $E$'s frame}}{34}\relax 
+\doTocEntry\tocsubsection{B.3}{\csname a:TocLink\endcsname{1}{x1-44000B.3}{QQ2-1-45}{Propagation time of light pulse from $A$ to $B$, in $E$'s frame}}{34}\relax 
+\doTocEntry\tocsubsection{B.4}{\csname a:TocLink\endcsname{1}{x1-45000B.4}{QQ2-1-46}{Propagation time of light pulse from $B$ to $A$, in $E$'s frame}}{34}\relax 
+\doTocEntry\tocsection{C}{\csname a:TocLink\endcsname{1}{x1-46000C}{QQ2-1-47}{Details of one kind of analysis of slow clock transport}}{34}\relax 
+\doTocEntry\tocsubsection{C.1}{\csname a:TocLink\endcsname{1}{x1-47000C.1}{QQ2-1-48}{Propagation time of light pulse from $B$ to $A$, in $E$'s frame}}{35}\relax 
 \par 
