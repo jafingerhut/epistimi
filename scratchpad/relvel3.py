@@ -16,6 +16,10 @@ def gamma_msec(v_msec):
 # v_fracofc must be a vector with magnitude that is a fraction of
 # speed of light c
 def gamma_fracofc(v_fracofc):
+    if magnitude(v_fracofc) > 1.0:
+        print(f"gamma_fracofc: v_fracofc={v_fracofc}", flush=True)
+        import traceback
+        traceback.print_stack()
     v2 = np.dot(v_fracofc, v_fracofc)
     return 1.0 / np.sqrt(1.0 - v2)
 
