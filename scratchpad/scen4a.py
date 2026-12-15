@@ -15,15 +15,13 @@
 
 # Eqn. (3): T'' = T/\gamma_u
 
-# For Scenario 4, where these values are given:
+# For Scenario 4a, where these values are given:
 # T'' > 0, d' > 0, vector v with magnitude < c
 # Find: \vec{u}
 # Constraints: u < c, Eqns. (1), (2), (3)
 
 # I have found that there should always be a unique solution for
-# \vec{u} for any given values satisfying the constraints.  I suspect
-# there might be some minimum value of T'' > 0 below which there is no
-# solution, but that is not clear to me yet.
+# \vec{u} for any given values satisfying the constraints.
 
 # This program lets you click and drag to specify values for:
 # + \vec{d'} (with arbitrarily chosen maximum of 1 light-year),
