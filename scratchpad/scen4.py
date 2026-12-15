@@ -1,0 +1,214 @@
+#! /usr/bin/env python3
+
+import numpy as np
+
+import relvel3 as rv3
+
+
+def calculate_u_from_other_quantities(dprime_ltsec, v_fracofc, Tpp_sec,
+                                      debug=False):
+    assert rv3.magnitude(v_fracofc) <= 1.0
+    # Calculate d from dprime and v
+    tmp = rv3.parallel_and_perpendicular_components(dprime_ltsec, v_fracofc)
+    dprime_par = tmp['parallel']
+    dprime_perp = tmp['perpendicular']
+    if debug:
+        print(f"----------------------------------------")
+        print(f"calculate_u_from_other_quantities")
+        print(f"dprime_ltsec={dprime_ltsec}")
+        print(f"v_fracofc={v_fracofc}")
+        print(f"magnitude(v_fracofc)={rv3.magnitude(v_fracofc)}")
+        print(f"Tpp_sec={Tpp_sec}")
+        print(f"dprime_par={dprime_par}", flush=True)
+        print(f"dprime_perp={dprime_perp}", flush=True)
+    gamma_v = rv3.gamma_fracofc(v_fracofc)
+    d_ltsec = (dprime_par / gamma_v) + dprime_perp
+    if debug:
+        print(f"gamma_v={gamma_v}")
+        print(f"d_ltsec={d_ltsec}", flush=True)
+
+    # A light-second is a unit of length.  1 light-second is
+    # approximately 3*10^8 meters/sec = c.
+    # 1 light-second/sec is a speed, equal to c.
+    # Thus dividing d_ltsec by T in seconds gives a speed that is in
+    # units fracofc.
+    a_fracofc = d_ltsec / Tpp_sec
+
+    a_dot_v = np.dot(a_fracofc, v_fracofc)
+    if debug:
+        print(f"a_fracofc={a_fracofc}")
+        print(f"a_dot_v={a_dot_v}", flush=True)
+    # In these units, c^2 = 1.
+    c_squared = 1.0
+    c2_plus_a2 = c_squared + np.dot(a_fracofc, a_fracofc)
+    c2_minus_v2 = c_squared - np.dot(v_fracofc, v_fracofc)
+    s = (-a_dot_v + np.sqrt((a_dot_v ** 2) + (c2_plus_a2 * c2_minus_v2))) / c2_plus_a2
+    u_fracofc = v_fracofc + s * a_fracofc
+    if debug:
+        print(f"c2_plus_a2={c2_plus_a2}")
+        print(f"c2_minus_v2={c2_minus_v2}")
+        print(f"s={s}", flush=True)
+        print(f"u_fracofc={u_fracofc}", flush=True)
+        print(f"magnitude(u_fracofc)={rv3.magnitude(u_fracofc)}", flush=True)
+
+    assert rv3.magnitude(u_fracofc) <= 1.0
+    return u_fracofc
+
+
+# This is identical to calculate_u_from_other_quantities, except u, v
+# are in units of meters/sec, and dprime is in units of meters.
+def calculate_u_from_other_quantities2(dprime_m, v_msec, Tpp_sec,
+                                       debug=False):
+    # Calculate d from dprime and v
+    tmp = rv3.parallel_and_perpendicular_components(dprime_m, v_msec)
+    dprime_m_par = tmp['parallel']
+    dprime_m_perp = tmp['perpendicular']
+    if debug:
+        print(f"----------------------------------------")
+        print(f"calculate_u_from_other_quantities2")
+        print(f"dprime_m={dprime_m}")
+        print(f"v_msec={v_msec}")
+        print(f"magnitude(v_msec) / c={rv3.magnitude(v_msec)/rv3.c}")
+        print(f"Tpp_sec={Tpp_sec}")
+        print(f"dprime_m_par={dprime_m_par}", flush=True)
+        print(f"dprime_m_perp={dprime_m_perp}", flush=True)
+    gamma_v = rv3.gamma_msec(v_msec)
+    d_m = (dprime_m_par / gamma_v) + dprime_m_perp
+    if debug:
+        print(f"gamma_v={gamma_v}")
+        print(f"d_m={d_m}", flush=True)
+
+    a_msec = d_m / Tpp_sec
+
+    a_dot_v = np.dot(a_msec, v_msec)
+    if debug:
+        print(f"a_msec={a_msec}")
+        print(f"a_dot_v={a_dot_v}", flush=True)
+    c_squared = rv3.c * rv3.c
+    c2_plus_a2 = c_squared + np.dot(a_msec, a_msec)
+    c2_minus_v2 = c_squared - np.dot(v_msec, v_msec)
+    s = (-a_dot_v + np.sqrt((a_dot_v ** 2) + (c2_plus_a2 * c2_minus_v2))) / c2_plus_a2
+    u_msec = v_msec + s * a_msec
+    if debug:
+        print(f"c2_plus_a2={c2_plus_a2}")
+        print(f"c2_minus_v2={c2_minus_v2}")
+        print(f"s={s}", flush=True)
+        print(f"u_msec={u_msec}", flush=True)
+        print(f"magnitude(u_msec)/c={rv3.magnitude(u_msec)/rv3.c}", flush=True)
+
+    return u_msec
+
+
+def eqn_1_error(u_fracofc, v_fracofc, dprime_ltsec, Tpp_sec, debug=False):
+    assert rv3.magnitude(u_fracofc) <= 1.0
+    assert rv3.magnitude(v_fracofc) <= 1.0
+    gamma_u = rv3.gamma_fracofc(u_fracofc)
+    if debug:
+        print(f"----------------------------------------", flush=True)
+        print(f"u_fracofc={u_fracofc}", flush=True)
+        print(f"v_fracofc={u_fracofc}", flush=True)
+        print(f"gamma_u={gamma_u}", flush=True)
+    T_sec = gamma_u * Tpp_sec
+    if debug:
+        print(f"T_sec={T_sec}", flush=True)
+    tmp = rv3.parallel_and_perpendicular_components(dprime_ltsec, v_fracofc)
+    dprime_par = tmp['parallel']
+    dprime_perp = tmp['perpendicular']
+    if debug:
+        print(f"dprime_par={dprime_par}", flush=True)
+        print(f"dprime_perp={dprime_perp}", flush=True)
+    gamma_v = rv3.gamma_fracofc(v_fracofc)
+    d_ltsec = (dprime_par / gamma_v) + dprime_perp
+    if debug:
+        print(f"gamma_v={gamma_v}", flush=True)
+        print(f"d_ltsec={d_ltsec}", flush=True)
+
+    lhs = u_fracofc - v_fracofc
+    rhs = d_ltsec / T_sec
+    diff = rv3.abs_diff(lhs, rhs)
+    ret = {'lhs_desc': 'u - v',
+           'lhs_val': lhs,
+           'rhs_desc': 'dprime / T',
+           'rhs_val': rhs,
+           'difference': diff}
+    return ret
+
+
+def check_calculate_u_from_other_quantities(test_case):
+    dprime_ltsec = test_case['dprime_ltsec']
+    v_fracofc = test_case['v_fracofc']
+    Tpp_sec = test_case['Tpp_sec']
+
+    u_fracofc = calculate_u_from_other_quantities(dprime_ltsec, v_fracofc,
+                                                  Tpp_sec)
+    data = eqn_1_error(u_fracofc, v_fracofc, dprime_ltsec, Tpp_sec)
+    lhs_desc = data['lhs_desc']
+    rhs_desc = data['rhs_desc']
+    err = data['difference']
+    results = [f"{lhs_desc}={data['lhs_val']}",
+               f"{rhs_desc}={data['rhs_val']}"]
+    test_passed = (err <= 0.0001)
+    return rv3.normal_ret_dict(test_passed, dprime_ltsec, v_fracofc, err,
+                               results, lhs_desc, rhs_desc)
+
+
+def check_calculate_u_from_other_quantities2(test_case):
+    dprime_m = test_case['dprime_m']
+    v_msec = test_case['v_msec']
+    Tpp_sec = test_case['Tpp_sec']
+
+    u_msec = calculate_u_from_other_quantities2(dprime_m, v_msec, Tpp_sec)
+    data = eqn_1_error(u_msec / rv3.c, v_msec / rv3.c, dprime_m / rv3.c,
+                       Tpp_sec)
+    lhs_desc = data['lhs_desc']
+    rhs_desc = data['rhs_desc']
+    err = data['difference']
+    results = [f"{lhs_desc}={data['lhs_val']}",
+               f"{rhs_desc}={data['rhs_val']}"]
+    test_passed = (err <= 0.0001)
+    return rv3.normal_ret_dict(test_passed, dprime_m, v_msec, err,
+                               results, lhs_desc, rhs_desc)
+
+
+def main():
+    v3 = np.array([0.9, 0.1, 0.0])
+    v3 = 0.9999 * (v3 / rv3.magnitude(v3))
+    test_cases = [
+        {'dprime_ltsec': np.array([0.01, 0.0, 0.0]),
+         'v_fracofc': np.array([0.0, 0.5, 0.0]),
+         'Tpp_sec': 0.1,
+         },
+        {'dprime_ltsec': np.array([0.9, 0.0, 0.0]),
+         'v_fracofc': np.array([0.0, 0.1, 0.0]),
+         'Tpp_sec': 0.01,
+         },
+        {'dprime_ltsec': np.array([0.9, 0.0, 0.0]),
+         'v_fracofc': v3,
+         'Tpp_sec': 0.01,
+         },
+    ]
+    rv3.run_test_cases(test_cases, check_calculate_u_from_other_quantities,
+                       verbose=True)
+
+#    v3 = np.array([0.9, 0.1, 0.0])
+#    v3 = rv3.c * 0.9999 * (v3 / rv3.magnitude(v3))
+#    test_cases2 = [
+#        {'dprime_m': rv3.c * np.array([0.01, 0.0, 0.0]),
+#         'v_msec': rv3.c * np.array([0.0, 0.5, 0.0]),
+#         'Tpp_sec': 0.1,
+#         },
+#        {'dprime_m': rv3.c * np.array([0.9, 0.0, 0.0]),
+#         'v_msec': rv3.c * np.array([0.0, 0.1, 0.0]),
+#         'Tpp_sec': 0.01,
+#         },
+#        {'dprime_m': rv3.c * np.array([0.9, 0.0, 0.0]),
+#         'v_msec': v3,
+#         'Tpp_sec': 0.01,
+#         },
+#    ]
+#    rv3.run_test_cases(test_cases2, check_calculate_u_from_other_quantities2,
+#                       verbose=True)
+
+
+if __name__ == "__main__":
+    main()
