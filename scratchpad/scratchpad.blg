@@ -35,24 +35,24 @@ Warning--entry type for "AberrationAstronomy" isn't style-file defined
 --line 224 of file refs.bib
 You've used 21 entries,
             2876 wiz_defined-function locations,
-            744 strings with 8894 characters,
-and the built_in function-call counts, 6505 in all, are:
-= -- 657
+            744 strings with 8890 characters,
+and the built_in function-call counts, 6475 in all, are:
+= -- 655
 > -- 92
 < -- 8
 + -- 59
 - -- 27
-* -- 465
-:= -- 778
+* -- 461
+:= -- 774
 add.period$ -- 78
 call.type$ -- 21
 change.case$ -- 85
 chr.to.int$ -- 10
 cite$ -- 42
 duplicate$ -- 360
-empty$ -- 775
+empty$ -- 771
 format.name$ -- 38
-if$ -- 1518
+if$ -- 1514
 int.to.chr$ -- 12
 int.to.str$ -- 1
 missing$ -- 8
@@ -64,7 +64,7 @@ purify$ -- 65
 quote$ -- 0
 skip$ -- 284
 stack$ -- 0
-substring$ -- 164
+substring$ -- 152
 swap$ -- 47
 text.length$ -- 1
 text.prefix$ -- 0
