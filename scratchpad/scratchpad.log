@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Debian) (preloaded format=latex 2026.5.9)  15 DEC 2026 20:35
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Debian) (preloaded format=latex 2026.5.9)  16 DEC 2026 22:10
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1791,10 +1791,10 @@ ontraction-rectangle-at-angle-cropped.xbb" (no BoundingBox) ---
 ] [65
 
 ]
-l.2842 --- TeX4ht warning --- File `"fig/length-contraction-rod-at-angle-croppe
-d.xbb"' not found ---
+l.2842 --- TeX4ht warning --- File `"fig/length-contraction-rod-at-angle.xbb"' 
+not found ---
 l.2842 --- TeX4ht warning --- Cannot determine size of graphic in "fig/length-c
-ontraction-rod-at-angle-cropped.xbb" (no BoundingBox) ---
+ontraction-rod-at-angle.xbb" (no BoundingBox) ---
 [66
 
 ] [67
@@ -1802,9 +1802,9 @@ ontraction-rod-at-angle-cropped.xbb" (no BoundingBox) ---
 ] [68
 
 ]
-l.2891 --- TeX4ht warning --- File `"fig/classical-aberration-cropped.xbb"' not
+l.2897 --- TeX4ht warning --- File `"fig/classical-aberration-cropped.xbb"' not
  found ---
-l.2891 --- TeX4ht warning --- Cannot determine size of graphic in "fig/classica
+l.2897 --- TeX4ht warning --- Cannot determine size of graphic in "fig/classica
 l-aberration-cropped.xbb" (no BoundingBox) ---
 [69
 
@@ -1813,9 +1813,9 @@ l-aberration-cropped.xbb" (no BoundingBox) ---
 ] [71
 
 ]
-l.2920 --- TeX4ht warning --- File `"fig/classical-aberration-analysis.xbb"' no
+l.2926 --- TeX4ht warning --- File `"fig/classical-aberration-analysis.xbb"' no
 t found ---
-l.2920 --- TeX4ht warning --- Cannot determine size of graphic in "fig/classica
+l.2926 --- TeX4ht warning --- Cannot determine size of graphic in "fig/classica
 l-aberration-analysis.xbb" (no BoundingBox) ---
 [72
 
@@ -1824,43 +1824,43 @@ l-aberration-analysis.xbb" (no BoundingBox) ---
 ] [74] [75] [76] [77]
 
 LaTeX Warning: Reference `eqn:lemmavminusupart3' on page 78 undefined on input 
-line 3419.
+line 3425.
 
 
 LaTeX Warning: Reference `eqn:lemmavminusupart3' on page 78 undefined on input 
-line 3458.
+line 3464.
 
 [78] [79]
 
 LaTeX Warning: Reference `eqn:pulsesenddiff' on page 80 undefined on input line
- 3685.
+ 3691.
 
 [80] [81] [82] [83]
 
 LaTeX Warning: Reference `eqn:defntprime' on page 84 undefined on input line 42
-17.
+23.
 
 
 LaTeX Warning: Reference `eqn:defnqprime' on page 84 undefined on input line 42
-18.
+24.
 
 [84]
 
-LaTeX Warning: Reference `eqn:lt6' on page 85 undefined on input line 4353.
+LaTeX Warning: Reference `eqn:lt6' on page 85 undefined on input line 4359.
 
 
-LaTeX Warning: Reference `eqn:lt6' on page 85 undefined on input line 4364.
+LaTeX Warning: Reference `eqn:lt6' on page 85 undefined on input line 4370.
 
 [85]
 
-LaTeX Warning: Reference `eqn:lt6' on page 86 undefined on input line 4387.
+LaTeX Warning: Reference `eqn:lt6' on page 86 undefined on input line 4393.
 
 
-LaTeX Warning: Reference `eqn:lt17' on page 86 undefined on input line 4423.
+LaTeX Warning: Reference `eqn:lt17' on page 86 undefined on input line 4429.
 
 
 LaTeX Warning: Reference `eqn:1d-lorentz-transform-x-prime' on page 86 undefine
-d on input line 4426.
+d on input line 4432.
 
 [86] [87] [88] [89] [90] [91] [92] [93] [94] [95
 
@@ -1878,11 +1878,11 @@ LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
  ) 
 Here is how much of TeX's memory you used:
  29661 strings out of 467526
- 529136 string characters out of 5421688
+ 529072 string characters out of 5421688
  1069130 words of memory out of 5000000
  57673 multiletter control sequences out of 15000+600000
  642861 words of font info for 98 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  124i,13n,149p,1119b,1069s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on scratchpad.dvi (95 pages, 685680 bytes).
+Output written on scratchpad.dvi (95 pages, 687124 bytes).
