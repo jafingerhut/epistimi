@@ -225,6 +225,49 @@ def calculate_v_from_other_quantities(dprime_ltsec, u_fracofc, Tpp_sec,
     return v_fracofc
 
 
+def calculate_other_measurements_from_core_measurements(
+        dprime_ltsec, u_fracofc, v_fracofc, Tpp_sec, debug=False):
+    ret = {}
+    gamma_u = rv3.gamma_fracofc(u_fracofc)
+    gamma_v = rv3.gamma_fracofc(v_fracofc)
+
+    ##############################
+    # measurements in unprimed frame, i.e. at rest relative to E
+
+    # Calculate d from dprime and v
+    tmp = rv3.parallel_and_perpendicular_components(dprime_ltsec, v_fracofc)
+    dprime_par = tmp['parallel']
+    dprime_perp = tmp['perpendicular']
+    d_ltsec = (dprime_par / gamma_v) + dprime_perp
+    ret['d_ltsec'] = d_ltsec
+
+    # E's clock runs gamma_u times faster than C's
+    T_sec = gamma_u * Tpp_sec
+    ret['T_sec'] = T_sec
+
+    ##############################
+    # measurements in primed frame, i.e. at rest relative to A, B
+
+    Tprime_sec = T_sec / gamma_v
+    ret['Tprime_sec'] = Tprime_sec
+    # velocity of C
+    uprime_fracofc = rv3.subtract(rv3.c * u_fracofc, rv3.c * v_fracofc)
+    ret['uprime_fracofc'] = uprime_fracofc
+
+    ##############################
+    # measurements in double-primed frame, i.e. at rest relative to C
+    tmp = rv3.parallel_and_perpendicular_components(d_ltsec, u_fracofc)
+    d_par = tmp['parallel']
+    d_perp = tmp['perpendicular']
+    # Note that we multiply the parallel component of d by gamma_u,
+    # not divide.  The rod is length-contracted in E's frame, so
+    # "length-expanded" (relative to E's frame) in C's frame.
+    dpp_ltsec = (d_par * gamma_u) + d_perp
+    ret['dpp_ltsec'] = dpp_ltsec
+
+    return ret
+
+
 def check_calculate_v_from_other_quantities(test_case):
     dprime_ltsec = test_case['dprime_ltsec']
     u_fracofc = test_case['u_fracofc']
