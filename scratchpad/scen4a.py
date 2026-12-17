@@ -91,7 +91,9 @@ object_list = [
      "kind": "3dvector",
      "base": np.array([0.0, 0.0, 0.0]),
      "init": None,
-     "user_movable": False,
+     "user_movable": True,
+     "move_constraint": "within_circle",
+     "max_magnitude": 0.99999999,
      "show_label": True,
      "color": "brown",
      },
@@ -99,13 +101,10 @@ object_list = [
 
 label_to_obj = {}
 all_labels = []
-idx = 0
 for obj in object_list:
     label = obj["label"]
     all_labels.append(label)
-    obj["idx"] = idx
     label_to_obj[label] = obj
-    idx += 1
 
 # Initial calculated results
 u_fracofc = scen4.calculate_u_from_other_quantities(
@@ -120,9 +119,11 @@ movable_labels_xs = []
 movable_labels_ys = []
 for obj in object_list:
     if obj["user_movable"]:
+        obj["movable_points_idx"] = len(movable_points_xs)
         movable_points_xs.append(obj["base"][0] + obj["init"][0])
         movable_points_ys.append(obj["base"][1] + obj["init"][1])
     if obj["show_label"]:
+        obj["movable_labels_idx"] = len(movable_labels_xs)
         movable_labels_xs.append(obj["base"][0] + obj["init"][0])
         movable_labels_ys.append(obj["base"][1] + obj["init"][1])
 
@@ -283,25 +284,32 @@ def constrain_position(label, x, y):
         assert False
 
 
-def update_label_position(idx, x, y):
-    xs = list(movable_labels.data["x"])
-    ys = list(movable_labels.data["y"])
-    xs[idx] = x
-    ys[idx] = y
-    movable_labels.data = dict(
-        x=xs,
-        y=ys,
-        label=all_labels,
-    )
-
-
-def update_arrow_and_label(label, x, y):
+def update_properties(label, x, y):
     obj = label_to_obj[label]
     arrow = obj["arrow"]
     arrow.x_end = x
     arrow.y_end = y
-    idx = obj["idx"]
-    update_label_position(idx, x, y)
+    if obj["user_movable"]:
+        idx = obj["movable_points_idx"]
+        xs = list(movable_points.data["x"])
+        ys = list(movable_points.data["y"])
+        xs[idx] = x
+        ys[idx] = y
+        movable_points.data = dict(
+            x=xs,
+            y=ys,
+        )
+    if obj["show_label"]:
+        idx = obj["movable_labels_idx"]
+        xs = list(movable_labels.data["x"])
+        ys = list(movable_labels.data["y"])
+        xs[idx] = x
+        ys[idx] = y
+        movable_labels.data = dict(
+            x=xs,
+            y=ys,
+            label=all_labels,
+        )
 
 
 # Things to be kept consistent with each other as updates are made:
@@ -321,29 +329,32 @@ def update_figure(label, x, y):
               flush=True)
 
     x, y = constrain_position(label, x, y)
+    update_properties(label, x, y)
 
-    # Move the selected point in movable_points
-    idx = label_to_obj[label]["idx"]
-    xs = list(movable_points.data["x"])
-    ys = list(movable_points.data["y"])
-    xs[idx] = x
-    ys[idx] = y
-    movable_points.data = dict(
-        x=xs,
-        y=ys,
-    )
-    # ... and in other data structs
-    update_arrow_and_label(label, x, y)
-
-    # Recalculate the other points that should change.
-    a = label_to_obj["d'"]["arrow"]
-    dprime_ltsec = np.array([a.x_end, a.y_end, 0.0])
-    a = label_to_obj["v"]["arrow"]
-    v_fracofc = np.array([a.x_end, a.y_end, 0.0])
-    Tpp_sec = label_to_obj["T''"]["arrow"].x_end
-    u_fracofc = scen4.calculate_u_from_other_quantities(dprime_ltsec, v_fracofc,
-                                                        Tpp_sec)
-    update_arrow_and_label("u", u_fracofc[0], u_fracofc[1])
+    # If u is moved, recalculate v.  In all other cases, choose to
+    # recalculate u.
+    if label == "u":
+        recalc_list = ["v"]
+    else:
+        recalc_list = ["u"]
+    for lab in recalc_list:
+        a = label_to_obj["d'"]["arrow"]
+        dprime_ltsec = np.array([a.x_end, a.y_end, 0.0])
+        Tpp_sec = label_to_obj["T''"]["arrow"].x_end
+        if lab == "u":
+            a = label_to_obj["v"]["arrow"]
+            v_fracofc = np.array([a.x_end, a.y_end, 0.0])
+            u_fracofc = scen4.calculate_u_from_other_quantities(dprime_ltsec,
+                                                                v_fracofc,
+                                                                Tpp_sec)
+            update_properties("u", u_fracofc[0], u_fracofc[1])
+        elif lab == "v":
+            a = label_to_obj["u"]["arrow"]
+            u_fracofc = np.array([a.x_end, a.y_end, 0.0])
+            v_fracofc = scen4.calculate_v_from_other_quantities(dprime_ltsec,
+                                                                u_fracofc,
+                                                                Tpp_sec)
+            update_properties("v", v_fracofc[0], v_fracofc[1])
 
     update_info()
 
