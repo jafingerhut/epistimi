@@ -51,12 +51,21 @@ notification_msg = ""
 # Data about all displayed values, including whether they are
 # user-movable or not.
 
+# Initial calculated value of u
+init_v_fracofc = np.array([0.0, 0.5, 0.0])
+init_dprime_ltsec = np.array([0.3, 0.0, 0.0])
+init_Tpp_sec = np.array([0.5, 0.0, 0.0])
+init_u_fracofc = scen4.calculate_u_from_other_quantities(
+    init_dprime_ltsec,
+    init_v_fracofc,
+    init_Tpp_sec[0])
+
 object_list = [
     {"label": "v",
      "units": "fracofc",
      "kind": "3dvector",
      "base": np.array([0.0, 0.0, 0.0]),
-     "init": np.array([0.0, 0.5, 0.0]),
+     "init": init_v_fracofc,
      "user_movable": True,
      "move_constraint": "within_circle",
      "max_magnitude": 0.99999999,
@@ -67,7 +76,7 @@ object_list = [
      "units": "ltsec",
      "kind": "3dvector",
      "base": np.array([0.0, 0.0, 0.0]),
-     "init": np.array([0.3, 0.0, 0.0]),
+     "init": init_dprime_ltsec,
      "user_movable": True,
      "move_constraint": "within_circle",
      "max_magnitude": 1.0,
@@ -78,7 +87,7 @@ object_list = [
      "units": "sec",
      "kind": "1dvector",
      "base": np.array([0.0, 1.1, 0.0]),
-     "init": np.array([0.5, 0.0, 0.0]),
+     "init": init_Tpp_sec,
      "user_movable": True,
      "move_constraint": "on_horizontal_line",
      "min_magnitude": 0.000001,
@@ -90,12 +99,57 @@ object_list = [
      "units": "fracofc",
      "kind": "3dvector",
      "base": np.array([0.0, 0.0, 0.0]),
-     "init": None,
+     "init": init_u_fracofc,
      "user_movable": True,
      "move_constraint": "within_circle",
      "max_magnitude": 0.99999999,
      "show_label": True,
      "color": "brown",
+     },
+    {"label": "d",
+     "units": "ltsec",
+     "kind": "3dvector",
+     "base": np.array([0.0, 0.0, 0.0]),
+     "init": np.array([0.0, 0.0, 0.0]),
+     "user_movable": False,
+     "show_label": True,
+     "color": "brown",  # TODO
+     },
+    {"label": "T",
+     "units": "sec",
+     "kind": "1dvector",
+     "base": np.array([0.0, 1.0, 0.0]),
+     "init": np.array([0.0, 0.0, 0.0]),
+     "user_movable": False,
+     "show_label": True,
+     "color": "brown",  # TODO
+     },
+    {"label": "T'",
+     "units": "sec",
+     "kind": "1dvector",
+     "base": np.array([0.0, 1.05, 0.0]),
+     "init": np.array([0.0, 0.0, 0.0]),
+     "user_movable": False,
+     "show_label": True,
+     "color": "brown",  # TODO
+     },
+    {"label": "u'",
+     "units": "fracofc",
+     "kind": "3dvector",
+     "base": np.array([0.0, 0.0, 0.0]),
+     "init": np.array([0.0, 0.0, 0.0]),
+     "user_movable": False,
+     "show_label": True,
+     "color": "brown",  # TODO
+     },
+    {"label": "d''",
+     "units": "ltsec",
+     "kind": "3dvector",
+     "base": np.array([0.0, 0.0, 0.0]),
+     "init": np.array([0.0, 0.0, 0.0]),
+     "user_movable": False,
+     "show_label": True,
+     "color": "brown",  # TODO
      },
     ]
 
@@ -105,13 +159,6 @@ for obj in object_list:
     label = obj["label"]
     all_labels.append(label)
     label_to_obj[label] = obj
-
-# Initial calculated results
-u_fracofc = scen4.calculate_u_from_other_quantities(
-    label_to_obj["d'"]["init"],
-    label_to_obj["v"]["init"],
-    label_to_obj["T''"]["init"][0])
-label_to_obj["u"]["init"] = u_fracofc
 
 movable_points_xs = []
 movable_points_ys = []
@@ -225,10 +272,10 @@ def update_info():
     """Recalculate the figure's properties."""
 
     s = ""
-    for label in ["v", "d'", "T''", "u"]:
+    for label in ["v", "u", "u'", "d", "T", "d'", "T'", "d''", "T''"]:
         obj = label_to_obj[label]
         a = obj["arrow"]
-        if label == "T''":
+        if label.startswith("T"):
             s += f"{label:<6} ({obj['color']}) {a.x_end:.6f} {obj['units']}<br>"
             #s += vector_description_str(Tpp_arrow, "T''", "green")
         else:
@@ -312,6 +359,38 @@ def update_properties(label, x, y):
         )
 
 
+def update_derived_measurements(dprime_ltsec, u_fracofc, v_fracofc, Tpp_sec):
+    data = scen4.calculate_other_measurements_from_core_measurements(
+        dprime_ltsec, u_fracofc, v_fracofc, Tpp_sec)
+    for lab in data.keys():
+        obj = label_to_obj[lab]
+        if obj["kind"] == "3dvector":
+            assert type(data[lab]) is np.ndarray
+            assert len(data[lab]) == 3
+            x = data[lab][0]
+            y = data[lab][1]
+        elif obj["kind"] == "1dvector":
+            #print(f"lab={lab} type(data[{lab}])={type(data[lab])}", flush=True)
+            assert (type(data[lab]) is float) or (type(data[lab]) is np.float64)
+            x = data[lab]
+            y = obj["base"][1]
+        else:
+            assert False
+        update_properties(lab, x, y)
+
+
+# Initial calculated results
+u_fracofc = scen4.calculate_u_from_other_quantities(
+    label_to_obj["d'"]["init"],
+    label_to_obj["v"]["init"],
+    label_to_obj["T''"]["init"][0])
+label_to_obj["u"]["init"] = u_fracofc
+update_derived_measurements(label_to_obj["d'"]["init"],
+                            u_fracofc,
+                            label_to_obj["v"]["init"],
+                            label_to_obj["T''"]["init"][0])
+
+
 # Things to be kept consistent with each other as updates are made:
 
 # + The arrows drawn
@@ -333,29 +412,32 @@ def update_figure(label, x, y):
 
     # If u is moved, recalculate v.  In all other cases, choose to
     # recalculate u.
+    # TODO: It might be nice to add some kind of way for user to
+    # control whether moving T'' or d' updates only u, or only v.
+    # Right now it is hard-coded to always move u.
     if label == "u":
         recalc_list = ["v"]
     else:
         recalc_list = ["u"]
+    a = label_to_obj["d'"]["arrow"]
+    dprime_ltsec = np.array([a.x_end, a.y_end, 0.0])
+    a = label_to_obj["u"]["arrow"]
+    u_fracofc = np.array([a.x_end, a.y_end, 0.0])
+    a = label_to_obj["v"]["arrow"]
+    v_fracofc = np.array([a.x_end, a.y_end, 0.0])
+    Tpp_sec = label_to_obj["T''"]["arrow"].x_end
     for lab in recalc_list:
-        a = label_to_obj["d'"]["arrow"]
-        dprime_ltsec = np.array([a.x_end, a.y_end, 0.0])
-        Tpp_sec = label_to_obj["T''"]["arrow"].x_end
         if lab == "u":
-            a = label_to_obj["v"]["arrow"]
-            v_fracofc = np.array([a.x_end, a.y_end, 0.0])
             u_fracofc = scen4.calculate_u_from_other_quantities(dprime_ltsec,
                                                                 v_fracofc,
                                                                 Tpp_sec)
             update_properties("u", u_fracofc[0], u_fracofc[1])
         elif lab == "v":
-            a = label_to_obj["u"]["arrow"]
-            u_fracofc = np.array([a.x_end, a.y_end, 0.0])
             v_fracofc = scen4.calculate_v_from_other_quantities(dprime_ltsec,
                                                                 u_fracofc,
                                                                 Tpp_sec)
             update_properties("v", v_fracofc[0], v_fracofc[1])
-
+    update_derived_measurements(dprime_ltsec, u_fracofc, v_fracofc, Tpp_sec)
     update_info()
 
 
