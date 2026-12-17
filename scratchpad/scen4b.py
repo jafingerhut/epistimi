@@ -46,43 +46,94 @@ start_time = time.monotonic()
 
 notification_msg = ""
 
-# Initial given values, and their maximum allowed values
-u_fracofc   = np.array([0.0, 0.5, 0.0])
-u_fracofc_max = 0.99999999
-dprime_ltsec = np.array([0.3, 0.0, 0.0])
-dprime_ltsec_max = 1.0
-Tpp_base    = np.array([0.0, 1.1, 0.0])
-Tpp_sec     = np.array([0.5, 0.0, 0.0])
-Tpp_sec_min = 0.000001
-Tpp_sec_max = 1.0
+# Data about all displayed values, including whether they are
+# user-movable or not.
+
+object_list = [
+    {"label": "u",
+     "units": "fracofc",
+     "kind": "3dvector",
+     "base": np.array([0.0, 0.0, 0.0]),
+     "init": np.array([0.0, 0.5, 0.0]),
+     "user_movable": True,
+     "move_constraint": "within_circle",
+     "max_magnitude": 0.99999999,
+     "show_label": True,
+     "color": "blue",
+     },
+    {"label": "d'",
+     "units": "ltsec",
+     "kind": "3dvector",
+     "base": np.array([0.0, 0.0, 0.0]),
+     "init": np.array([0.3, 0.0, 0.0]),
+     "user_movable": True,
+     "move_constraint": "within_circle",
+     "max_magnitude": 1.0,
+     "show_label": True,
+     "color": "red",
+     },
+    {"label": "T''",
+     "units": "sec",
+     "kind": "1dvector",
+     "base": np.array([0.0, 1.1, 0.0]),
+     "init": np.array([0.5, 0.0, 0.0]),
+     "user_movable": True,
+     "move_constraint": "on_horizontal_line",
+     "min_magnitude": 0.000001,
+     "max_magnitude": 1.0,
+     "show_label": True,
+     "color": "green",
+     },
+    {"label": "v",
+     "units": "fracofc",
+     "kind": "3dvector",
+     "base": np.array([0.0, 0.0, 0.0]),
+     "init": None,
+     "user_movable": False,
+     "show_label": True,
+     "color": "brown",
+     },
+    ]
+
+label_to_obj = {}
+all_labels = []
+idx = 0
+for obj in object_list:
+    label = obj["label"]
+    all_labels.append(label)
+    obj["idx"] = idx
+    label_to_obj[label] = obj
+    idx += 1
 
 # Initial calculated results
-v_fracofc = scen4.calculate_v_from_other_quantities(dprime_ltsec, u_fracofc,
-                                                    Tpp_sec[0])
+v_fracofc = scen4.calculate_v_from_other_quantities(
+    label_to_obj["d'"]["init"],
+    label_to_obj["u"]["init"],
+    label_to_obj["T''"]["init"][0])
+label_to_obj["v"]["init"] = v_fracofc
 
-all_labels = ["u", "d'", "T''", "v"]
+movable_points_xs = []
+movable_points_ys = []
+movable_labels_xs = []
+movable_labels_ys = []
+for obj in object_list:
+    if obj["user_movable"]:
+        movable_points_xs.append(obj["base"][0] + obj["init"][0])
+        movable_points_ys.append(obj["base"][1] + obj["init"][1])
+    if obj["show_label"]:
+        movable_labels_xs.append(obj["base"][0] + obj["init"][0])
+        movable_labels_ys.append(obj["base"][1] + obj["init"][1])
 
 movable_points = models.ColumnDataSource(data=dict(
-    x=[u_fracofc[0], dprime_ltsec[0], Tpp_base[0] + Tpp_sec[0]],
-    y=[u_fracofc[1], dprime_ltsec[1], Tpp_base[1] + Tpp_sec[1]],
+    x=movable_points_xs,
+    y=movable_points_ys,
 ))
 
 movable_labels = models.ColumnDataSource(data=dict(
-    x=[u_fracofc[0], dprime_ltsec[0], Tpp_base[0] + Tpp_sec[0], v_fracofc[0]],
-    y=[u_fracofc[1], dprime_ltsec[1], Tpp_base[1] + Tpp_sec[1], v_fracofc[1]],
+    x=movable_labels_xs,
+    y=movable_labels_ys,
     label=all_labels,
 ))
-
-# Use dicts below to convert between name and index values, so we can
-# use names instead of magic index constants in the code.  Better
-# human understanding.
-idx_to_name = {}
-for idx, name in enumerate(all_labels):
-    idx_to_name[idx] = name
-
-name_to_idx = {}
-for k, v in idx_to_name.items():
-    name_to_idx[v] = k
 
 # Create the figure.
 p = plotting.figure(
@@ -118,45 +169,18 @@ speed_c_circle = models.Circle(x="x", y="y", radius="sizes", line_color=color,
 p.add_glyph(circles_static, speed_c_circle)
 
 # Create the vector arrows
-
-arrows = []
-color = color_name_to_colorcode["blue"]
-u_nh = models.NormalHead(fill_color=color, fill_alpha=0.5,
-                         line_color=color)
-u_arrow = \
-    models.Arrow(end=u_nh, line_color=color, x_start=0.0, y_start=0.0,
-                 x_end=u_fracofc[0], y_end=u_fracofc[1])
-arrows.append(u_arrow)
-
-color = color_name_to_colorcode["red"]
-dprime_nh = models.NormalHead(fill_color=color, fill_alpha=0.5,
-                              line_color=color)
-dprime_arrow = \
-    models.Arrow(end=dprime_nh, line_color=color, x_start=0.0, y_start=0.0,
-                 x_end=dprime_ltsec[0], y_end=dprime_ltsec[1])
-arrows.append(dprime_arrow)
-
-color = color_name_to_colorcode["green"]
-#Tpp_nh = models.NormalHead(fill_color=color, fill_alpha=0.5,
-#                           line_color=color)
-Tpp_arrow = \
-    models.Arrow(#end=Tpp_nh,
-                 line_color=color,
-                 x_start=Tpp_base[0], y_start=Tpp_base[1],
-                 x_end=Tpp_base[0] + Tpp_sec[0], y_end=Tpp_base[1] + Tpp_sec[1])
-arrows.append(Tpp_arrow)
-
-color = color_name_to_colorcode["brown"]
-v_nh = models.NormalHead(fill_color=color, fill_alpha=0.5,
-                         line_color=color)
-v_arrow = \
-    models.Arrow(end=v_nh, line_color=color,
-                 x_start=0.0, y_start=0.0,
-                 x_end=v_fracofc[0], y_end=v_fracofc[1])
-arrows.append(v_arrow)
-
-for a in arrows:
-    p.add_layout(a)
+for obj in object_list:
+    color = color_name_to_colorcode[obj["color"]]
+    nh = models.NormalHead(fill_color=color, fill_alpha=0.5,
+                           line_color=color)
+    start = obj["base"]
+    delta = obj["init"]
+    end = start + delta
+    arrow = models.Arrow(end=nh, line_color=color,
+                         x_start=start[0], y_start=start[1],
+                         x_end=end[0], y_end=end[1])
+    obj["arrow"] = arrow
+    p.add_layout(arrow)
 
 # Draw the movable points.
 p.scatter(
@@ -198,19 +222,21 @@ def update_info():
     """Recalculate the figure's properties."""
 
     s = ""
-    s += vector_description_str(u_arrow, "u", "blue")
-    s += vector_description_str(dprime_arrow, "d'", "red")
-    s += f"T''   (green) {Tpp_arrow.x_end} sec<br>"
-    #s += vector_description_str(Tpp_arrow, "T''", "green")
-    s += vector_description_str(v_arrow, "v", "brown")
+    for label in ["u", "d'", "T''", "v"]:
+        obj = label_to_obj[label]
+        a = obj["arrow"]
+        if label == "T''":
+            s += f"{label:<6} ({obj['color']}) {a.x_end:.6f} {obj['units']}<br>"
+            #s += vector_description_str(Tpp_arrow, "T''", "green")
+        else:
+            s += vector_description_str(a, label, obj["color"])
     s += notification_msg
     info.text = s
 
 
 def constrain_to_circle(center_x, center_y, max_distance, x, y):
-    # R is the maximum distance from the origin that the returned
-    # point is allowed to be.
-    R = 0.99999999999
+    # max_distance is the maximum distance from the origin that the
+    # returned point is allowed to be.
     delta_x = x - center_x
     delta_y = y - center_x
     r = math.hypot(delta_x, delta_y)
@@ -238,28 +264,24 @@ def constrain_to_line(start_x, start_y, end_x, end_y, min_val, max_val, x, y):
     return on_d[0], on_d[1]
 
 
-def constrain_position(idx, x, y):
-    name = idx_to_name[idx]
-    if name == "u":
-        # u_fracofc constrained to be magnitude <= u_fracofc_max
-        return constrain_to_circle(0.0, 0.0, u_fracofc_max, x, y)
-    elif name == "d'":
-        # dprime_ltsec constrained to be magnitude <= dprime_ltsec_max
-        # TODO: Maybe make the center point somewhere other than (0.0,
-        # 0.0), so it doesn't overlap with u and v?
-        return constrain_to_circle(0.0, 0.0, dprime_ltsec_max, x, y)
-    elif name == "T''":
-        # Tpp_sec constrained to be magnitude <= Tpp_sec_max, and also
-        # only horizontal and to the right.
-        end_x = Tpp_base[0] + Tpp_sec_max
-        return constrain_to_line(Tpp_base[0], Tpp_base[1], end_x, Tpp_base[1],
-                                 Tpp_sec_min, Tpp_sec_max, x, y)
+def constrain_position(label, x, y):
+    obj = label_to_obj[label]
+    move_constraint = obj["move_constraint"]
+    if move_constraint == "within_circle":
+        return constrain_to_circle(obj["base"][0], obj["base"][1],
+                                   obj["max_magnitude"], x, y)
+    elif move_constraint == "on_horizontal_line":
+        end_x = obj["base"][0] + obj["max_magnitude"]
+        return constrain_to_line(obj["base"][0], obj["base"][1],
+                                 end_x, obj["base"][1],
+                                 obj["min_magnitude"], obj["max_magnitude"],
+                                 x, y)
     else:
-        # idx is unexpected value
+        # move_constraint is unexpected value
         assert False
 
 
-def update_label(idx, x, y):
+def update_label_position(idx, x, y):
     xs = list(movable_labels.data["x"])
     ys = list(movable_labels.data["y"])
     xs[idx] = x
@@ -271,10 +293,13 @@ def update_label(idx, x, y):
     )
 
 
-def update_arrow_and_label(idx, x, y):
-    arrows[idx].x_end = x
-    arrows[idx].y_end = y
-    update_label(idx, x, y)
+def update_arrow_and_label(label, x, y):
+    obj = label_to_obj[label]
+    arrow = obj["arrow"]
+    arrow.x_end = x
+    arrow.y_end = y
+    idx = obj["idx"]
+    update_label_position(idx, x, y)
 
 
 # Things to be kept consistent with each other as updates are made:
@@ -286,34 +311,37 @@ def update_arrow_and_label(idx, x, y):
 # + The labels to show
 #   + Currently in global ColumnDataSource named movable_labels
 
-def update_figure(idx, x, y):
+def update_figure(label, x, y):
     """Recalculate everything from the movable point."""
 
     if debug_drag and drag_count % drag_move_print_period == 0:
-        print(f"update_figure: drag_count={drag_count} idx={idx} x={x} y={y}",
+        print(f"update_figure: drag_count={drag_count} label={label} x={x} y={y}",
               flush=True)
+
+    x, y = constrain_position(label, x, y)
+
+    # Move the selected point in movable_points
+    idx = label_to_obj[label]["idx"]
     xs = list(movable_points.data["x"])
     ys = list(movable_points.data["y"])
-
-    x, y = constrain_position(idx, x, y)
-
-    # Move the selected point.
     xs[idx] = x
     ys[idx] = y
-    update_arrow_and_label(idx, x, y)
-
-    # Recalculate the other points that should change.
-    u_fracofc = np.array([u_arrow.x_end, u_arrow.y_end, 0.0])
-    dprime_ltsec = np.array([dprime_arrow.x_end, dprime_arrow.y_end, 0.0])
-    Tpp_sec = Tpp_arrow.x_end
-    v_fracofc = scen4.calculate_v_from_other_quantities(dprime_ltsec, u_fracofc,
-                                                        Tpp_sec)
-    update_arrow_and_label(name_to_idx["v"], v_fracofc[0], v_fracofc[1])
-
     movable_points.data = dict(
         x=xs,
         y=ys,
     )
+    # ... and in other data structs
+    update_arrow_and_label(label, x, y)
+
+    # Recalculate the other points that should change.
+    a = label_to_obj["d'"]["arrow"]
+    dprime_ltsec = np.array([a.x_end, a.y_end, 0.0])
+    a = label_to_obj["u"]["arrow"]
+    u_fracofc = np.array([a.x_end, a.y_end, 0.0])
+    Tpp_sec = label_to_obj["T''"]["arrow"].x_end
+    v_fracofc = scen4.calculate_v_from_other_quantities(dprime_ltsec, u_fracofc,
+                                                        Tpp_sec)
+    update_arrow_and_label("v", v_fracofc[0], v_fracofc[1])
 
     update_info()
 
@@ -353,7 +381,7 @@ def drag_start(event):
     close_enough = False
     if distance < 0.10:
         close_enough = True
-        dragging = i
+        dragging = object_list[i]["label"]
         drag_count = 0
     else:
         dragging = None
@@ -372,10 +400,6 @@ def maybe_failed_drag_attempt(event):
     close_enough = False
     if distance < 0.10:
         close_enough = True
-        dragging = i
-        drag_count = 0
-    else:
-        dragging = None
     global notification_msg
     if close_enough:
         notification_msg = f"If you are trying to drag a point, you must start moving the mouse more quickly after clicking the button."
