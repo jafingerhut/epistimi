@@ -466,12 +466,13 @@ clock at $B$ is therefore
 \end{equation}
 
 The trip gets longer as $1/w$, while the fractional rate difference
-shrinks as $w^2$.  The accumulated lag therefore goes to zero.  If you
-compare two slow transports at different speeds, their arrival
-readings relative to the same clock at $B$ differ by approximately
-$L(w_2-w_1)/(2c^2)$, with the faster clock lagging more.  Any fixed
-offset in the reading of the clock at $B$ cancels from that
-comparison.
+shrinks as $w^2$.  The accumulated lag therefore goes to zero
+(editor's note: you can ignore the word ``accumulated'' there --
+``accumulated lag'' just means ``lag'').  If you compare two slow
+transports at different speeds, their arrival readings relative to the
+same clock at $B$ differ by approximately $L(w_2-w_1)/(2c^2)$, with
+the faster clock lagging more.  Any fixed offset in the reading of the
+clock at $B$ cancels from that comparison.
 
 \paragraph{What researchers took from it}
 
@@ -542,6 +543,162 @@ departure to arrival.  If you advance the stationary clock at $B$ by a
 fixed amount as part of a different synchronization convention, the
 assigned coordinate duration changes by that amount.  The portable
 clock’s elapsed time stays the same.
+
+\paragraph{Andy's notes:}
+
+When the answer above mentions ``agreement'' between Einstein
+synchronization and slow clock synchronization, it means that slow
+clock synchronization approaches arbitrarily close to Einstein
+synchronization, in the sense of a mathematical limit: given any time
+difference $\epsilon > 0$, we can find a speed for the slow clock
+being transported that will make its lag, as compared against Einstein
+synchronization, less than $\epsilon$.
+
+The ``fractional rate difference shrinks as $w^2$: The fractional rate
+difference is just the lag divided by the slow clock travel time,
+where the lag is $\frac{L}{w} (1 - \sqrt{1-\frac{w^2}{c^2}})$ and the
+slow clock travel time is $\frac{L}{w}$, so the fractional rate
+difference is $(1 - \sqrt{1-\frac{w^2}{c^2}}) \sim \frac{w^2}{2c^2}$,
+which shrinks as $w^2$ as $w$ approaches 0.
+
+\paragraph{Another follow-up question from me:}
+
+Please provide a history of different scientists who had significantly
+different things to say about slow clock synchronization, in
+historical order, from earliest to most recent.
+
+\paragraph{ChatGPT response:}
+
+The main disagreement was over \emph{what the agreement between slow
+clock transport and Einstein synchronization establishes}.  Eddington
+took it as two ways to implement the same convention.  Ellis and
+Bowman argued that it gives a physical reason to prefer Einstein
+synchronization.  Gr\"{u}nbaum and Winnie replied that other
+synchronizations remain compatible with the same clock
+readings. Mansouri and Sexl turned the agreement into a test of how
+clocks and light behave~\cite{2024summer-transport-of-clocks}.
+
+From chronometers to relativity
+
+\emph{1898 — Henri Poincar\'{e}.}  In The Measure of Time,
+Poincar\'{e} discussed the navigator’s practice of carrying a
+chronometer set to Paris time, alongside astronomical and telegraphic
+methods for comparing times at distant places.  He argued that people
+adopt rules for distant simultaneity that make physical laws simpler.
+This was a precursor to the debate, written before the relativistic
+calculation of a transported clock’s lag.
+
+Originally written in French in 1898 by Poincar\'{e}
+\url{https://www.jstor.org/stable/40892291}.  It was translated into
+Enslish in 1913 and published in
+\url{https://www.gutenberg.org/ebooks/author/5958}.
+
+\emph{1905 — Albert Einstein.} In \S~1 of On the Electrodynamics of
+Moving Bodies, Einstein defined synchronization using a light signal
+reflected at $B$, assigning the reflection the midpoint of the
+emission and return times at $A$. In §4 he asked what happens if two
+clocks are already synchronized and one is carried to the other. He
+found a lag of approximately $\Delta t\,w^2/(2c^2)$, where
+$\Delta t$ is the trip duration. For a fixed distance $L$, this is
+$Lw/(2c^2)$, which tends to zero as $w$ tends to zero. Einstein
+presented the lag as a prediction about moving clocks. The later
+synchronization proposal turns that prediction around and uses the
+transported clock to set the distant clock~\cite{Thyssen2019}.
+
+\emph{1923 — Arthur Eddington.}  This is in the book you were reading,
+The Mathematical Theory of Relativity, \S~4, pp. 15–16, with the
+light-signal comparison in \S~11.  Eddington explicitly treated
+infinitesimally slow transport as a way to compare distant clock
+readings.  He noticed that a term linear in transport speed could
+leave a finite offset, because the trip duration grows inversely with
+speed.  Requiring that offset to vanish selected the same time
+coordinate as the light-signal procedure.  He regarded both procedures
+as conventional ways of extending time from one place to
+another~\cite{Eddington1923}.
+
+What the agreement was taken to prove
+
+\emph{1962 — Percy Bridgman.}  In A Sophisticate’s Primer of
+Relativity, pp. 64–67, Bridgman proposed transporting clocks at
+several finite speeds and extrapolating their relative readings to
+zero speed.  He characterized each speed using the distance and the
+elapsed time on the portable clock itself, so the procedure could be
+carried out before $A$ and $B$ had synchronized clocks.  This is the
+historical proposal closest to your earlier question about comparing
+transports at different speeds.  Bridgman held that the procedure was
+compatible with Einstein’s treating distant synchronization as a
+definition~\cite{2024summer-transport-of-clocks}.
+
+\emph{1967 — Brian Ellis and Peter Bowman.}  They proposed leaving
+clocks at $A$ and $B$ with arbitrary initial settings, carrying a
+third clock from $A$ to $B$ at progressively lower speeds, and
+extrapolating its arrival difference from $B$’s clock to zero speed.
+The limiting difference tells you how far to adjust $B$’s clock.  They
+accepted that nonstandard synchronizations could be consistent.  Their
+stronger claim was that the behavior of transported clocks gives a
+physical reason to prefer standard synchronization, strong enough in
+their view to undermine the conventionality thesis as Reichenbach and
+Gr\"{u}nbaum had framed it~\cite{EllisBowman1967}
+
+\emph{1969 — Adolf Grünbaum and Allen Janis.}  In the same journal
+symposium, they raised different issues.  Gr\"{u}nbaum argued that
+adopting the transported clock’s limiting reading as the standard for
+distant time was itself a substantive choice.  The two methods could
+agree while nonstandard synchronizations remained available.  Janis
+asked where the transport procedure could be applied consistently at
+all.  He showed that it succeeds in some noninertial frames and fails
+in others, considering both flat and curved
+spacetime~\cite{Grunbaum1969}.
+
+\emph{1970 — John Winnie.}  Winnie made the conventionalist reply
+mathematical.  He reformulated SR using Reichenbach’s $\epsilon$, the
+fraction of the round-trip light time assigned to the outbound leg.
+He argued that the usual coordinate formula for time dilation already
+uses $\epsilon=\frac{1}{2}$.  Changing $\epsilon$ changes that
+coordinate formula while preserving what the portable clock actually
+reads.  Thus the familiar negligible-lag calculation identifies the
+clock settings produced by the transport procedure, while the same
+physical observations can still be described with other time
+coordinates~\cite{Winnie1970b}.
+
+From philosophical debate to experimental tests
+
+\emph{1977 — Reza Mansouri and Roman Sexl.}  They asked what would
+happen in a theory with a different law for moving clocks.  In their
+test framework, agreement between the transport and light-signal
+procedures across inertial frames picks out the SR time-dilation law.
+They also constructed a kinematically equivalent ether theory with
+absolute simultaneity.  It gives the same agreement in a moving
+laboratory, so the agreement can constrain alternative clock dynamics
+while leaving an empirically equivalent Lorentz ether interpretation
+available~\cite{MansouriSexl1977part1}.
+
+\emph{1992–1997 — Clifford Will, then Peter Wolf and Gérard Petit.}
+Will showed that the observable results of several experiments
+involving one-way propagation could be expressed independently of the
+global clock-synchronization method.  Wolf and Petit then used ground
+and GPS satellite clock comparisons to bound a possible discrepancy
+between light and clock behavior.  In their model, the all-direction
+bound was $5\times10^{-9}$ on the fractional discrepancy.  Their
+result was a test of the predicted equivalence, using GPS data within
+a test model~\cite{Will1992}.
+
+\emph{2001 — Marco Mamone Capria.}  He discussed a transport procedure
+that avoids the slow-speed limit.  Send a clock from $A$ to $B$ and
+back, along straight paths at the same self-measured speed on both
+legs.  In SR, the midpoint of the departure and return readings on the
+stationary clock at $A$ gives the Einstein time of the turnaround at
+$B$.  This shows that the agreement can also be obtained through
+symmetry between the two legs, the principle behind the earlier
+proposals of Robert Brehme~\cite{2024summer-transport-of-clocks}.
+
+\emph{2003 — Neil Ashby.}  In his review of relativity in GPS, Ashby
+explained the practical importance of the frame choice.  A worldwide
+timing system must account for Earth’s rotation through the Sagnac
+correction, as well as motional and gravitational clock-rate shifts.
+This is the engineering counterpart of Janis’s question about
+extending inertial-frame synchronization to a rotating
+system~\cite{Ashby2003}.
 
 
 \subsection{R\o{}mer's observations of Jupiter's moons}

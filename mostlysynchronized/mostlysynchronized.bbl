@@ -1,15 +1,33 @@
-\begin{thebibliography}{8}
+\begin{thebibliography}{14}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
 
+\bibitem[Ashby(2003)]{Ashby2003}
+Neil Ashby.
+\newblock Relativity in the global positioning system.
+\newblock \emph{Living Reviews in Relativity}, 6:\penalty0 403--411, 2003.
+\newblock ISSN 1433-8351.
+\newblock \href{https://doi.org/10.12942/lrr-2003-1}{\ttfamily\path{
+  doi:10.12942/lrr-2003-1}}.
+\newblock URL \url{https://doi.org/10.12942/lrr-2003-1}.
+
 \bibitem[Eddington(1923)]{Eddington1923}
 Arthur~Stanley Eddington.
 \newblock \emph{The Mathematical Theory of Relativity}.
 \newblock Cambridge: Cambridge University Press, 2nd edition, 1923.
 \newblock URL \url{https://www.gutenberg.org/ebooks/59248}.
+
+\bibitem[Ellis and Bowman(1967)]{EllisBowman1967}
+Brian Ellis and Peter Bowman.
+\newblock Conventionality in distant simultaneity.
+\newblock \emph{Philosophy of Science}, 34\penalty0 (2):\penalty0 116–136,
+  1967.
+\newblock \href{https://doi.org/10.1086/288136}{\ttfamily\path{
+  doi:10.1086/288136}}.
+\newblock URL \url{https://doi.org/10.1086/288136}.
 
 \bibitem[Fingerhut(2026)]{FingerhutScratchpad2026}
 J.~Andrew Fingerhut.
@@ -27,6 +45,15 @@ Yilong Geng, Shiyu Liu, Zi~Yin, Ashish Naik, Balaji Prabhakar, Mendel
   Implementation (NSDI 18)}, pages 81--94, Renton, WA, April 2018. USENIX
   Association.
 \newblock URL \url{https://www.usenix.org/conference/nsdi18/presentation/geng}.
+
+\bibitem[Gr\"{u}nbaum(1969)]{Grunbaum1969}
+Adolf Gr\"{u}nbaum.
+\newblock Simultaneity by slow clock transport in the special theory of
+  relativity.
+\newblock \emph{Philosophy of Science}, 36\penalty0 (1):\penalty0 5–43, 1969.
+\newblock \href{https://doi.org/10.1086/288234}{\ttfamily\path{
+  doi:10.1086/288234}}.
+\newblock URL \url{https://doi.org/10.1086/288234}.
 
 \bibitem[Janis(2024)]{2024summer-transport-of-clocks}
 Allen Janis.
@@ -51,6 +78,16 @@ Reza Mansouri and Roman~U. Sexl.
   doi:10.1007/BF00762634}}.
 \newblock URL \url{https://doi.org/10.1007/BF00762634}.
 
+\bibitem[Thyssen(2019)]{Thyssen2019}
+Pieter Thyssen.
+\newblock Conventionality and reality.
+\newblock \emph{Foundations of Physics}, 49\penalty0 (12):\penalty0 1336--1354,
+  2019.
+\newblock ISSN 1572-9516.
+\newblock \href{https://doi.org/10.1007/s10701-019-00294-8}{\ttfamily\path{
+  doi:10.1007/s10701-019-00294-8}}.
+\newblock URL \url{https://doi.org/10.1007/s10701-019-00294-8}.
+
 \bibitem[Veritasium()]{OneWaySpeedOfLight}
 Veritasium.
 \newblock {Why No One Has Measured The Speed Of Light}, 2021.
@@ -60,5 +97,22 @@ Veritasium.
 Wikipedia.
 \newblock {Network Time Protocol}, 2025.
 \newblock URL \url{https://en.wikipedia.org/wiki/Network_Time_Protocol}.
+
+\bibitem[Will(1992)]{Will1992}
+Clifford~M. Will.
+\newblock Clock synchronization and isotropy of the one-way speed of light.
+\newblock \emph{Phys. Rev. D}, 45:\penalty0 403--411, Jan 1992.
+\newblock \href{https://doi.org/10.1103/PhysRevD.45.403}{\ttfamily\path{
+  doi:10.1103/PhysRevD.45.403}}.
+\newblock URL \url{https://link.aps.org/doi/10.1103/PhysRevD.45.403}.
+
+\bibitem[Winnie(1970)]{Winnie1970b}
+John~A. Winnie.
+\newblock Special relativity without one-way velocity assumptions: Part ii.
+\newblock \emph{Philosophy of Science}, 37\penalty0 (2):\penalty0 223–238,
+  1970.
+\newblock \href{https://doi.org/10.1086/288296}{\ttfamily\path{
+  doi:10.1086/288296}}.
+\newblock URL \url{https://doi.org/10.1086/288296}.
 
 \end{thebibliography}
