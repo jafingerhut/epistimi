@@ -239,20 +239,20 @@ def calculate_other_measurements_from_core_measurements(
     dprime_par = tmp['parallel']
     dprime_perp = tmp['perpendicular']
     d_ltsec = (dprime_par / gamma_v) + dprime_perp
-    ret['d_ltsec'] = d_ltsec
+    ret["d"] = d_ltsec
 
     # E's clock runs gamma_u times faster than C's
     T_sec = gamma_u * Tpp_sec
-    ret['T_sec'] = T_sec
+    ret["T"] = T_sec
 
     ##############################
     # measurements in primed frame, i.e. at rest relative to A, B
 
     Tprime_sec = T_sec / gamma_v
-    ret['Tprime_sec'] = Tprime_sec
+    ret["T'"] = Tprime_sec
     # velocity of C
-    uprime_fracofc = rv3.subtract(rv3.c * u_fracofc, rv3.c * v_fracofc)
-    ret['uprime_fracofc'] = uprime_fracofc
+    uprime_fracofc = rv3.subtract(rv3.c * u_fracofc, rv3.c * v_fracofc) / rv3.c
+    ret["u'"] = uprime_fracofc
 
     ##############################
     # measurements in double-primed frame, i.e. at rest relative to C
@@ -263,7 +263,7 @@ def calculate_other_measurements_from_core_measurements(
     # not divide.  The rod is length-contracted in E's frame, so
     # "length-expanded" (relative to E's frame) in C's frame.
     dpp_ltsec = (d_par * gamma_u) + d_perp
-    ret['dpp_ltsec'] = dpp_ltsec
+    ret["d''"] = dpp_ltsec
 
     return ret
 
