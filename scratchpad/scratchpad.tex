@@ -1694,6 +1694,56 @@ difference, because $B$ receives the pulses in the opposite order.
 
 \section{Miscellaneous math facts}
 
+
+\subsection{Grab bag of facts}
+\label{app:grab-bag}
+
+These well-known vector equation turns out to be useful later:
+\begin{align}
+\vec{a} \times (\vec{b} \times \vec{c}) & = \vec{b} (\vec{a} \cdot \vec{c}) - \vec{c} (\vec{a} \cdot \vec{b}) \label{eqn:baccabIdentity} \\
+\vec{a} \times \vec{b} & = - (\vec{b} \times \vec{a}) \label{eqn:AnticommutativityOfVectorCrossProduct} \\
+k (\vec{a} \times \vec{b}) & = \vec{a} \times (k \vec{b}) & \text{for any real $k$} \label{eqn:DistributeScalarMultiplicationOverVectorCrossProduct}
+\end{align}
+
+From those we can derive:
+\begin{lemma}
+\label{lem:VectorIdentityUsefulForPerpendicularComponent}
+For all vectors $\vec{u}, \vec{v}$:
+\begin{equation}
+(\vec{u} \times \vec{v}) \times \vec{v} = (\vec{u} \cdot \vec{v}) \vec{v} - v^2 \vec{u} \label{eqn:2CrossProductsIdentity}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\begin{align*}
+(\vec{u} \times \vec{v}) \times \vec{v}
+  & = - (\vec{v} \times (\vec{u} \times \vec{v})) & & \text{Eqn.~\eqref{eqn:AnticommutativityOfVectorCrossProduct}} \\
+  & = - (\vec{v} \times (- (\vec{v} \times \vec{u}))) & & \text{Eqn.~\eqref{eqn:AnticommutativityOfVectorCrossProduct}} \\
+  & = \vec{v} \times (\vec{v} \times \vec{u}) & & \text{Eqn.~\eqref{eqn:DistributeScalarMultiplicationOverVectorCrossProduct}} \\
+  & = \vec{v} (\vec{v} \cdot \vec{u}) - \vec{u} (\vec{v} \cdot \vec{v}) & & \text{Eqn.~\eqref{eqn:baccabIdentity}} \\
+  & = (\vec{u} \cdot \vec{v}) \vec{v} - v^2 \vec{u} & & \text{commutativity of $\cdot$, $\vec{v} \cdot \vec{v} = v^2$} 
+\end{align*}
+\end{proof}
+
+Divide both sides of Equation~\eqref{eqn:2CrossProductsIdentity} by
+$v^2$ and rearrange a bit to get:
+\begin{equation}
+\frac{(\vec{u} \cdot \vec{v})}{v^2} \vec{v} = \frac{1}{v^2} (\vec{u} \times \vec{v}) \times \vec{v} + \vec{u} \label{eqn:2CrossProductsIdentityRearranged}
+\end{equation}
+
+The equation $A x^2 + B x + C = 0$ is well-known to have exactly two
+solutions, when $A, B, C, x$ are all complex numbers.  They are given
+by the quadratic equation:
+\begin{equation}
+x = \frac{-B \pm \sqrt{B^2 - 4AC}}{2A} \label{eqn:QuadraticEquation}
+\end{equation}
+One special case that sometimes comes up is when $A > 0$ and $C < 0$.
+This implies that $4AC < 0$, and thus $B^2 - 4AC > B^2 > 0$.
+Therefore the square root is of a positive value, and also a value
+greater than $B$.  So there are two real solutions $x$ to the
+equation, and one is positive and the other negative.
+
+
 \subsection{Math facts about relativistic velocity addition and subtraction in one dimension}
 \label{app:1drelvelocityadd}
 
@@ -2114,39 +2164,6 @@ where $\theta$ is the angle between $\vec{u}$ and $\vec{v}$.
   & = \frac{\vec{u} \cdot \vec{v}}{v^2} \vec{v} & & \text{algebra} \label{eqn:uParallel}
 \end{align}
 
-These well-known vector equation turns out to be useful in finding an
-equation for $\vec{u}_{\perp}$ in other forms:
-\begin{align}
-\vec{a} \times (\vec{b} \times \vec{c}) & = \vec{b} (\vec{a} \cdot \vec{c}) - \vec{c} (\vec{a} \cdot \vec{b}) \label{eqn:baccabIdentity} \\
-\vec{a} \times \vec{b} & = - (\vec{b} \times \vec{a}) \label{eqn:AnticommutativityOfVectorCrossProduct} \\
-k (\vec{a} \times \vec{b}) & = \vec{a} \times (k \vec{b}) & \text{for any real $k$} \label{eqn:DistributeScalarMultiplicationOverVectorCrossProduct}
-\end{align}
-
-From those we can derive:
-\begin{lemma}
-\label{lem:VectorIdentityUsefulForPerpendicularComponent}
-For all vectors $\vec{u}, \vec{v}$:
-\begin{equation}
-(\vec{u} \times \vec{v}) \times \vec{v} = (\vec{u} \cdot \vec{v}) \vec{v} - v^2 \vec{u} \label{eqn:2CrossProductsIdentity}
-\end{equation}
-\end{lemma}
-
-\begin{proof}
-\begin{align*}
-(\vec{u} \times \vec{v}) \times \vec{v}
-  & = - (\vec{v} \times (\vec{u} \times \vec{v})) & & \text{Eqn.~\eqref{eqn:AnticommutativityOfVectorCrossProduct}} \\
-  & = - (\vec{v} \times (- (\vec{v} \times \vec{u}))) & & \text{Eqn.~\eqref{eqn:AnticommutativityOfVectorCrossProduct}} \\
-  & = \vec{v} \times (\vec{v} \times \vec{u}) & & \text{Eqn.~\eqref{eqn:DistributeScalarMultiplicationOverVectorCrossProduct}} \\
-  & = \vec{v} (\vec{v} \cdot \vec{u}) - \vec{u} (\vec{v} \cdot \vec{v}) & & \text{Eqn.~\eqref{eqn:baccabIdentity}} \\
-  & = (\vec{u} \cdot \vec{v}) \vec{v} - v^2 \vec{u} & & \text{commutativity of $\cdot$, $\vec{v} \cdot \vec{v} = v^2$} 
-\end{align*}
-\end{proof}
-
-Divide both sides of Equation~\eqref{eqn:2CrossProductsIdentity} by
-$v^2$ and rearrange a bit to get:
-\begin{equation}
-\frac{(\vec{u} \cdot \vec{v})}{v^2} \vec{v} = \frac{1}{v^2} (\vec{u} \times \vec{v}) \times \vec{v} + \vec{u} \label{eqn:2CrossProductsIdentityRearranged}
-\end{equation}
 \begin{align}
 \vec{u} & = \vec{u}_{\parallel} + \vec{u}_{\perp} \nonumber \\
 \vec{u}_{\perp}
@@ -2176,7 +2193,7 @@ changing the result.
 \end{quote}
 
 The symbol $\oplus$ and order of operands used everywhere in this
-document for velocity addition match those used
+document for velocity addition match those used by
 Mocanu~\cite{Mocanu1992} (with the exception of some of the examples
 in this section).  The Wikipedia article calls the order of operands
 ``left-to-right ordering''.
