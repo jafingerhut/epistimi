@@ -261,11 +261,45 @@ drag_count = 0
 drag_move_print_period = 20
 
 
-def vector_description_str(arrow, name, color_str):
-    mag = rv3.magnitude(np.array([arrow.x_end, arrow.y_end, 0.0]))
-    tmp = f"({color_str})"
-    s = f"{name:<6} {tmp:<7} mag {mag:.6f} c  ({arrow.x_end:.6f}, {arrow.y_end:.6f})<br>"
+def unit_desc_str(obj):
+    unit_str = obj["units"]
+    if unit_str == "fracofc":
+        unit_str = "c"
+    return unit_str
+
+
+def vector_3d_description_str(obj):
+    label = obj["label"]
+    arrow = obj["arrow"]
+    color_str = obj["color"]
+    vec = np.array([arrow.x_end - arrow.x_start, arrow.y_end - arrow.y_start,
+                    0.0])
+    mag = rv3.magnitude(vec)
+    color_str = f"({color_str})"
+    unit_str = unit_desc_str(obj)
+    s = f"{label:<6} {color_str:<7} mag {mag:.6f} {unit_str}  ({arrow.x_end:.6f}, {arrow.y_end:.6f})<br>"
     return s
+
+
+def vector_1d_description_str(obj):
+    label = obj["label"]
+    arrow = obj["arrow"]
+    color_str = obj["color"]
+    vec = np.array([arrow.x_end - arrow.x_start, arrow.y_end - arrow.y_start,
+                    0.0])
+    mag = rv3.magnitude(vec)
+    color_str = f"({color_str})"
+    unit_str = unit_desc_str(obj)
+    s = f"{label:<6} {color_str:<7} {mag:.6f} {unit_str}<br>"
+    return s
+
+
+def object_description_str(obj):
+    a = obj["arrow"]
+    if obj["kind"] == "3dvector":
+        return vector_3d_description_str(obj)
+    elif obj["kind"] == "1dvector":
+        return vector_1d_description_str(obj)
 
 
 def update_info():
@@ -279,7 +313,7 @@ def update_info():
             s += f"{label:<6} ({obj['color']}) {a.x_end:.6f} {obj['units']}<br>"
             #s += vector_description_str(Tpp_arrow, "T''", "green")
         else:
-            s += vector_description_str(a, label, obj["color"])
+            s += object_description_str(obj)
     s += notification_msg
     info.text = s
 
