@@ -256,13 +256,19 @@ def calculate_other_measurements_from_core_measurements(
 
     ##############################
     # measurements in double-primed frame, i.e. at rest relative to C
-    tmp = rv3.parallel_and_perpendicular_components(d_ltsec, u_fracofc)
+    # This is calculated by length-contracting d' in the direction u'
+    # = u ominus v, by factor gamma_{u'}.
+    # Note: It is _not_ done by "Lorentz-expanding" D along direction
+    # of vector u by factor gamma_u.
+    gamma_uprime = rv3.gamma_fracofc(uprime_fracofc)
+    tmp = rv3.parallel_and_perpendicular_components(dprime_ltsec,
+                                                    uprime_fracofc)
     d_par = tmp['parallel']
     d_perp = tmp['perpendicular']
     # Note that we multiply the parallel component of d by gamma_u,
     # not divide.  The rod is length-contracted in E's frame, so
     # "length-expanded" (relative to E's frame) in C's frame.
-    dpp_ltsec = (d_par * gamma_u) + d_perp
+    dpp_ltsec = (d_par / gamma_uprime) + d_perp
     ret["d''"] = dpp_ltsec
 
     return ret
