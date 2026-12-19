@@ -430,8 +430,13 @@ synchronization convention.
 TODO: Add this reference somewhere:
 \url{https://en.wikipedia.org/wiki/Tests_of_special_relativity}
 
+TODO: Add some details about the Taylor expansion of
+$\sqrt{1-v^2/c^2}$ and show how it relates to several of the equations
+mentioned throughout this section.
+
 
 \subsubsection{ChatGPT conversation about significance of slow clock transport}
+\label{sec:SlowClockTransportAccordingToChatGPT}
 
 My question:
 
@@ -699,6 +704,39 @@ correction, as well as motional and gravitational clock-rate shifts.
 This is the engineering counterpart of Janis’s question about
 extending inertial-frame synchronization to a rotating
 system~\cite{Ashby2003}.
+
+
+\subsubsection{Mathematical analysis of a slow clock transport consistent with LET in arbitrary three dimensions}
+\label{sec:Scenario4}
+
+I suspect that this kind of general 3-dimensional analysis of slow
+clock transport is not actually useful, but for now I wanted to record
+the results somewhere other than hand-written notes, in case there is
+something useful here.
+
+I will call this ``Scenario 4'': Let there be a thin rod $R$ with
+length and direction be given by $\vec{d}'$, measured by $A$ and $B$
+who are fixed at opposite ends of the rod, all at rest relative to
+each other.  $\vec{d}'$ is as measured by $A$ and $B$ in their frame.
+
+All of those objects are moving at the same constant velocity
+$\vec{v}$ as measured by $E$.
+
+$D$ is moving at constant velocity $\vec{u}$ as measured by $E$.
+$D$'s motion is such that it passes near to $A$ in a straight line
+until it passes near $B$, so it must be traveling along the length of
+the rod.  $D$ measures on its clock the elapsed time to travel from
+$A$ to $B$ as $T''$.
+
+We will strive to use unprimed variables to represent measurements
+made in $E$'s frame, single primed variables to represent measurements
+made in $A$ and $B$'s frame, and double primed variables to represent
+measurements made in $D$'s frame.
+
+As is common in my analyses, I will do all mathematical analyses in
+$E$'s frame, considering it to be at rest relative to the ether when
+thinking about LET, or in the reference frame in SR.
+
 
 
 \subsection{R\o{}mer's observations of Jupiter's moons}
@@ -2340,12 +2378,15 @@ t'_{AB} + t'_{BA} = 2 \frac{d'}{c}
 \section{Details of one kind of analysis of slow clock transport}
 \label{app:sync-clocks-by-slow-clock-transport}
 
+See Section~\ref{sec:Scenario4} for the details of the scenario.
+
 The exercise I have chosen to analyze is motivated by a desire to
 understand what is called slow clock transport, where a clock is moved
-at a low speed from a point $A$ to another point $B$.  This is easy to
-analyze when $A$, $B$ are at rest and one makes the analysis under the
-assumptions of special relativity, or LET when $A$, $B$ are at rest
-relative to the ether, so we do this first.
+at a low speed from a point $A$ to another point $B$.  This is
+straightforward to analyze when $A$, $B$ are at rest and one makes the
+analysis under the assumptions of special relativity, or LET when $A$,
+$B$ are at rest relative to the ether, as was done in
+Section~\ref{sec:SlowClockTransportAccordingToChatGPT}.
 
 As I have done in several other cases, I also like to know what the
 analysis looks like when $A$, $B$ are moving at some arbitrary
@@ -2353,8 +2394,150 @@ velocity $\vec{v} < c$ relative to an observer $E$, where $E$ is at
 rest relative to ether in LET (or special relativity, but all
 calculations done from $E$'s frame).
 
+As measured by $E$, $R$ is length-contracted in the direction parallel
+to $\vec{v}$ by a factor of $\gamma_v$.
+See~\cite{FingerhutScratchpad2026}, the appendix titled ``Length
+contraction''.  Thus $R$'s length and orientation as measured by $E$
+is:
+\begin{equation}
+\vec{d} = \frac{1}{\gamma_v} \vec{d}'_{\parallel} + \vec{d}'_{\perp} \label{eqn:scen4-d}
+\end{equation}
 
-\subsection{Propagation time of light pulse from $B$ to $A$, in $E$'s frame}
+At $t=0$ in $E$'s frame, $D$ is at the same position as $A$.  At some
+later time $T$ in $E$'s frame, $D$ is at the same position as $B$.
+The equations of motion for $A$ and $B$ as measured in $E$'s frame
+are:
+\begin{align}
+\vec{A}(t) & = \vec{A}_0 + \vec{v}t \label{eqn:scen4PositionOfA} \\
+\vec{B}(t) & = (\vec{A}_0 + \vec{d}) + \vec{v}t \label{eqn:scen4PositionOfB} \\
+\vec{D}(t) & = \vec{A}_0 + \vec{u}t \label{eqn:scen4PositionOfD}
+\end{align}
+Note that $\vec{A}(0) = \vec{D}(0)$.
+Time $T$ is thus when $\vec{B}(T) = \vec{D}(T)$, or:
+\begin{align}
+(\vec{A}_0 + \vec{d}) + \vec{v}T & = \vec{A}_0 + \vec{u}T & & \text{Eqns.~\eqref{eqn:scen4PositionOfB}, \eqref{eqn:scen4PositionOfD}} \nonumber \\
+\vec{u} - \vec{v} & = \frac{\vec{d}}{T} & & \text{algebra} \label{eqn:scen4RelationshipBetween-u-v-d-T} \\
+T & = \frac{\vec{d}}{\vec{u} - \vec{v}} & & \text{algebra} \nonumber
+\end{align}
+Note from this that $\vec{u}$, $\vec{v}$, and $\vec{d}$ cannot be
+three arbitrary vectors --- they are constrained by this relationship.
+
+We also know that $D$'s clock runs slower then $E$'s by a factor of
+$1/\gamma_u$, so:
+\begin{equation}
+T'' = \frac{1}{\gamma_u} T \label{eqn:scen4RelationshipBetween-T-Tpp}
+\end{equation}
+
+
+\subsection{Determining $\vec{u}$ when all other values are given}
+\label{app:sync-clocks-by-slow-clock-transport-find-unknown-u}
+
+Given $T'' > 0$, $\vec{d}'$, and $\vec{v}$ with $v < c$, is there
+always a vector $\vec{u}$ with $u < c$ such that all of the
+equations~\eqref{eqn:scen4-d},
+\eqref{eqn:scen4RelationshipBetween-u-v-d-T},
+and~\eqref{eqn:scen4RelationshipBetween-T-Tpp} are true?
+How many different such values of $\vec{u}$ are there?
+
+Define:
+\begin{align}
+  \vec{a} & = \frac{\vec{d}}{T''} \label{defn:scen4-a} \\
+  s & = \sqrt{1 - u^2/c^2} = 1/\gamma_u \label{defn:scen4-s}
+\end{align}
+Then:
+\begin{align}
+\vec{u}
+  & = \vec{v} + \frac{\vec{d}}{T} & & \text{by Eqn.~\eqref{eqn:scen4RelationshipBetween-u-v-d-T}} \nonumber \\
+  & = \vec{v} + \frac{\vec{d}}{\gamma_u T''} & & \text{Eqn.~\eqref{eqn:scen4RelationshipBetween-T-Tpp}} \nonumber \\
+\vec{u} & = \vec{v} + s \vec{a} & & \text{Eqns.~\eqref{defn:scen4-a},~\eqref{defn:scen4-s}} \label{eqn:scen4-u} \\
+u^2 & = (\vec{v} + s \vec{a}) \cdot (\vec{v} + s \vec{a}) & & \text{square both sides, using vector dot product} \nonumber \\
+u^2 & = v^2 + 2s (\vec{a} \cdot \vec{v}) + s^2 a^2 & & \text{algebra} \label{eqn:scen4-u-squared}
+\end{align}
+$s$ is real since $u < c$, and $0 < s \leq 1$ since we are only
+interested in the non-negative root.
+Squaring both sides of Eqn.~\eqref{defn:scen4-s} thus gives an
+equation that is true if and only if Eqn.~\eqref{defn:scen4-s} is:
+\begin{align}
+s^2 & = 1 - u^2/c^2 & & \text{square both sides of Eqn.~\eqref{defn:scen4-s}} \nonumber \\
+c^2 s^2 & = c^2 - u^2 & & \text{algebra} \nonumber \\
+c^2 s^2 & = c^2 - (v^2 + 2s (\vec{a} \cdot \vec{v}) + s^2 a^2) & & \text{Eqn.~\eqref{eqn:scen4-u-squared}} \nonumber \\
+(c^2 + a^2) s^2 + 2(\vec{a} \cdot \vec{v}) s + (v^2 - c^2) & = 0 & & \text{algebra} \label{eqn:scen4-quadratic-equation-in-s}
+\end{align}
+Note that this is a quadratic equation in variable $s$, if all other
+values are known.  Also that $c^2 + a^2 > 0$, and $v^2 - c^2 < 0$
+(since $0 \leq v < c$).  In this situation, it is fairly
+straightforward (see Appendix titled ``Grab bag of facts''
+in~\cite{FingerhutScratchpad2026}) to see that the quadratic equation
+gives two real solutions for $s$, one positive and one negative.
+
+We already know from earlier that $s$ must be positive, so we can
+ignore the negative solution.  The positive solution is thus the
+unique value of $s$ that makes
+equation~\eqref{eqn:scen4-quadratic-equation-in-s} true.
+Thus Equation~\eqref{eqn:scen4-u} also has a unique solution.
+It is:
+\begin{align*}
+s
+  & = \frac{-B + \sqrt{B^2 - 4AC}}{2A} & & \text{quadratic equation} \\
+  & = \frac{-2(\vec{a} \cdot \vec{v}) + \sqrt{4(\vec{a} \cdot \vec{v})^2 - 4(c^2 + a^2)(v^2 - c^2)}}{2(c^2 + a^2)} & & \text{substitute expressions from~Eqn.~\eqref{eqn:scen4-quadratic-equation-in-s}} \\
+\end{align*}
+
+With a little bit of algebra on the above, and substituting
+Equation~\eqref{defn:scen4-a} into~\eqref{eqn:scen4-u}, we get:
+\begin{align}
+\vec{u} & = \vec{v} + \frac{s\vec{d}}{T''} \label{eqn:scen4-u-final-solution} \\
+\text{where:\ } s & = \frac{-(\vec{a} \cdot \vec{v}) + \sqrt{(\vec{a} \cdot \vec{v})^2 + (c^2 + a^2)(c^2 - v^2)}}{c^2 + a^2} \label{eqn:scen4-s}
+\end{align}
+$u < c$ follows from the fact that Equation~\eqref{defn:scen4-s} is
+true, and $s > 0$ is real.
+
+
+\subsection{Determining $\vec{v}$ when all other values are given}
+\label{app:sync-clocks-by-slow-clock-transport-find-unknown-v}
+
+Given $T'' > 0$, $\vec{d}'$, and $\vec{u}$ with $u < c$, is there
+always a vector $\vec{v}$ with $v < c$ such that all of the
+equations~\eqref{eqn:scen4-d},
+\eqref{eqn:scen4RelationshipBetween-u-v-d-T},
+and~\eqref{eqn:scen4RelationshipBetween-T-Tpp} are true?
+How many different such values of $\vec{v}$ are there?
+
+Define:
+\begin{align}
+  \vec{b} & = \frac{\vec{d}'}{T} \label{defn:scen4-b} \\
+  r & = \sqrt{1 - v^2/c^2} = 1/\gamma_v \label{defn:scen4-r}
+\end{align}
+Then:
+\begin{align}
+\vec{u}
+  & = \vec{v} + \frac{\vec{d}}{T} & & \text{by Eqn.~\eqref{eqn:scen4RelationshipBetween-u-v-d-T}} \nonumber \\
+  & = \vec{v} + \frac{1}{T} (\frac{1}{\gamma_v} \vec{d}'_{\parallel} + \vec{d}'_{\perp}) & & \text{Eqn.~\eqref{eqn:scen4-d}} \nonumber \\
+  & = \vec{v} + r \vec{b}_{\parallel} + \vec{b}_{\perp} & & \text{Defns.~\eqref{defn:scen4-b} and~\eqref{defn:scen4-r}} \nonumber \\
+  & = \vec{v} + r \vec{b}_{\parallel} + (\vec{b} - \vec{b}_{\parallel}) & & \text{$\vec{b}_{\perp} = \vec{b} - \vec{b}_{\parallel}$} \nonumber \\
+  & = \vec{v} + (r-1) \vec{b}_{\parallel} + \vec{b} & & \text{algebra} \nonumber \\
+\vec{u} - \vec{b} & = \vec{v} + (r-1) \vec{b}_{\parallel} & & \text{algebra} \label{eqn:scen4-u-minus-b}
+\end{align}
+Because $\vec{b}_{\parallel}$ is parallel to $\vec{v}$, the entire
+right-hand side of the last equation is parallel to $\vec{v}$.
+
+For the moment, assume $\vec{u} \neq \vec{b}$, so the left-hand side
+is not the vector 0 (we will handle the case $\vec{u} = \vec{b}$
+later).
+
+Define:
+\begin{equation}
+\vec{n} = \frac{\vec{u} - \vec{b}}{|\vec{u} - \vec{b}|}
+\end{equation}
+That is, $\vec{n}$ is the unit length vector in the direction of
+$\vec{u} - \vec{b}$.
+Then $\vec{v}$ must equal $x\vec{n}$ for some real $x$.
+Multiply by $\vec{n}$, via the vector dot product, both sides of
+Equation~\eqref{eqn:scen4-u-minus-b}.
+\begin{align}
+\vec{u} \cdot \vec{n} - \vec{b} \cdot \vec{n} & = x\vec{n} \cdot \vec{n} + (r-1) \vec{b}_{\parallel} \cdot \vec{n} & & \text{also substitude $\vec{v}$ with $x\vec{n}$} \nonumber \\
+U & = x + (r-1) \vec{b} \cdot \vec{n} + \vec{b} \cdot \vec{n} & & \text{define $U=\vec{u} \cdot \vec{n}$, $\vec{n} \cdot \vec{n} = 1$, and $\vec{b}_{\parallel} \cdot \vec{n} = \vec{b} \cdot \vec{n}$} \nonumber
+\end{align}
+
 
 
 \end{document}

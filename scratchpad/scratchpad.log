@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Debian) (preloaded format=latex 2026.5.9)  19 DEC 2026 03:33
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Debian) (preloaded format=latex 2026.5.9)  19 DEC 2026 22:02
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1654,135 +1654,136 @@ l.1638 --- TeX4ht warning --- Cannot determine size of graphic in "fig/scenario
 
 ]) [47]
 
-LaTeX Warning: Reference `defn:reladd2' on page 48 undefined on input line 1732
+LaTeX Warning: Reference `defn:reladd2' on page 48 undefined on input line 1782
 .
 
 
-LaTeX Warning: Reference `defn:relsub2' on page 48 undefined on input line 1732
+LaTeX Warning: Reference `defn:relsub2' on page 48 undefined on input line 1782
 .
 
 
-LaTeX Warning: Reference `defn:relsub1' on page 48 undefined on input line 1734
+LaTeX Warning: Reference `defn:relsub1' on page 48 undefined on input line 1784
 .
-
-
-LaTeX Warning: Reference `defn:1dreladdassociative' on page 48 undefined on inp
-ut line 1777.
 
 [48]
 
+LaTeX Warning: Reference `defn:1dreladdassociative' on page 49 undefined on inp
+ut line 1827.
+
+
 LaTeX Warning: Reference `inequal:reladdposlarger2' on page 49 undefined on inp
-ut line 1822.
+ut line 1872.
 
 
 LaTeX Warning: Reference `inequal:reladdpossmallerthansum' on page 49 undefined
- on input line 1826.
+ on input line 1876.
 
 [49] [50]
 
 LaTeX Warning: Reference `eqn:relVelocityAddPerpendicularComponent' on page 51 
-undefined on input line 2016.
+undefined on input line 2066.
 
 
 LaTeX Warning: Reference `eqn:relVelocityAddComponents' on page 51 undefined on
- input line 2017.
+ input line 2067.
 
 
 LaTeX Warning: Reference `eqn:relVelocityAdd2' on page 51 undefined on input li
-ne 2020.
+ne 2070.
 
+[51]
 
-LaTeX Warning: Reference `eqn:relVelocitySubPerpendicularComponent' on page 51 
-undefined on input line 2046.
+LaTeX Warning: Reference `eqn:relVelocitySubPerpendicularComponent' on page 52 
+undefined on input line 2096.
 
-[51] [52]
-
-LaTeX Warning: Reference `eqn:relVelocityAdd2' on page 53 undefined on input li
-ne 2189.
-
+[52]
 
 LaTeX Warning: Reference `eqn:relVelocityAdd2' on page 53 undefined on input li
-ne 2202.
+ne 2206.
+
+
+LaTeX Warning: Reference `eqn:relVelocityAdd2' on page 53 undefined on input li
+ne 2219.
 
 
 LaTeX Warning: Reference `eqn:relplusminus2' on page 53 undefined on input line
- 2230.
+ 2247.
 
 [53]
 
 LaTeX Warning: Reference `eqn:lemmavplusupart3' on page 54 undefined on input l
-ine 2345.
+ine 2362.
 
 [54]
 
 LaTeX Warning: Reference `eqn:lemmavplusupart3' on page 55 undefined on input l
-ine 2381.
+ine 2398.
 
 
 LaTeX Warning: Reference `eqn:lemmavminusupart3' on page 55 undefined on input 
-line 2385.
+line 2402.
 
 [55]
 
 LaTeX Warning: Reference `defn:DopplerFactor' on page 56 undefined on input lin
-e 2422.
+e 2439.
 
 
-LaTeX Warning: Reference `defn:reladd2' on page 56 undefined on input line 2461
+LaTeX Warning: Reference `defn:reladd2' on page 56 undefined on input line 2478
 .
 
 
-LaTeX Warning: Reference `defn:relsub2' on page 56 undefined on input line 2461
+LaTeX Warning: Reference `defn:relsub2' on page 56 undefined on input line 2478
 .
 
 
 LaTeX Warning: Reference `defn:DopplerFactor' on page 56 undefined on input lin
-e 2461.
+e 2478.
 
 [56] [57]
 
-LaTeX Warning: Reference `defn:reladd2' on page 58 undefined on input line 2554
+LaTeX Warning: Reference `defn:reladd2' on page 58 undefined on input line 2571
 .
 
 
 LaTeX Warning: Reference `defn:DopplerFactor' on page 58 undefined on input lin
-e 2556.
+e 2573.
 
 
-LaTeX Warning: Reference `defn:reladd2' on page 58 undefined on input line 2580
+LaTeX Warning: Reference `defn:reladd2' on page 58 undefined on input line 2597
 .
 
 
-LaTeX Warning: Reference `defn:relsub2' on page 58 undefined on input line 2599
+LaTeX Warning: Reference `defn:relsub2' on page 58 undefined on input line 2616
 .
 
 [58]
 
 LaTeX Warning: Reference `cor:1dRelVelSubSameAsAddingInverse' on page 59 undefi
-ned on input line 2606.
+ned on input line 2623.
 
 
 LaTeX Warning: Reference `defn:DopplerFactor' on page 59 undefined on input lin
-e 2609.
+e 2626.
 
 
-LaTeX Warning: Reference `defn:relsub2' on page 59 undefined on input line 2621
+LaTeX Warning: Reference `defn:relsub2' on page 59 undefined on input line 2638
 .
 
 
 LaTeX Warning: Reference `defn:DopplerFactor' on page 59 undefined on input lin
-e 2625.
+e 2642.
 
 
 LaTeX Warning: Reference `cor:1dRelVelSubSameAsAddingInverse' on page 59 undefi
-ned on input line 2632.
+ned on input line 2649.
 
 [59] [60] [61] [62
 
 ]
-l.2811 --- TeX4ht warning --- File `"fig/length-contraction-rectangle-at-angle-
+l.2828 --- TeX4ht warning --- File `"fig/length-contraction-rectangle-at-angle-
 cropped.xbb"' not found ---
-l.2811 --- TeX4ht warning --- Cannot determine size of graphic in "fig/length-c
+l.2828 --- TeX4ht warning --- Cannot determine size of graphic in "fig/length-c
 ontraction-rectangle-at-angle-cropped.xbb" (no BoundingBox) ---
 [63
 
@@ -1791,9 +1792,9 @@ ontraction-rectangle-at-angle-cropped.xbb" (no BoundingBox) ---
 ] [65
 
 ]
-l.2842 --- TeX4ht warning --- File `"fig/length-contraction-rod-at-angle.xbb"' 
+l.2859 --- TeX4ht warning --- File `"fig/length-contraction-rod-at-angle.xbb"' 
 not found ---
-l.2842 --- TeX4ht warning --- Cannot determine size of graphic in "fig/length-c
+l.2859 --- TeX4ht warning --- Cannot determine size of graphic in "fig/length-c
 ontraction-rod-at-angle.xbb" (no BoundingBox) ---
 [66
 
@@ -1802,9 +1803,9 @@ ontraction-rod-at-angle.xbb" (no BoundingBox) ---
 ] [68
 
 ]
-l.2897 --- TeX4ht warning --- File `"fig/classical-aberration-cropped.xbb"' not
+l.2914 --- TeX4ht warning --- File `"fig/classical-aberration-cropped.xbb"' not
  found ---
-l.2897 --- TeX4ht warning --- Cannot determine size of graphic in "fig/classica
+l.2914 --- TeX4ht warning --- Cannot determine size of graphic in "fig/classica
 l-aberration-cropped.xbb" (no BoundingBox) ---
 [69
 
@@ -1813,9 +1814,9 @@ l-aberration-cropped.xbb" (no BoundingBox) ---
 ] [71
 
 ]
-l.2926 --- TeX4ht warning --- File `"fig/classical-aberration-analysis.xbb"' no
+l.2943 --- TeX4ht warning --- File `"fig/classical-aberration-analysis.xbb"' no
 t found ---
-l.2926 --- TeX4ht warning --- Cannot determine size of graphic in "fig/classica
+l.2943 --- TeX4ht warning --- Cannot determine size of graphic in "fig/classica
 l-aberration-analysis.xbb" (no BoundingBox) ---
 [72
 
@@ -1824,43 +1825,43 @@ l-aberration-analysis.xbb" (no BoundingBox) ---
 ] [74] [75] [76] [77]
 
 LaTeX Warning: Reference `eqn:lemmavminusupart3' on page 78 undefined on input 
-line 3425.
+line 3442.
 
 
 LaTeX Warning: Reference `eqn:lemmavminusupart3' on page 78 undefined on input 
-line 3464.
+line 3481.
 
 [78] [79]
 
 LaTeX Warning: Reference `eqn:pulsesenddiff' on page 80 undefined on input line
- 3691.
+ 3708.
 
 [80] [81] [82] [83]
 
 LaTeX Warning: Reference `eqn:defntprime' on page 84 undefined on input line 42
-23.
+40.
 
 
 LaTeX Warning: Reference `eqn:defnqprime' on page 84 undefined on input line 42
-24.
+41.
 
 [84]
 
-LaTeX Warning: Reference `eqn:lt6' on page 85 undefined on input line 4359.
+LaTeX Warning: Reference `eqn:lt6' on page 85 undefined on input line 4376.
 
 
-LaTeX Warning: Reference `eqn:lt6' on page 85 undefined on input line 4370.
+LaTeX Warning: Reference `eqn:lt6' on page 85 undefined on input line 4387.
 
 [85]
 
-LaTeX Warning: Reference `eqn:lt6' on page 86 undefined on input line 4393.
+LaTeX Warning: Reference `eqn:lt6' on page 86 undefined on input line 4410.
 
 
-LaTeX Warning: Reference `eqn:lt17' on page 86 undefined on input line 4429.
+LaTeX Warning: Reference `eqn:lt17' on page 86 undefined on input line 4446.
 
 
 LaTeX Warning: Reference `eqn:1d-lorentz-transform-x-prime' on page 86 undefine
-d on input line 4432.
+d on input line 4449.
 
 [86] [87] [88] [89] [90] [91] [92] [93] [94] [95
 
@@ -1877,12 +1878,12 @@ LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
 
  ) 
 Here is how much of TeX's memory you used:
- 29661 strings out of 467526
- 529072 string characters out of 5421688
- 1069129 words of memory out of 5000000
- 57673 multiletter control sequences out of 15000+600000
+ 29667 strings out of 467526
+ 529169 string characters out of 5421688
+ 1069441 words of memory out of 5000000
+ 57679 multiletter control sequences out of 15000+600000
  642861 words of font info for 98 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  124i,13n,149p,1119b,1069s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on scratchpad.dvi (95 pages, 687124 bytes).
+Output written on scratchpad.dvi (95 pages, 688876 bytes).

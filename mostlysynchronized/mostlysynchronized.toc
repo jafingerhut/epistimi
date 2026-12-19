@@ -1,4 +1,4 @@
-\contentsline {section}{\numberline {1}Introduction}{1}{section.1}%
+\contentsline {section}{\numberline {1}Introduction}{2}{section.1}%
 \contentsline {section}{\numberline {2}Methods that seem like they might be able to allow light-precise clock sychronization}{2}{section.2}%
 \contentsline {subsection}{\numberline {2.1}Synchronize stationary clocks with known distance between them by constant-speed traveler}{2}{subsection.2.1}%
 \contentsline {subsubsection}{\numberline {2.1.1}First ChatGPT prompt and response}{2}{subsubsection.2.1.1}%
@@ -8,18 +8,19 @@
 \contentsline {subsection}{\numberline {2.3}Slow clock-transport synchronization, aka Eddington synchronization}{5}{subsection.2.3}%
 \contentsline {subsubsection}{\numberline {2.3.1}ChatGPT conversation about significance of slow clock transport}{5}{subsubsection.2.3.1}%
 \contentsline {paragraph}{Why the two methods agree}{5}{section*.4}%
-\contentsline {paragraph}{What researchers took from it}{5}{section*.5}%
+\contentsline {paragraph}{What researchers took from it}{6}{section*.5}%
 \contentsline {paragraph}{My follow-up question:}{6}{section*.6}%
 \contentsline {paragraph}{ChatGPT response:}{6}{section*.7}%
 \contentsline {paragraph}{Andy's notes:}{6}{section*.8}%
 \contentsline {paragraph}{Another follow-up question from me:}{6}{section*.9}%
-\contentsline {paragraph}{ChatGPT response:}{6}{section*.10}%
+\contentsline {paragraph}{ChatGPT response:}{7}{section*.10}%
+\contentsline {subsubsection}{\numberline {2.3.2}Mathematical analysis of a slow clock transport consistent with LET in arbitrary three dimensions}{8}{subsubsection.2.3.2}%
 \contentsline {subsection}{\numberline {2.4}R\o {}mer's observations of Jupiter's moons}{8}{subsection.2.4}%
 \contentsline {paragraph}{A question I asked ChatGPT on this topic:}{8}{section*.11}%
 \contentsline {paragraph}{ChaptGPT's reponse:}{8}{section*.12}%
-\contentsline {section}{\numberline {A}Q\&A with ChatGPT I found interesting}{10}{appendix.A}%
-\contentsline {subsection}{\numberline {A.1}Does Einstein's clock synchronization postulate make it impossible to measure one way speed of light?}{10}{subsection.A.1}%
-\contentsline {paragraph}{I followed up with this prompt:}{10}{section*.14}%
+\contentsline {section}{\numberline {A}Q\&A with ChatGPT I found interesting}{11}{appendix.A}%
+\contentsline {subsection}{\numberline {A.1}Does Einstein's clock synchronization postulate make it impossible to measure one way speed of light?}{11}{subsection.A.1}%
+\contentsline {paragraph}{I followed up with this prompt:}{11}{section*.14}%
 \contentsline {paragraph}{ChaptGPT's reponse:}{11}{section*.15}%
 \contentsline {subsection}{\numberline {A.2}If we reject Einstein's clock synchronization postulate, does it become possible to measure one way speed of light?}{12}{subsection.A.2}%
 \contentsline {paragraph}{I followed up a bit further about rejecting Einstein's postulate:}{12}{section*.16}%
@@ -33,18 +34,19 @@
 \contentsline {subsection}{\numberline {A.5}Correcting something in ChatGPT's previous answer}{17}{subsection.A.5}%
 \contentsline {paragraph}{I checked the calculation in the previous answer for $dx'/dt'$, and found it is always exactly $c$, which seemed not to be what it was intended to show, which was a speed other than $c$:}{17}{section*.22}%
 \contentsline {paragraph}{ChaptGPT's reponse:}{17}{section*.23}%
-\contentsline {subsection}{\numberline {A.6}Is Einstein's clock synchronization postulate baked into the Lorentz transform?}{18}{subsection.A.6}%
-\contentsline {paragraph}{I decided to follow up on the statement from ChatGPT above with this prompt:}{18}{section*.24}%
-\contentsline {paragraph}{ChaptGPT's reponse:}{18}{section*.25}%
+\contentsline {subsection}{\numberline {A.6}Is Einstein's clock synchronization postulate baked into the Lorentz transform?}{19}{subsection.A.6}%
+\contentsline {paragraph}{I decided to follow up on the statement from ChatGPT above with this prompt:}{19}{section*.24}%
+\contentsline {paragraph}{ChaptGPT's reponse:}{19}{section*.25}%
 \contentsline {paragraph}{Take advantage of the offer made by ChatGPT:}{20}{section*.26}%
 \contentsline {paragraph}{ChaptGPT's reponse:}{20}{section*.27}%
-\contentsline {subsection}{\numberline {A.7}Can we measure the one-way speed of physical objects in the absence of an agreed-upon time synchronization convention?}{21}{subsection.A.7}%
-\contentsline {paragraph}{My question:}{21}{section*.28}%
-\contentsline {paragraph}{ChaptGPT's reponse:}{21}{section*.29}%
+\contentsline {subsection}{\numberline {A.7}Can we measure the one-way speed of physical objects in the absence of an agreed-upon time synchronization convention?}{22}{subsection.A.7}%
+\contentsline {paragraph}{My question:}{22}{section*.28}%
+\contentsline {paragraph}{ChaptGPT's reponse:}{22}{section*.29}%
 \contentsline {section}{\numberline {B}Details of analysis of attempted clock synchronization by observing them from a point that is equidistant from them and far away}{24}{appendix.B}%
-\contentsline {subsection}{\numberline {B.1}Propagation time of light pulse from $A$ to $C$, in $E$'s frame}{24}{subsection.B.1}%
-\contentsline {subsection}{\numberline {B.2}Propagation time of light pulse from $B$ to $C$, in $E$'s frame}{25}{subsection.B.2}%
+\contentsline {subsection}{\numberline {B.1}Propagation time of light pulse from $A$ to $C$, in $E$'s frame}{25}{subsection.B.1}%
+\contentsline {subsection}{\numberline {B.2}Propagation time of light pulse from $B$ to $C$, in $E$'s frame}{26}{subsection.B.2}%
 \contentsline {subsection}{\numberline {B.3}Propagation time of light pulse from $A$ to $B$, in $E$'s frame}{26}{subsection.B.3}%
 \contentsline {subsection}{\numberline {B.4}Propagation time of light pulse from $B$ to $A$, in $E$'s frame}{27}{subsection.B.4}%
-\contentsline {section}{\numberline {C}Details of one kind of analysis of slow clock transport}{27}{appendix.C}%
-\contentsline {subsection}{\numberline {C.1}Propagation time of light pulse from $B$ to $A$, in $E$'s frame}{27}{subsection.C.1}%
+\contentsline {section}{\numberline {C}Details of one kind of analysis of slow clock transport}{28}{appendix.C}%
+\contentsline {subsection}{\numberline {C.1}Determining $\vec {u}$ when all other values are given}{28}{subsection.C.1}%
+\contentsline {subsection}{\numberline {C.2}Determining $\vec {v}$ when all other values are given}{29}{subsection.C.2}%

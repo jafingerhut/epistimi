@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Debian) (preloaded format=latex 2026.5.9)  19 DEC 2026 03:34
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Debian) (preloaded format=latex 2026.5.9)  19 DEC 2026 22:03
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1394,23 +1394,39 @@ ntraction-two-rods-at-angle.xbb" (no BoundingBox) ---
 
 ] [10
 
-] [11] [12] [13] [14] [15] (./mostlysynchronized.bbl [16]) [17] [18] [19] [20] 
+] [11] [12] [13] [14] [15] (./mostlysynchronized.bbl [16] [17]) [18] [19] [20] 
 [21] [22] [23] [24] [25] [26] [27] [28] [29] [30] [31] [32] [33] [34] [35] [36]
-[37] [38
+[37]
+
+LaTeX Warning: Reference `defn:scen4-s' on page 38 undefined on input line 2458
+.
+
+
+LaTeX Warning: Reference `defn:scen4-s' on page 38 undefined on input line 2459
+.
+
+
+LaTeX Warning: Reference `defn:scen4-s' on page 38 undefined on input line 2491
+.
+
+[38] [39
 
 ] (./mostlysynchronized.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
+
+LaTeX Warning: There were undefined references.
+
  ) 
 Here is how much of TeX's memory you used:
- 27685 strings out of 467526
- 490279 string characters out of 5421688
- 999646 words of memory out of 5000000
- 55756 multiletter control sequences out of 15000+600000
+ 27727 strings out of 467526
+ 491424 string characters out of 5421688
+ 999695 words of memory out of 5000000
+ 55798 multiletter control sequences out of 15000+600000
  638229 words of font info for 83 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  124i,10n,149p,1024b,970s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
-Output written on mostlysynchronized.dvi (38 pages, 269952 bytes).
+Output written on mostlysynchronized.dvi (39 pages, 291860 bytes).
