@@ -116,14 +116,14 @@ def rod_lorentz_contracted(r_meters, v_meters_per_sec):
 # vA, vB expected to have magnitude in range 0 to c,
 # and return value is same.
 # NOT relativistic magnitudes where 1 means c.
-def subtract(vA, vB):
-    vA_dot_vB = np.dot(vA, vB)
-    normvB2 = np.dot(vB, vB)
-    gamma_B = gamma_msec(vB)
-    vA_parallel = (vA_dot_vB / normvB2) * vB
-    vA_perp = vA - vA_parallel
+def subtract(vA_msec, vB_msec):
+    vA_dot_vB = np.dot(vA_msec, vB_msec)
+    normvB2 = np.dot(vB_msec, vB_msec)
+    gamma_B = gamma_msec(vB_msec)
+    vA_parallel = (vA_dot_vB / normvB2) * vB_msec
+    vA_perp = vA_msec - vA_parallel
     denom = 1 - (vA_dot_vB / (c**2))
-    u_prime_parallel = (vA_parallel - vB) / denom
+    u_prime_parallel = (vA_parallel - vB_msec) / denom
     u_prime_perp = (vA_perp / gamma_B) / denom
     return u_prime_parallel + u_prime_perp
 
