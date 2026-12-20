@@ -2535,9 +2535,69 @@ Multiply by $\vec{n}$, via the vector dot product, both sides of
 Equation~\eqref{eqn:scen4-u-minus-b}.
 \begin{align}
 \vec{u} \cdot \vec{n} - \vec{b} \cdot \vec{n} & = x\vec{n} \cdot \vec{n} + (r-1) \vec{b}_{\parallel} \cdot \vec{n} & & \text{also substitude $\vec{v}$ with $x\vec{n}$} \nonumber \\
-U & = x + (r-1) \vec{b} \cdot \vec{n} + \vec{b} \cdot \vec{n} & & \text{define $U=\vec{u} \cdot \vec{n}$, $\vec{n} \cdot \vec{n} = 1$, and $\vec{b}_{\parallel} \cdot \vec{n} = \vec{b} \cdot \vec{n}$} \nonumber
+U & = x + (r-1) \vec{b} \cdot \vec{n} + \vec{b} \cdot \vec{n} & & \text{define $U=\vec{u} \cdot \vec{n}$, $\vec{n} \cdot \vec{n} = 1$, and $\vec{b}_{\parallel} \cdot \vec{n} = \vec{b} \cdot \vec{n}$} \nonumber \\
+x & = U - rD & & \text{define $D = \vec{b} \cdot \vec{n}$, algebra} \label{eqn:scen4-x}
+\end{align}
+By the definition of $r$~\eqref{defn:scen4-r} and a little algebra, we
+have:
+\begin{align}
+c^2 r^2 & = c^2 - v^2 \nonumber \\
+c^2 r^2 & = c^2 - x^2 & & \text{$|\vec{v}|=x$} \nonumber \\
+c^2 r^2 & = c^2 - (U - rD)^2 & & \text{Eqn.~\eqref{eqn:scen4-x}} \nonumber \\
+c^2 r^2 & = c^2 - (U^2 - 2UrD + r^2 D^2) & & \text{algebra} \nonumber \\
+(c^2 +D^2) r^2 - (2UD)r + (U^2 - c^2) & = 0 & & \text{algebra} \label{eqn:scen4-quadratic-equation-in-r}
+\end{align}
+The last equation is a quadratic equation of $r$.  Note that
+$(c^2 + D^2) > 0$ and $U^2 - c^2 < 0$ (because
+$U = \vec{u} \cdot \vec{n} \leq |\vec{u}| < c$), which implies that
+there are two real solutions for $r$, one positive and one negative
+(see Appendix titled ``Grab bag of facts''
+in~\cite{FingerhutScratchpad2026}).
+
+We already know from earlier that $r$ must be positive, so we can
+ignore the negative solution.  The positive solution is thus the
+unique value of $r$ that makes
+equation~\eqref{eqn:scen4-quadratic-equation-in-r} true.  Thus there
+is a unique value of $\vec{v}$ that satisfies our constraints, which
+is:
+\begin{align}
+\vec{v} & = (U - rD) \vec{n} \label{eqn:scen4-v-final-solution} \\
+\text{where:\ } \vec{n} & = \frac{\vec{u} - \vec{b}}{|\vec{u} - \vec{b}|} \nonumber \\
+\vec{b} & = \frac{\vec{d}'}{\gamma_u T''} \nonumber \\
+U & = \vec{u} \cdot \vec{n} \nonumber \\
+D & = \vec{b} \cdot \vec{n} \nonumber \\
+r & = \frac{UD + \sqrt{U^2 D^2 + (c^2 + D^2)(c^2 - U^2)}}{c^2 + D^2} \nonumber 
 \end{align}
 
+All of the above is for the case $\vec{u} \neq \vec{b}$.
+Now we consider the special case when $\vec{u} = \vec{b}$.
+Equation~\eqref{eqn:scen4-u-minus-b} becomes:
+\begin{align}
+0 & = \vec{v} + (r-1) \vec{b}_{\parallel} \nonumber \\
+\vec{v} & = (1-r) \vec{b}_{\parallel} \label{eqn:r-when-u-equals-b}
+\end{align}
+If $\vec{v}=0$, then $r=1$ and the equation is true, so $\vec{v}=0$ is
+at least one solution.
+Are there any solutions other than $\vec{v}=0$?
+Assume there is a solution with $0 < |\vec{v}| < c$.
+Then:
+\begin{align*}
+|\vec{v}|
+  & = (1-r) |\vec{b}_{\parallel}| & & \text{by Eqn.~\eqref{eqn:r-when-u-equals-b}} \nonumber \\
+  & \leq (1-r) |\vec{b}| & & \text{$|\vec{b}_{\parallel}| \leq |\vec{b}|$} \nonumber \\
+  & = (1-r) |\vec{u}| & & \text{$\vec{u} = \vec{b}$ is the case being considered} \nonumber \\
+  & < (1-r) c & & \text{$0 < (1-r) < 1$ because $0 < v < c$, $|\vec{u}| < c$ is given} \nonumber \\
+  & = (1-r) c \left( \frac{1+r}{1+r} \right) & & \text{algebra} \nonumber \\
+  & = \frac{c(1-r^2)}{1+r} & & \text{algebra} \nonumber \\
+  & = \frac{v^2}{c(1+s)} & & \text{$1-r^2=v^/c^2$ by defn. of $r$, algebra} \nonumber \\
+  & = \frac{v}{c} \left( \frac{1}{1+s} \right) v & & \text{algebra} \nonumber \\
+  & < v & & \text{$0 < v/c < 1$, $1/2 < 1/(1+s) < 1$}
+\end{align*}
+The end result is $|\vec{v}| < v$, which is a contradiction.
+Thus the assumption that there was a solution with $\vec{v} \neq 0$ is
+false.
+
+Therefore $\vec{v} = 0$ is the unique solution when $\vec{u} = \vec{b}$.
 
 
 \end{document}
