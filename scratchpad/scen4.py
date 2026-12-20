@@ -196,29 +196,30 @@ def calculate_v_from_other_quantities(dprime_ltsec, u_fracofc, Tpp_sec,
     # units fracofc.
     gamma_u = rv3.gamma_fracofc(u_fracofc)
     T_sec = gamma_u * Tpp_sec
-    a_fracofc = dprime_ltsec / T_sec
-    u_minus_a_fracofc = u_fracofc - a_fracofc
-    if rv3.magnitude(u_minus_a_fracofc) < 0.0000001:
+    b_fracofc = dprime_ltsec / T_sec
+    u_minus_b_fracofc = u_fracofc - b_fracofc
+    mag = rv3.magnitude(u_minus_b_fracofc)
+    if mag < 0.0000001:
         # u is pretty much equal to a.  Unique solution is v_fracofc =
         # 0
         v_fracofc = np.array([0.0, 0.0, 0.0])
         return v_fracofc
-    n = u_minus_a_fracofc / rv3.magnitude(u_minus_a_fracofc)
+    n = u_minus_b_fracofc / mag
     U = np.dot(u_fracofc, n)
-    D = np.dot(a_fracofc, n)
+    D = np.dot(b_fracofc, n)
     # In these units, c^2 = 1.
     c_squared = 1.0
     c2_plus_D2 = c_squared + (D*D)
     c2_minus_U2 = c_squared - (U*U)
-    s = ((U*D) + np.sqrt((U*D)**2.0 + (c2_plus_D2 * c2_minus_U2))) / c2_plus_D2
-    x = U - (s * D)
+    r = ((U*D) + np.sqrt((U*D)**2.0 + (c2_plus_D2 * c2_minus_U2))) / c2_plus_D2
+    x = U - (r * D)
     v_fracofc = x * n
     if debug:
-        print(f"a_fracofc={a_fracofc}")
+        print(f"b_fracofc={b_fracofc}")
         print(f"n={n}")
         print(f"U={U}")
         print(f"D={D}")
-        print(f"s={s}")
+        print(f"r={r}")
         print(f"x={x}")
         print(f"v_fracofc={v_fracofc}", flush=True)
     assert rv3.magnitude(v_fracofc) <= 1.0
